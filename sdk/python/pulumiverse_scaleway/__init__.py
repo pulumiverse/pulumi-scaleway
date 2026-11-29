@@ -237,6 +237,8 @@ if typing.TYPE_CHECKING:
     databases = __databases
     import pulumiverse_scaleway.datalab as __datalab
     datalab = __datalab
+    import pulumiverse_scaleway.dataorchestrator as __dataorchestrator
+    dataorchestrator = __dataorchestrator
     import pulumiverse_scaleway.datawarehouse as __datawarehouse
     datawarehouse = __datawarehouse
     import pulumiverse_scaleway.domain as __domain
@@ -311,6 +313,7 @@ else:
     containers = _utilities.lazy_import('pulumiverse_scaleway.containers')
     databases = _utilities.lazy_import('pulumiverse_scaleway.databases')
     datalab = _utilities.lazy_import('pulumiverse_scaleway.datalab')
+    dataorchestrator = _utilities.lazy_import('pulumiverse_scaleway.dataorchestrator')
     datawarehouse = _utilities.lazy_import('pulumiverse_scaleway.datawarehouse')
     domain = _utilities.lazy_import('pulumiverse_scaleway.domain')
     edgeservices = _utilities.lazy_import('pulumiverse_scaleway.edgeservices')
@@ -600,6 +603,14 @@ _utilities.register(
   "fqn": "pulumiverse_scaleway.datalab",
   "classes": {
    "scaleway:datalab/datalab:Datalab": "Datalab"
+  }
+ },
+ {
+  "pkg": "scaleway",
+  "mod": "dataorchestrator/workflow",
+  "fqn": "pulumiverse_scaleway.dataorchestrator",
+  "classes": {
+   "scaleway:dataorchestrator/workflow:Workflow": "Workflow"
   }
  },
  {
@@ -1996,6 +2007,14 @@ _utilities.register(
  },
  {
   "pkg": "scaleway",
+  "mod": "job/trigger",
+  "fqn": "pulumiverse_scaleway.job",
+  "classes": {
+   "scaleway:job/trigger:Trigger": "Trigger"
+  }
+ },
+ {
+  "pkg": "scaleway",
   "mod": "kafka/cluster",
   "fqn": "pulumiverse_scaleway.kafka",
   "classes": {
@@ -2120,6 +2139,14 @@ _utilities.register(
   "fqn": "pulumiverse_scaleway.mailbox",
   "classes": {
    "scaleway:mailbox/domain:Domain": "Domain"
+  }
+ },
+ {
+  "pkg": "scaleway",
+  "mod": "mailbox/forwarding",
+  "fqn": "pulumiverse_scaleway.mailbox",
+  "classes": {
+   "scaleway:mailbox/forwarding:Forwarding": "Forwarding"
   }
  },
  {

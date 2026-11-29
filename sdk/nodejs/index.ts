@@ -1034,6 +1034,7 @@ import * as config from "./config";
 import * as containers from "./containers";
 import * as databases from "./databases";
 import * as datalab from "./datalab";
+import * as dataorchestrator from "./dataorchestrator";
 import * as datawarehouse from "./datawarehouse";
 import * as domain from "./domain";
 import * as edgeservices from "./edgeservices";
@@ -1079,6 +1080,7 @@ export {
     containers,
     databases,
     datalab,
+    dataorchestrator,
     datawarehouse,
     domain,
     edgeservices,
