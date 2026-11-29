@@ -680,21 +680,6 @@ export interface DatabaseReadReplicaPrivateNetwork {
     zone?: pulumi.Input<string | undefined>;
 }
 
-export interface DataorchestratorWorkflowCronSchedule {
-    /**
-     * Overlap policy (`forbid`, `allow`, `queue`, …).
-     */
-    overlap?: pulumi.Input<string | undefined>;
-    /**
-     * UNIX cron expression.
-     */
-    schedule: pulumi.Input<string>;
-    /**
-     * Canonical TZ identifier (e.g. `Europe/Paris`).
-     */
-    timezoneIdentifier: pulumi.Input<string>;
-}
-
 export interface DomainRecordGeoIp {
     /**
      * The list of matches
@@ -3546,6 +3531,23 @@ export namespace datalab {
         type?: pulumi.Input<string | undefined>;
     }
 
+}
+
+export namespace dataorchestrator {
+    export interface WorkflowCronSchedule {
+        /**
+         * Overlap policy (`forbid`, `allow`, `queue`, …).
+         */
+        overlap?: pulumi.Input<string | undefined>;
+        /**
+         * UNIX cron expression.
+         */
+        schedule: pulumi.Input<string>;
+        /**
+         * Canonical TZ identifier (e.g. `Europe/Paris`).
+         */
+        timezoneIdentifier: pulumi.Input<string>;
+    }
 }
 
 export namespace datawarehouse {

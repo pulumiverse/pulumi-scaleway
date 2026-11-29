@@ -680,21 +680,6 @@ export interface DatabaseReadReplicaPrivateNetwork {
     zone: string;
 }
 
-export interface DataorchestratorWorkflowCronSchedule {
-    /**
-     * Overlap policy (`forbid`, `allow`, `queue`, …).
-     */
-    overlap: string;
-    /**
-     * UNIX cron expression.
-     */
-    schedule: string;
-    /**
-     * Canonical TZ identifier (e.g. `Europe/Paris`).
-     */
-    timezoneIdentifier: string;
-}
-
 export interface DomainRecordGeoIp {
     /**
      * The list of matches
@@ -1478,21 +1463,6 @@ export interface GetDatabaseInstanceUpgradableVersion {
      * Version string
      */
     version: string;
-}
-
-export interface GetDataorchestratorWorkflowCronSchedule {
-    /**
-     * Overlap policy.
-     */
-    overlap: string;
-    /**
-     * UNIX cron expression.
-     */
-    schedule: string;
-    /**
-     * Timezone identifier.
-     */
-    timezoneIdentifier: string;
 }
 
 export interface GetDomainRecordGeoIp {
@@ -6985,6 +6955,39 @@ export namespace datalab {
          * The last update timestamp of the Datalab instance.
          */
         updatedAt: string;
+    }
+
+}
+
+export namespace dataorchestrator {
+    export interface GetWorkflowCronSchedule {
+        /**
+         * Overlap policy.
+         */
+        overlap: string;
+        /**
+         * UNIX cron expression.
+         */
+        schedule: string;
+        /**
+         * Timezone identifier.
+         */
+        timezoneIdentifier: string;
+    }
+
+    export interface WorkflowCronSchedule {
+        /**
+         * Overlap policy (`forbid`, `allow`, `queue`, …).
+         */
+        overlap: string;
+        /**
+         * UNIX cron expression.
+         */
+        schedule: string;
+        /**
+         * Canonical TZ identifier (e.g. `Europe/Paris`).
+         */
+        timezoneIdentifier: string;
     }
 
 }

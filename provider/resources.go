@@ -43,47 +43,48 @@ const (
 	scalewayMod = "index" // the y module
 	// further modules follow the grouping of the upstream TF provider
 	// https://registry.terraform.io/providers/scaleway/scaleway/latest/docs
-	accountMod       = "account"
-	annotationsMod   = "annotations"
-	auditTrailMod    = "audittrail"
-	appleSiliconMod  = "applesilicon"
-	autoscalingMod   = "autoscaling"
-	billingMod       = "billing"
-	blockMod         = "block"
-	cockpitMod       = "observability"
-	containersMod    = "containers"
-	databasesMod     = "databases"
-	datalabMod       = "datalab"
-	datawarehouseMod = "datawarehouse"
-	domainMod        = "domain"
-	edgeservicesMod  = "edgeservices"
-	elasticmetalMod  = "elasticmetal"
-	functionsMod     = "functions"
-	iamMod           = "iam"
-	ipamMod          = "ipam"
-	inferenceMod     = "inference"
-	instanceMod      = "instance"
-	interlinkMod     = "interlink"
-	iotMod           = "iot"
-	jobMod           = "job"
-	kafkaMod         = "kafka"
-	keymanagerMod    = "keymanager"
-	kubernetesMod    = "kubernetes"
-	loadbalancersMod = "loadbalancers"
-	mailboxMod       = "mailbox"
-	messageqMod      = "messageq"
-	mnqMod           = "mnq"
-	mongodbMod       = "mongodb"
-	objectMod        = "object"
-	opensearchMod    = "opensearch"
-	partnerMod       = "partner"
-	redisMod         = "redis"
-	registryMod      = "registry"
-	s2sVpnMod        = "s2svpn"
-	secretsMod       = "secrets"
-	temMod           = "tem"
-	vpcMod           = "network"
-	webhostingMod    = "hosting"
+	accountMod          = "account"
+	annotationsMod      = "annotations"
+	auditTrailMod       = "audittrail"
+	appleSiliconMod     = "applesilicon"
+	autoscalingMod      = "autoscaling"
+	billingMod          = "billing"
+	blockMod            = "block"
+	cockpitMod          = "observability"
+	containersMod       = "containers"
+	databasesMod        = "databases"
+	datalabMod          = "datalab"
+	dataOrchestratorMod = "dataorchestrator"
+	datawarehouseMod    = "datawarehouse"
+	domainMod           = "domain"
+	edgeservicesMod     = "edgeservices"
+	elasticmetalMod     = "elasticmetal"
+	functionsMod        = "functions"
+	iamMod              = "iam"
+	ipamMod             = "ipam"
+	inferenceMod        = "inference"
+	instanceMod         = "instance"
+	interlinkMod        = "interlink"
+	iotMod              = "iot"
+	jobMod              = "job"
+	kafkaMod            = "kafka"
+	keymanagerMod       = "keymanager"
+	kubernetesMod       = "kubernetes"
+	loadbalancersMod    = "loadbalancers"
+	mailboxMod          = "mailbox"
+	messageqMod         = "messageq"
+	mnqMod              = "mnq"
+	mongodbMod          = "mongodb"
+	objectMod           = "object"
+	opensearchMod       = "opensearch"
+	partnerMod          = "partner"
+	redisMod            = "redis"
+	registryMod         = "registry"
+	s2sVpnMod           = "s2svpn"
+	secretsMod          = "secrets"
+	temMod              = "tem"
+	vpcMod              = "network"
+	webhostingMod       = "hosting"
 )
 
 // boolRef returns a reference to the bool argument.
@@ -361,47 +362,48 @@ func Provider() tfbridge.ProviderInfo {
 			"scaleway_",
 			scalewayMod,
 			map[string]string{
-				"account":       accountMod,
-				"annotations":   annotationsMod,
-				"apple_silicon": appleSiliconMod,
-				"audit_trail":   auditTrailMod,
-				"autoscaling":   autoscalingMod,
-				"billing":       billingMod,
-				"block":         blockMod,
-				"cockpit":       cockpitMod,
-				"container":     containersMod,
-				"datawarehouse": datawarehouseMod,
-				"domain":        domainMod,
-				"edge_services": edgeservicesMod,
-				"baremetal":     elasticmetalMod,
-				"flexible":      elasticmetalMod,
-				"function":      functionsMod,
-				"iam":           iamMod,
-				"ipam":          ipamMod,
-				"inference":     inferenceMod,
-				"instance":      instanceMod,
-				"interlink":     interlinkMod,
-				"iot":           iotMod,
-				"job":           jobMod,
-				"kafka":         kafkaMod,
-				"key_manager":   keymanagerMod,
-				"k8s":           kubernetesMod,
-				"lb":            loadbalancersMod,
-				"mailbox":       mailboxMod,
-				"messageq":      messageqMod,
-				"mnq":           mnqMod,
-				"mongodb":       mongodbMod,
-				"object":        objectMod,
-				"opensearch":    opensearchMod,
-				"partner":       partnerMod,
-				"rdb":           databasesMod,
-				"redis":         redisMod,
-				"registry":      registryMod,
-				"secret":        secretsMod,
-				"s2s_vpn":       s2sVpnMod,
-				"tem":           temMod,
-				"vpc":           vpcMod,
-				"webhosting":    webhostingMod,
+				"account":          accountMod,
+				"annotations":      annotationsMod,
+				"apple_silicon":    appleSiliconMod,
+				"audit_trail":      auditTrailMod,
+				"autoscaling":      autoscalingMod,
+				"baremetal":        elasticmetalMod,
+				"billing":          billingMod,
+				"block":            blockMod,
+				"cockpit":          cockpitMod,
+				"container":        containersMod,
+				"dataorchestrator": dataOrchestratorMod,
+				"datawarehouse":    datawarehouseMod,
+				"domain":           domainMod,
+				"edge_services":    edgeservicesMod,
+				"flexible":         elasticmetalMod,
+				"function":         functionsMod,
+				"iam":              iamMod,
+				"inference":        inferenceMod,
+				"instance":         instanceMod,
+				"interlink":        interlinkMod,
+				"iot":              iotMod,
+				"ipam":             ipamMod,
+				"job":              jobMod,
+				"kafka":            kafkaMod,
+				"key_manager":      keymanagerMod,
+				"k8s":              kubernetesMod,
+				"lb":               loadbalancersMod,
+				"mailbox":          mailboxMod,
+				"messageq":         messageqMod,
+				"mnq":              mnqMod,
+				"mongodb":          mongodbMod,
+				"object":           objectMod,
+				"opensearch":       opensearchMod,
+				"partner":          partnerMod,
+				"rdb":              databasesMod,
+				"redis":            redisMod,
+				"registry":         registryMod,
+				"secret":           secretsMod,
+				"s2s_vpn":          s2sVpnMod,
+				"tem":              temMod,
+				"vpc":              vpcMod,
+				"webhosting":       webhostingMod,
 			},
 			tks.MakeStandard(scalewayPkg),
 		),

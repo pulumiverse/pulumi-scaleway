@@ -28,7 +28,6 @@ from .database_instance import *
 from .database_privilege import *
 from .database_read_replica import *
 from .database_user import *
-from .dataorchestrator_workflow import *
 from .domain_record import *
 from .domain_zone import *
 from .edge_services_backend_stage import *
@@ -69,8 +68,6 @@ from .get_database_acl import *
 from .get_database_backup import *
 from .get_database_instance import *
 from .get_database_privilege import *
-from .get_dataorchestrator_workflow import *
-from .get_dataorchestrator_workflow_run import *
 from .get_domain_record import *
 from .get_domain_zone import *
 from .get_flexible_ip import *
@@ -240,6 +237,8 @@ if typing.TYPE_CHECKING:
     databases = __databases
     import pulumiverse_scaleway.datalab as __datalab
     datalab = __datalab
+    import pulumiverse_scaleway.dataorchestrator as __dataorchestrator
+    dataorchestrator = __dataorchestrator
     import pulumiverse_scaleway.datawarehouse as __datawarehouse
     datawarehouse = __datawarehouse
     import pulumiverse_scaleway.domain as __domain
@@ -314,6 +313,7 @@ else:
     containers = _utilities.lazy_import('pulumiverse_scaleway.containers')
     databases = _utilities.lazy_import('pulumiverse_scaleway.databases')
     datalab = _utilities.lazy_import('pulumiverse_scaleway.datalab')
+    dataorchestrator = _utilities.lazy_import('pulumiverse_scaleway.dataorchestrator')
     datawarehouse = _utilities.lazy_import('pulumiverse_scaleway.datawarehouse')
     domain = _utilities.lazy_import('pulumiverse_scaleway.domain')
     edgeservices = _utilities.lazy_import('pulumiverse_scaleway.edgeservices')
@@ -603,6 +603,14 @@ _utilities.register(
   "fqn": "pulumiverse_scaleway.datalab",
   "classes": {
    "scaleway:datalab/datalab:Datalab": "Datalab"
+  }
+ },
+ {
+  "pkg": "scaleway",
+  "mod": "dataorchestrator/workflow",
+  "fqn": "pulumiverse_scaleway.dataorchestrator",
+  "classes": {
+   "scaleway:dataorchestrator/workflow:Workflow": "Workflow"
   }
  },
  {
@@ -1067,14 +1075,6 @@ _utilities.register(
   "fqn": "pulumiverse_scaleway",
   "classes": {
    "scaleway:index/databaseUser:DatabaseUser": "DatabaseUser"
-  }
- },
- {
-  "pkg": "scaleway",
-  "mod": "index/dataorchestratorWorkflow",
-  "fqn": "pulumiverse_scaleway",
-  "classes": {
-   "scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow": "DataorchestratorWorkflow"
   }
  },
  {

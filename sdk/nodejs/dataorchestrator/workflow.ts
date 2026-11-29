@@ -2,9 +2,9 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as inputs from "./types/input";
-import * as outputs from "./types/output";
-import * as utilities from "./utilities";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
+import * as utilities from "../utilities";
 
 /**
  * Manages a Scaleway Data Orchestrator workflow definition.
@@ -22,7 +22,7 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as scaleway from "@pulumiverse/scaleway";
  *
- * const main = new scaleway.DataorchestratorWorkflow("main", {
+ * const main = new scaleway.dataorchestrator.Workflow("main", {
  *     name: "example-workflow",
  *     description: "Managed by Pulumi",
  *     region: "fr-par",
@@ -50,12 +50,12 @@ import * as utilities from "./utilities";
  * Workflows can be imported using the `{region}/{id}`, e.g.
  *
  * ```sh
- * $ pulumi import scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow main fr-par/11111111-1111-1111-1111-111111111111
+ * $ pulumi import scaleway:dataorchestrator/workflow:Workflow main fr-par/11111111-1111-1111-1111-111111111111
  * ```
  */
-export class DataorchestratorWorkflow extends pulumi.CustomResource {
+export class Workflow extends pulumi.CustomResource {
     /**
-     * Get an existing DataorchestratorWorkflow resource's state with the given name, ID, and optional extra
+     * Get an existing Workflow resource's state with the given name, ID, and optional extra
      * properties used to qualify the lookup.
      *
      * @param name The _unique_ name of the resulting resource.
@@ -63,33 +63,33 @@ export class DataorchestratorWorkflow extends pulumi.CustomResource {
      * @param state Any extra arguments used during the lookup.
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
-    public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: DataorchestratorWorkflowState, opts?: pulumi.CustomResourceOptions): DataorchestratorWorkflow {
-        return new DataorchestratorWorkflow(name, <any>state, { ...opts, id: id });
+    public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: WorkflowState, opts?: pulumi.CustomResourceOptions): Workflow {
+        return new Workflow(name, <any>state, { ...opts, id: id });
     }
 
     /**
-     * Check whether an existing DataorchestratorWorkflow resource with the given ID exists.
+     * Check whether an existing Workflow resource with the given ID exists.
      *
      * @param id The _unique_ provider ID of the resource to check.
      * @param state Any extra arguments used during the lookup.
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
-    public static exists(id: pulumi.Input<string>, state?: DataorchestratorWorkflowState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow", id, <any>state || {}, { ...opts }, undefined);
+    public static exists(id: pulumi.Input<string>, state?: WorkflowState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("scaleway:dataorchestrator/workflow:Workflow", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
-    public static readonly __pulumiType = 'scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow';
+    public static readonly __pulumiType = 'scaleway:dataorchestrator/workflow:Workflow';
 
     /**
-     * Returns true if the given object is an instance of DataorchestratorWorkflow.  This is designed to work even
+     * Returns true if the given object is an instance of Workflow.  This is designed to work even
      * when multiple copies of the Pulumi SDK have been loaded into the same process.
      */
-    public static isInstance(obj: any): obj is DataorchestratorWorkflow {
+    public static isInstance(obj: any): obj is Workflow {
         if (obj === undefined || obj === null) {
             return false;
         }
-        return obj['__pulumiType'] === DataorchestratorWorkflow.__pulumiType;
+        return obj['__pulumiType'] === Workflow.__pulumiType;
     }
 
     /**
@@ -99,7 +99,7 @@ export class DataorchestratorWorkflow extends pulumi.CustomResource {
     /**
      * Cron schedule of the workflow.
      */
-    declare public readonly cronSchedule: pulumi.Output<outputs.DataorchestratorWorkflowCronSchedule | undefined>;
+    declare public readonly cronSchedule: pulumi.Output<outputs.dataorchestrator.WorkflowCronSchedule | undefined>;
     /**
      * Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
      */
@@ -146,18 +146,18 @@ export class DataorchestratorWorkflow extends pulumi.CustomResource {
     declare public readonly workflowDsl: pulumi.Output<string>;
 
     /**
-     * Create a DataorchestratorWorkflow resource with the given unique name, arguments, and options.
+     * Create a Workflow resource with the given unique name, arguments, and options.
      *
      * @param name The _unique_ name of the resource.
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args: DataorchestratorWorkflowArgs, opts?: pulumi.CustomResourceOptions)
-    constructor(name: string, argsOrState?: DataorchestratorWorkflowArgs | DataorchestratorWorkflowState, opts?: pulumi.CustomResourceOptions) {
+    constructor(name: string, args: WorkflowArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, argsOrState?: WorkflowArgs | WorkflowState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
-            const state = argsOrState as DataorchestratorWorkflowState | undefined;
+            const state = argsOrState as WorkflowState | undefined;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["cronSchedule"] = state?.cronSchedule;
             resourceInputs["description"] = state?.description;
@@ -172,7 +172,7 @@ export class DataorchestratorWorkflow extends pulumi.CustomResource {
             resourceInputs["versionName"] = state?.versionName;
             resourceInputs["workflowDsl"] = state?.workflowDsl;
         } else {
-            const args = argsOrState as DataorchestratorWorkflowArgs | undefined;
+            const args = argsOrState as WorkflowArgs | undefined;
             if (args?.workflowDsl === undefined && !opts.urn) {
                 throw new Error("Missing required property 'workflowDsl'");
             }
@@ -191,14 +191,14 @@ export class DataorchestratorWorkflow extends pulumi.CustomResource {
             resourceInputs["versionId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        super(DataorchestratorWorkflow.__pulumiType, name, resourceInputs, opts);
+        super(Workflow.__pulumiType, name, resourceInputs, opts);
     }
 }
 
 /**
- * Input properties used for looking up and filtering DataorchestratorWorkflow resources.
+ * Input properties used for looking up and filtering Workflow resources.
  */
-export interface DataorchestratorWorkflowState {
+export interface WorkflowState {
     /**
      * Creation timestamp.
      */
@@ -206,7 +206,7 @@ export interface DataorchestratorWorkflowState {
     /**
      * Cron schedule of the workflow.
      */
-    cronSchedule?: pulumi.Input<inputs.DataorchestratorWorkflowCronSchedule | undefined>;
+    cronSchedule?: pulumi.Input<inputs.dataorchestrator.WorkflowCronSchedule | undefined>;
     /**
      * Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
      */
@@ -254,13 +254,13 @@ export interface DataorchestratorWorkflowState {
 }
 
 /**
- * The set of arguments for constructing a DataorchestratorWorkflow resource.
+ * The set of arguments for constructing a Workflow resource.
  */
-export interface DataorchestratorWorkflowArgs {
+export interface WorkflowArgs {
     /**
      * Cron schedule of the workflow.
      */
-    cronSchedule?: pulumi.Input<inputs.DataorchestratorWorkflowCronSchedule | undefined>;
+    cronSchedule?: pulumi.Input<inputs.dataorchestrator.WorkflowCronSchedule | undefined>;
     /**
      * Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
      */

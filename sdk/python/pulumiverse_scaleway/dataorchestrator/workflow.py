@@ -12,17 +12,17 @@ if sys.version_info >= (3, 11):
     from typing import NotRequired, TypedDict, TypeAlias
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
-from . import _utilities
+from .. import _utilities
 from . import outputs
 from ._inputs import *
 
-__all__ = ['DataorchestratorWorkflowArgs', 'DataorchestratorWorkflow']
+__all__ = ['WorkflowArgs', 'Workflow']
 
 @pulumi.input_type
-class DataorchestratorWorkflowArgs:
+class WorkflowArgs:
     def __init__(__self__, *,
                  workflow_dsl: pulumi.Input[_builtins.str],
-                 cron_schedule: pulumi.Input[Optional['DataorchestratorWorkflowCronScheduleArgs']] = None,
+                 cron_schedule: pulumi.Input[Optional['WorkflowCronScheduleArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -31,10 +31,10 @@ class DataorchestratorWorkflowArgs:
                  version_description: pulumi.Input[Optional[_builtins.str]] = None,
                  version_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        The set of arguments for constructing a DataorchestratorWorkflow resource.
+        The set of arguments for constructing a Workflow resource.
 
         :param pulumi.Input[_builtins.str] workflow_dsl: Open Workflow Specification YAML for the current version.
-        :param pulumi.Input['DataorchestratorWorkflowCronScheduleArgs'] cron_schedule: Cron schedule of the workflow.
+        :param pulumi.Input['WorkflowCronScheduleArgs'] cron_schedule: Cron schedule of the workflow.
         :param pulumi.Input[_builtins.str] description: Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables of the workflow.
         :param pulumi.Input[_builtins.str] name: Name of the workflow definition. If omitted, a random name is generated.
@@ -75,14 +75,14 @@ class DataorchestratorWorkflowArgs:
 
     @_builtins.property
     @pulumi.getter(name="cronSchedule")
-    def cron_schedule(self) -> pulumi.Input[Optional['DataorchestratorWorkflowCronScheduleArgs']]:
+    def cron_schedule(self) -> pulumi.Input[Optional['WorkflowCronScheduleArgs']]:
         """
         Cron schedule of the workflow.
         """
         return pulumi.get(self, "cron_schedule")
 
     @cron_schedule.setter
-    def cron_schedule(self, value: pulumi.Input[Optional['DataorchestratorWorkflowCronScheduleArgs']]):
+    def cron_schedule(self, value: pulumi.Input[Optional['WorkflowCronScheduleArgs']]):
         pulumi.set(self, "cron_schedule", value)
 
     @_builtins.property
@@ -171,10 +171,10 @@ class DataorchestratorWorkflowArgs:
 
 
 @pulumi.input_type
-class _DataorchestratorWorkflowState:
+class _WorkflowState:
     def __init__(__self__, *,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 cron_schedule: pulumi.Input[Optional['DataorchestratorWorkflowCronScheduleArgs']] = None,
+                 cron_schedule: pulumi.Input[Optional['WorkflowCronScheduleArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -187,10 +187,10 @@ class _DataorchestratorWorkflowState:
                  version_name: pulumi.Input[Optional[_builtins.str]] = None,
                  workflow_dsl: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        Input properties used for looking up and filtering DataorchestratorWorkflow resources.
+        Input properties used for looking up and filtering Workflow resources.
 
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp.
-        :param pulumi.Input['DataorchestratorWorkflowCronScheduleArgs'] cron_schedule: Cron schedule of the workflow.
+        :param pulumi.Input['WorkflowCronScheduleArgs'] cron_schedule: Cron schedule of the workflow.
         :param pulumi.Input[_builtins.str] description: Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables of the workflow.
         :param pulumi.Input[_builtins.str] name: Name of the workflow definition. If omitted, a random name is generated.
@@ -244,14 +244,14 @@ class _DataorchestratorWorkflowState:
 
     @_builtins.property
     @pulumi.getter(name="cronSchedule")
-    def cron_schedule(self) -> pulumi.Input[Optional['DataorchestratorWorkflowCronScheduleArgs']]:
+    def cron_schedule(self) -> pulumi.Input[Optional['WorkflowCronScheduleArgs']]:
         """
         Cron schedule of the workflow.
         """
         return pulumi.get(self, "cron_schedule")
 
     @cron_schedule.setter
-    def cron_schedule(self, value: pulumi.Input[Optional['DataorchestratorWorkflowCronScheduleArgs']]):
+    def cron_schedule(self, value: pulumi.Input[Optional['WorkflowCronScheduleArgs']]):
         pulumi.set(self, "cron_schedule", value)
 
     @_builtins.property
@@ -387,13 +387,13 @@ class _DataorchestratorWorkflowState:
         pulumi.set(self, "workflow_dsl", value)
 
 
-@pulumi.type_token("scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow")
-class DataorchestratorWorkflow(pulumi.CustomResource):
+@pulumi.type_token("scaleway:dataorchestrator/workflow:Workflow")
+class Workflow(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cron_schedule: pulumi.Input[Optional[Union['DataorchestratorWorkflowCronScheduleArgs', 'DataorchestratorWorkflowCronScheduleArgsDict', 'outputs.DataorchestratorWorkflowCronSchedule']]] = None,
+                 cron_schedule: pulumi.Input[Optional[Union['WorkflowCronScheduleArgs', 'WorkflowCronScheduleArgsDict', 'outputs.WorkflowCronSchedule']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -419,7 +419,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
         import pulumi
         import pulumiverse_scaleway as scaleway
 
-        main = scaleway.DataorchestratorWorkflow("main",
+        main = scaleway.dataorchestrator.Workflow("main",
             name="example-workflow",
             description="Managed by Pulumi",
             region="fr-par",
@@ -446,13 +446,13 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
         Workflows can be imported using the `{region}/{id}`, e.g.
 
         ```sh
-        $ pulumi import scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow main fr-par/11111111-1111-1111-1111-111111111111
+        $ pulumi import scaleway:dataorchestrator/workflow:Workflow main fr-par/11111111-1111-1111-1111-111111111111
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['DataorchestratorWorkflowCronScheduleArgs', 'DataorchestratorWorkflowCronScheduleArgsDict', 'outputs.DataorchestratorWorkflowCronSchedule']] cron_schedule: Cron schedule of the workflow.
+        :param pulumi.Input[Union['WorkflowCronScheduleArgs', 'WorkflowCronScheduleArgsDict', 'outputs.WorkflowCronSchedule']] cron_schedule: Cron schedule of the workflow.
         :param pulumi.Input[_builtins.str] description: Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables of the workflow.
         :param pulumi.Input[_builtins.str] name: Name of the workflow definition. If omitted, a random name is generated.
@@ -466,7 +466,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: DataorchestratorWorkflowArgs,
+                 args: WorkflowArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Manages a Scaleway Data Orchestrator workflow definition.
@@ -484,7 +484,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
         import pulumi
         import pulumiverse_scaleway as scaleway
 
-        main = scaleway.DataorchestratorWorkflow("main",
+        main = scaleway.dataorchestrator.Workflow("main",
             name="example-workflow",
             description="Managed by Pulumi",
             region="fr-par",
@@ -511,17 +511,17 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
         Workflows can be imported using the `{region}/{id}`, e.g.
 
         ```sh
-        $ pulumi import scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow main fr-par/11111111-1111-1111-1111-111111111111
+        $ pulumi import scaleway:dataorchestrator/workflow:Workflow main fr-par/11111111-1111-1111-1111-111111111111
         ```
 
 
         :param str resource_name: The name of the resource.
-        :param DataorchestratorWorkflowArgs args: The arguments to use to populate this resource's properties.
+        :param WorkflowArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
         """
         ...
     def __init__(__self__, resource_name: str, *args, **kwargs):
-        resource_args, opts = _utilities.get_resource_args_opts(DataorchestratorWorkflowArgs, pulumi.ResourceOptions, *args, **kwargs)
+        resource_args, opts = _utilities.get_resource_args_opts(WorkflowArgs, pulumi.ResourceOptions, *args, **kwargs)
         if resource_args is not None:
             __self__._internal_init(resource_name, opts, **resource_args.__dict__)
         else:
@@ -530,7 +530,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cron_schedule: pulumi.Input[Optional[Union['DataorchestratorWorkflowCronScheduleArgs', 'DataorchestratorWorkflowCronScheduleArgsDict', 'outputs.DataorchestratorWorkflowCronSchedule']]] = None,
+                 cron_schedule: pulumi.Input[Optional[Union['WorkflowCronScheduleArgs', 'WorkflowCronScheduleArgsDict', 'outputs.WorkflowCronSchedule']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -546,7 +546,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
         if opts.id is None:
             if __props__ is not None:
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
-            __props__ = DataorchestratorWorkflowArgs.__new__(DataorchestratorWorkflowArgs)
+            __props__ = WorkflowArgs.__new__(WorkflowArgs)
 
             __props__.__dict__["cron_schedule"] = cron_schedule
             __props__.__dict__["description"] = description
@@ -563,8 +563,8 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
             __props__.__dict__["srn"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["version_id"] = None
-        super(DataorchestratorWorkflow, __self__).__init__(
-            'scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow',
+        super(Workflow, __self__).__init__(
+            'scaleway:dataorchestrator/workflow:Workflow',
             resource_name,
             __props__,
             opts)
@@ -574,7 +574,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            cron_schedule: pulumi.Input[Optional[Union['DataorchestratorWorkflowCronScheduleArgs', 'DataorchestratorWorkflowCronScheduleArgsDict', 'outputs.DataorchestratorWorkflowCronSchedule']]] = None,
+            cron_schedule: pulumi.Input[Optional[Union['WorkflowCronScheduleArgs', 'WorkflowCronScheduleArgsDict', 'outputs.WorkflowCronSchedule']]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -585,16 +585,16 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
             version_description: pulumi.Input[Optional[_builtins.str]] = None,
             version_id: pulumi.Input[Optional[_builtins.str]] = None,
             version_name: pulumi.Input[Optional[_builtins.str]] = None,
-            workflow_dsl: pulumi.Input[Optional[_builtins.str]] = None) -> 'DataorchestratorWorkflow':
+            workflow_dsl: pulumi.Input[Optional[_builtins.str]] = None) -> 'Workflow':
         """
-        Get an existing DataorchestratorWorkflow resource's state with the given name, id, and optional extra
+        Get an existing Workflow resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
 
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp.
-        :param pulumi.Input[Union['DataorchestratorWorkflowCronScheduleArgs', 'DataorchestratorWorkflowCronScheduleArgsDict', 'outputs.DataorchestratorWorkflowCronSchedule']] cron_schedule: Cron schedule of the workflow.
+        :param pulumi.Input[Union['WorkflowCronScheduleArgs', 'WorkflowCronScheduleArgsDict', 'outputs.WorkflowCronSchedule']] cron_schedule: Cron schedule of the workflow.
         :param pulumi.Input[_builtins.str] description: Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables of the workflow.
         :param pulumi.Input[_builtins.str] name: Name of the workflow definition. If omitted, a random name is generated.
@@ -609,7 +609,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
-        __props__ = _DataorchestratorWorkflowState.__new__(_DataorchestratorWorkflowState)
+        __props__ = _WorkflowState.__new__(_WorkflowState)
 
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["cron_schedule"] = cron_schedule
@@ -624,13 +624,13 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
         __props__.__dict__["version_id"] = version_id
         __props__.__dict__["version_name"] = version_name
         __props__.__dict__["workflow_dsl"] = workflow_dsl
-        return DataorchestratorWorkflow(resource_name, opts=opts, __props__=__props__)
+        return Workflow(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            cron_schedule: pulumi.Input[Optional[Union['DataorchestratorWorkflowCronScheduleArgs', 'DataorchestratorWorkflowCronScheduleArgsDict', 'outputs.DataorchestratorWorkflowCronSchedule']]] = None,
+            cron_schedule: pulumi.Input[Optional[Union['WorkflowCronScheduleArgs', 'WorkflowCronScheduleArgsDict', 'outputs.WorkflowCronSchedule']]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -656,7 +656,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
         __props__["versionId"] = version_id
         __props__["versionName"] = version_name
         __props__["workflowDsl"] = workflow_dsl
-        return pulumi.runtime.exists_resource(None, 'scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow', id, __props__, opts or pulumi.ResourceOptions())
+        return pulumi.runtime.exists_resource(None, 'scaleway:dataorchestrator/workflow:Workflow', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -668,7 +668,7 @@ class DataorchestratorWorkflow(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="cronSchedule")
-    def cron_schedule(self) -> pulumi.Output[Optional['outputs.DataorchestratorWorkflowCronSchedule']]:
+    def cron_schedule(self) -> pulumi.Output[Optional['outputs.WorkflowCronSchedule']]:
         """
         Cron schedule of the workflow.
         """

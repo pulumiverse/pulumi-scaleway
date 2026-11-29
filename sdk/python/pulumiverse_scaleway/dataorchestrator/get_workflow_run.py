@@ -12,19 +12,19 @@ if sys.version_info >= (3, 11):
     from typing import NotRequired, TypedDict, TypeAlias
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
-from . import _utilities
+from .. import _utilities
 
 __all__ = [
-    'GetDataorchestratorWorkflowRunResult',
-    'AwaitableGetDataorchestratorWorkflowRunResult',
-    'get_dataorchestrator_workflow_run',
-    'get_dataorchestrator_workflow_run_output',
+    'GetWorkflowRunResult',
+    'AwaitableGetWorkflowRunResult',
+    'get_workflow_run',
+    'get_workflow_run_output',
 ]
 
 @pulumi.output_type
-class GetDataorchestratorWorkflowRunResult:
+class GetWorkflowRunResult:
     """
-    A collection of values returned by getDataorchestratorWorkflowRun.
+    A collection of values returned by getWorkflowRun.
     """
     def __init__(__self__, created_at=None, error_message=None, id=None, output=None, project_id=None, region=None, run_id=None, srn=None, status=None, terminated_at=None, trigger_type=None, updated_at=None, workflow_definition_id=None, workflow_dsl=None, workflow_version_id=None):
         if created_at and not isinstance(created_at, str):
@@ -188,12 +188,12 @@ class GetDataorchestratorWorkflowRunResult:
         return pulumi.get(self, "workflow_version_id")
 
 
-class AwaitableGetDataorchestratorWorkflowRunResult(GetDataorchestratorWorkflowRunResult):
+class AwaitableGetWorkflowRunResult(GetWorkflowRunResult):
     # pylint: disable=using-constant-test
     def __await__(self):
         if False:
             yield self
-        return GetDataorchestratorWorkflowRunResult(
+        return GetWorkflowRunResult(
             created_at=self.created_at,
             error_message=self.error_message,
             id=self.id,
@@ -211,9 +211,9 @@ class AwaitableGetDataorchestratorWorkflowRunResult(GetDataorchestratorWorkflowR
             workflow_version_id=self.workflow_version_id)
 
 
-def get_dataorchestrator_workflow_run(region: Optional[_builtins.str] = None,
-                                      run_id: Optional[_builtins.str] = None,
-                                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDataorchestratorWorkflowRunResult:
+def get_workflow_run(region: Optional[_builtins.str] = None,
+                     run_id: Optional[_builtins.str] = None,
+                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetWorkflowRunResult:
     """
     Gets information about a Scaleway Data Orchestrator workflow run.
 
@@ -223,7 +223,7 @@ def get_dataorchestrator_workflow_run(region: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_scaleway as scaleway
 
-    by_id = scaleway.get_dataorchestrator_workflow_run(run_id="fr-par/11111111-1111-1111-1111-111111111111")
+    by_id = scaleway.dataorchestrator.get_workflow_run(run_id="fr-par/11111111-1111-1111-1111-111111111111")
     ```
 
 
@@ -234,9 +234,9 @@ def get_dataorchestrator_workflow_run(region: Optional[_builtins.str] = None,
     __args__['region'] = region
     __args__['runId'] = run_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('scaleway:index/getDataorchestratorWorkflowRun:getDataorchestratorWorkflowRun', __args__, opts=opts, typ=GetDataorchestratorWorkflowRunResult).value
+    __ret__ = pulumi.runtime.invoke('scaleway:dataorchestrator/getWorkflowRun:getWorkflowRun', __args__, opts=opts, typ=GetWorkflowRunResult).value
 
-    return AwaitableGetDataorchestratorWorkflowRunResult(
+    return AwaitableGetWorkflowRunResult(
         created_at=pulumi.get(__ret__, 'created_at'),
         error_message=pulumi.get(__ret__, 'error_message'),
         id=pulumi.get(__ret__, 'id'),
@@ -252,9 +252,9 @@ def get_dataorchestrator_workflow_run(region: Optional[_builtins.str] = None,
         workflow_definition_id=pulumi.get(__ret__, 'workflow_definition_id'),
         workflow_dsl=pulumi.get(__ret__, 'workflow_dsl'),
         workflow_version_id=pulumi.get(__ret__, 'workflow_version_id'))
-def get_dataorchestrator_workflow_run_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             run_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataorchestratorWorkflowRunResult]:
+def get_workflow_run_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            run_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkflowRunResult]:
     """
     Gets information about a Scaleway Data Orchestrator workflow run.
 
@@ -264,7 +264,7 @@ def get_dataorchestrator_workflow_run_output(region: pulumi.Input[Optional[Optio
     import pulumi
     import pulumi_scaleway as scaleway
 
-    by_id = scaleway.get_dataorchestrator_workflow_run(run_id="fr-par/11111111-1111-1111-1111-111111111111")
+    by_id = scaleway.dataorchestrator.get_workflow_run(run_id="fr-par/11111111-1111-1111-1111-111111111111")
     ```
 
 
@@ -275,8 +275,8 @@ def get_dataorchestrator_workflow_run_output(region: pulumi.Input[Optional[Optio
     __args__['region'] = region
     __args__['runId'] = run_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke_output('scaleway:index/getDataorchestratorWorkflowRun:getDataorchestratorWorkflowRun', __args__, opts=opts, typ=GetDataorchestratorWorkflowRunResult)
-    return __ret__.apply(lambda __response__: GetDataorchestratorWorkflowRunResult(
+    __ret__ = pulumi.runtime.invoke_output('scaleway:dataorchestrator/getWorkflowRun:getWorkflowRun', __args__, opts=opts, typ=GetWorkflowRunResult)
+    return __ret__.apply(lambda __response__: GetWorkflowRunResult(
         created_at=pulumi.get(__response__, 'created_at'),
         error_message=pulumi.get(__response__, 'error_message'),
         id=pulumi.get(__response__, 'id'),

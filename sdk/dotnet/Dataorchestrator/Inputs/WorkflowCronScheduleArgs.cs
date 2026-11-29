@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 using Pulumi.Serialization;
 using Pulumi;
 
-namespace Pulumiverse.Scaleway.Inputs
+namespace Pulumiverse.Scaleway.Dataorchestrator.Inputs
 {
 
-    public sealed class DataorchestratorWorkflowCronScheduleGetArgs : global::Pulumi.ResourceArgs
+    public sealed class WorkflowCronScheduleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
         /// Overlap policy (`Forbid`, `Allow`, `Queue`, …).
@@ -31,9 +31,9 @@ namespace Pulumiverse.Scaleway.Inputs
         [Input("timezoneIdentifier", required: true)]
         public Input<string> TimezoneIdentifier { get; set; } = null!;
 
-        public DataorchestratorWorkflowCronScheduleGetArgs()
+        public WorkflowCronScheduleArgs()
         {
         }
-        public static new DataorchestratorWorkflowCronScheduleGetArgs Empty => new DataorchestratorWorkflowCronScheduleGetArgs();
+        public static new WorkflowCronScheduleArgs Empty => new WorkflowCronScheduleArgs();
     }
 }

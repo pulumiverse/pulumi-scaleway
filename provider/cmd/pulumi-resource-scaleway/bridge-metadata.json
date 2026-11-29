@@ -463,7 +463,7 @@
                 }
             },
             "scaleway_dataorchestrator_workflow": {
-                "current": "scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow",
+                "current": "scaleway:dataorchestrator/workflow:Workflow",
                 "majorVersion": 1
             },
             "scaleway_datawarehouse_database": {
@@ -3480,11 +3480,11 @@
                 }
             },
             "scaleway_dataorchestrator_workflow": {
-                "current": "scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow",
+                "current": "scaleway:dataorchestrator/getWorkflow:getWorkflow",
                 "majorVersion": 1
             },
             "scaleway_dataorchestrator_workflow_run": {
-                "current": "scaleway:index/getDataorchestratorWorkflowRun:getDataorchestratorWorkflowRun",
+                "current": "scaleway:dataorchestrator/getWorkflowRun:getWorkflowRun",
                 "majorVersion": 1
             },
             "scaleway_domain_record": {
@@ -6859,6 +6859,7 @@
             "scaleway:databases/snapshot:Snapshot": 0,
             "scaleway:databases/user:User": 0,
             "scaleway:datalab/datalab:Datalab": 1,
+            "scaleway:dataorchestrator/workflow:Workflow": 1,
             "scaleway:datawarehouse/database:Database": 0,
             "scaleway:datawarehouse/deployment:Deployment": 0,
             "scaleway:datawarehouse/user:User": 0,
@@ -6917,7 +6918,6 @@
             "scaleway:index/databasePrivilege:DatabasePrivilege": 0,
             "scaleway:index/databaseReadReplica:DatabaseReadReplica": 0,
             "scaleway:index/databaseUser:DatabaseUser": 0,
-            "scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow": 1,
             "scaleway:index/domainRecord:DomainRecord": 0,
             "scaleway:index/domainZone:DomainZone": 0,
             "scaleway:index/edgeServicesBackendStage:EdgeServicesBackendStage": 0,
@@ -7141,6 +7141,8 @@
             "scaleway:databases/getPrivilege:getPrivilege": 0,
             "scaleway:datalab/getDatalab:getDatalab": 1,
             "scaleway:datalab/getDatalabs:getDatalabs": 1,
+            "scaleway:dataorchestrator/getWorkflow:getWorkflow": 1,
+            "scaleway:dataorchestrator/getWorkflowRun:getWorkflowRun": 1,
             "scaleway:domain/getRecord:getRecord": 0,
             "scaleway:domain/getRegistration:getRegistration": 0,
             "scaleway:domain/getZone:getZone": 0,
@@ -7192,8 +7194,6 @@
             "scaleway:index/getDatabaseBackup:getDatabaseBackup": 0,
             "scaleway:index/getDatabaseInstance:getDatabaseInstance": 0,
             "scaleway:index/getDatabasePrivilege:getDatabasePrivilege": 0,
-            "scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow": 1,
-            "scaleway:index/getDataorchestratorWorkflowRun:getDataorchestratorWorkflowRun": 1,
             "scaleway:index/getDomainRecord:getDomainRecord": 0,
             "scaleway:index/getDomainZone:getDomainZone": 0,
             "scaleway:index/getFlexibleIp:getFlexibleIp": 0,

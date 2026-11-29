@@ -2,9 +2,9 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as inputs from "./types/input";
-import * as outputs from "./types/output";
-import * as utilities from "./utilities";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
+import * as utilities from "../utilities";
 
 /**
  * Gets information about a Scaleway Data Orchestrator workflow definition.
@@ -15,7 +15,7 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as scaleway from "@pulumiverse/scaleway";
  *
- * const main = new scaleway.DataorchestratorWorkflow("main", {
+ * const main = new scaleway.dataorchestrator.Workflow("main", {
  *     name: "example-workflow",
  *     description: "Managed by Pulumi",
  *     region: "fr-par",
@@ -31,23 +31,23 @@ import * as utilities from "./utilities";
  *         color: blue
  * `,
  * });
- * const byId = scaleway.getDataorchestratorWorkflowOutput({
+ * const byId = scaleway.dataorchestrator.getWorkflowOutput({
  *     workflowId: main.id,
  * });
  * ```
  */
-export function getDataorchestratorWorkflow(args: GetDataorchestratorWorkflowArgs, opts?: pulumi.InvokeOptions): Promise<GetDataorchestratorWorkflowResult> {
+export function getWorkflow(args: GetWorkflowArgs, opts?: pulumi.InvokeOptions): Promise<GetWorkflowResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow", {
+    return pulumi.runtime.invoke("scaleway:dataorchestrator/getWorkflow:getWorkflow", {
         "region": args.region,
         "workflowId": args.workflowId,
     }, opts);
 }
 
 /**
- * A collection of arguments for invoking getDataorchestratorWorkflow.
+ * A collection of arguments for invoking getWorkflow.
  */
-export interface GetDataorchestratorWorkflowArgs {
+export interface GetWorkflowArgs {
     /**
      * Region of the workflow. Derived from a regional ID or the provider default when unset.
      */
@@ -59,9 +59,9 @@ export interface GetDataorchestratorWorkflowArgs {
 }
 
 /**
- * A collection of values returned by getDataorchestratorWorkflow.
+ * A collection of values returned by getWorkflow.
  */
-export interface GetDataorchestratorWorkflowResult {
+export interface GetWorkflowResult {
     /**
      * Creation timestamp.
      */
@@ -69,7 +69,7 @@ export interface GetDataorchestratorWorkflowResult {
     /**
      * Cron schedule of the workflow, if any.
      */
-    readonly cronSchedule: outputs.GetDataorchestratorWorkflowCronSchedule;
+    readonly cronSchedule: outputs.dataorchestrator.GetWorkflowCronSchedule;
     /**
      * Description of the workflow definition.
      */
@@ -126,7 +126,7 @@ export interface GetDataorchestratorWorkflowResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as scaleway from "@pulumiverse/scaleway";
  *
- * const main = new scaleway.DataorchestratorWorkflow("main", {
+ * const main = new scaleway.dataorchestrator.Workflow("main", {
  *     name: "example-workflow",
  *     description: "Managed by Pulumi",
  *     region: "fr-par",
@@ -142,23 +142,23 @@ export interface GetDataorchestratorWorkflowResult {
  *         color: blue
  * `,
  * });
- * const byId = scaleway.getDataorchestratorWorkflowOutput({
+ * const byId = scaleway.dataorchestrator.getWorkflowOutput({
  *     workflowId: main.id,
  * });
  * ```
  */
-export function getDataorchestratorWorkflowOutput(args: GetDataorchestratorWorkflowOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDataorchestratorWorkflowResult> {
+export function getWorkflowOutput(args: GetWorkflowOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetWorkflowResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invokeOutput("scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow", {
+    return pulumi.runtime.invokeOutput("scaleway:dataorchestrator/getWorkflow:getWorkflow", {
         "region": args.region,
         "workflowId": args.workflowId,
     }, opts);
 }
 
 /**
- * A collection of arguments for invoking getDataorchestratorWorkflow.
+ * A collection of arguments for invoking getWorkflow.
  */
-export interface GetDataorchestratorWorkflowOutputArgs {
+export interface GetWorkflowOutputArgs {
     /**
      * Region of the workflow. Derived from a regional ID or the provider default when unset.
      */

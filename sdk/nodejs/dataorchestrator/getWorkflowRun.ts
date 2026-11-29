@@ -2,7 +2,7 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as utilities from "./utilities";
+import * as utilities from "../utilities";
 
 /**
  * Gets information about a Scaleway Data Orchestrator workflow run.
@@ -13,23 +13,23 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as scaleway from "@pulumiverse/scaleway";
  *
- * const byId = scaleway.getDataorchestratorWorkflowRun({
+ * const byId = scaleway.dataorchestrator.getWorkflowRun({
  *     runId: "fr-par/11111111-1111-1111-1111-111111111111",
  * });
  * ```
  */
-export function getDataorchestratorWorkflowRun(args: GetDataorchestratorWorkflowRunArgs, opts?: pulumi.InvokeOptions): Promise<GetDataorchestratorWorkflowRunResult> {
+export function getWorkflowRun(args: GetWorkflowRunArgs, opts?: pulumi.InvokeOptions): Promise<GetWorkflowRunResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("scaleway:index/getDataorchestratorWorkflowRun:getDataorchestratorWorkflowRun", {
+    return pulumi.runtime.invoke("scaleway:dataorchestrator/getWorkflowRun:getWorkflowRun", {
         "region": args.region,
         "runId": args.runId,
     }, opts);
 }
 
 /**
- * A collection of arguments for invoking getDataorchestratorWorkflowRun.
+ * A collection of arguments for invoking getWorkflowRun.
  */
-export interface GetDataorchestratorWorkflowRunArgs {
+export interface GetWorkflowRunArgs {
     /**
      * Region of the workflow run. Derived from a regional ID or the provider default when unset.
      */
@@ -41,9 +41,9 @@ export interface GetDataorchestratorWorkflowRunArgs {
 }
 
 /**
- * A collection of values returned by getDataorchestratorWorkflowRun.
+ * A collection of values returned by getWorkflowRun.
  */
-export interface GetDataorchestratorWorkflowRunResult {
+export interface GetWorkflowRunResult {
     /**
      * Creation timestamp.
      */
@@ -108,23 +108,23 @@ export interface GetDataorchestratorWorkflowRunResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as scaleway from "@pulumiverse/scaleway";
  *
- * const byId = scaleway.getDataorchestratorWorkflowRun({
+ * const byId = scaleway.dataorchestrator.getWorkflowRun({
  *     runId: "fr-par/11111111-1111-1111-1111-111111111111",
  * });
  * ```
  */
-export function getDataorchestratorWorkflowRunOutput(args: GetDataorchestratorWorkflowRunOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDataorchestratorWorkflowRunResult> {
+export function getWorkflowRunOutput(args: GetWorkflowRunOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetWorkflowRunResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invokeOutput("scaleway:index/getDataorchestratorWorkflowRun:getDataorchestratorWorkflowRun", {
+    return pulumi.runtime.invokeOutput("scaleway:dataorchestrator/getWorkflowRun:getWorkflowRun", {
         "region": args.region,
         "runId": args.runId,
     }, opts);
 }
 
 /**
- * A collection of arguments for invoking getDataorchestratorWorkflowRun.
+ * A collection of arguments for invoking getWorkflowRun.
  */
-export interface GetDataorchestratorWorkflowRunOutputArgs {
+export interface GetWorkflowRunOutputArgs {
     /**
      * Region of the workflow run. Derived from a regional ID or the provider default when unset.
      */

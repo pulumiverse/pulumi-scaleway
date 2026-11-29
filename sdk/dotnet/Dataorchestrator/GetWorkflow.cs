@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 using Pulumi.Serialization;
 using Pulumi;
 
-namespace Pulumiverse.Scaleway
+namespace Pulumiverse.Scaleway.Dataorchestrator
 {
-    public static class GetDataorchestratorWorkflow
+    public static class GetWorkflow
     {
         /// <summary>
         /// Gets information about a Scaleway Data Orchestrator workflow definition.
@@ -25,7 +25,7 @@ namespace Pulumiverse.Scaleway
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var main = new Scaleway.DataorchestratorWorkflow("main", new()
+        ///     var main = new Scaleway.Dataorchestrator.Workflow("main", new()
         ///     {
         ///         Name = "example-workflow",
         ///         Description = "Managed by Pulumi",
@@ -43,7 +43,7 @@ namespace Pulumiverse.Scaleway
         /// ",
         ///     });
         /// 
-        ///     var byId = Scaleway.GetDataorchestratorWorkflow.Invoke(new()
+        ///     var byId = Scaleway.Dataorchestrator.GetWorkflow.Invoke(new()
         ///     {
         ///         WorkflowId = main.Id,
         ///     });
@@ -51,8 +51,8 @@ namespace Pulumiverse.Scaleway
         /// });
         /// ```
         /// </summary>
-        public static Task<GetDataorchestratorWorkflowResult> InvokeAsync(GetDataorchestratorWorkflowArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.InvokeAsync<GetDataorchestratorWorkflowResult>("scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow", args ?? new GetDataorchestratorWorkflowArgs(), options.WithDefaults());
+        public static Task<GetWorkflowResult> InvokeAsync(GetWorkflowArgs args, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.InvokeAsync<GetWorkflowResult>("scaleway:dataorchestrator/getWorkflow:getWorkflow", args ?? new GetWorkflowArgs(), options.WithDefaults());
 
         /// <summary>
         /// Gets information about a Scaleway Data Orchestrator workflow definition.
@@ -67,7 +67,7 @@ namespace Pulumiverse.Scaleway
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var main = new Scaleway.DataorchestratorWorkflow("main", new()
+        ///     var main = new Scaleway.Dataorchestrator.Workflow("main", new()
         ///     {
         ///         Name = "example-workflow",
         ///         Description = "Managed by Pulumi",
@@ -85,7 +85,7 @@ namespace Pulumiverse.Scaleway
         /// ",
         ///     });
         /// 
-        ///     var byId = Scaleway.GetDataorchestratorWorkflow.Invoke(new()
+        ///     var byId = Scaleway.Dataorchestrator.GetWorkflow.Invoke(new()
         ///     {
         ///         WorkflowId = main.Id,
         ///     });
@@ -93,8 +93,8 @@ namespace Pulumiverse.Scaleway
         /// });
         /// ```
         /// </summary>
-        public static Output<GetDataorchestratorWorkflowResult> Invoke(GetDataorchestratorWorkflowInvokeArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetDataorchestratorWorkflowResult>("scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow", args ?? new GetDataorchestratorWorkflowInvokeArgs(), options.WithDefaults());
+        public static Output<GetWorkflowResult> Invoke(GetWorkflowInvokeArgs args, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.Invoke<GetWorkflowResult>("scaleway:dataorchestrator/getWorkflow:getWorkflow", args ?? new GetWorkflowInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Gets information about a Scaleway Data Orchestrator workflow definition.
@@ -109,7 +109,7 @@ namespace Pulumiverse.Scaleway
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var main = new Scaleway.DataorchestratorWorkflow("main", new()
+        ///     var main = new Scaleway.Dataorchestrator.Workflow("main", new()
         ///     {
         ///         Name = "example-workflow",
         ///         Description = "Managed by Pulumi",
@@ -127,7 +127,7 @@ namespace Pulumiverse.Scaleway
         /// ",
         ///     });
         /// 
-        ///     var byId = Scaleway.GetDataorchestratorWorkflow.Invoke(new()
+        ///     var byId = Scaleway.Dataorchestrator.GetWorkflow.Invoke(new()
         ///     {
         ///         WorkflowId = main.Id,
         ///     });
@@ -135,12 +135,12 @@ namespace Pulumiverse.Scaleway
         /// });
         /// ```
         /// </summary>
-        public static Output<GetDataorchestratorWorkflowResult> Invoke(GetDataorchestratorWorkflowInvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetDataorchestratorWorkflowResult>("scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow", args ?? new GetDataorchestratorWorkflowInvokeArgs(), options.WithDefaults());
+        public static Output<GetWorkflowResult> Invoke(GetWorkflowInvokeArgs args, InvokeOutputOptions options)
+            => global::Pulumi.Deployment.Instance.Invoke<GetWorkflowResult>("scaleway:dataorchestrator/getWorkflow:getWorkflow", args ?? new GetWorkflowInvokeArgs(), options.WithDefaults());
     }
 
 
-    public sealed class GetDataorchestratorWorkflowArgs : global::Pulumi.InvokeArgs
+    public sealed class GetWorkflowArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// Region of the workflow. Derived from a regional ID or the provider default when unset.
@@ -154,13 +154,13 @@ namespace Pulumiverse.Scaleway
         [Input("workflowId", required: true)]
         public string WorkflowId { get; set; } = null!;
 
-        public GetDataorchestratorWorkflowArgs()
+        public GetWorkflowArgs()
         {
         }
-        public static new GetDataorchestratorWorkflowArgs Empty => new GetDataorchestratorWorkflowArgs();
+        public static new GetWorkflowArgs Empty => new GetWorkflowArgs();
     }
 
-    public sealed class GetDataorchestratorWorkflowInvokeArgs : global::Pulumi.InvokeArgs
+    public sealed class GetWorkflowInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// Region of the workflow. Derived from a regional ID or the provider default when unset.
@@ -174,15 +174,15 @@ namespace Pulumiverse.Scaleway
         [Input("workflowId", required: true)]
         public Input<string> WorkflowId { get; set; } = null!;
 
-        public GetDataorchestratorWorkflowInvokeArgs()
+        public GetWorkflowInvokeArgs()
         {
         }
-        public static new GetDataorchestratorWorkflowInvokeArgs Empty => new GetDataorchestratorWorkflowInvokeArgs();
+        public static new GetWorkflowInvokeArgs Empty => new GetWorkflowInvokeArgs();
     }
 
 
     [OutputType]
-    public sealed class GetDataorchestratorWorkflowResult
+    public sealed class GetWorkflowResult
     {
         /// <summary>
         /// Creation timestamp.
@@ -191,7 +191,7 @@ namespace Pulumiverse.Scaleway
         /// <summary>
         /// Cron schedule of the workflow, if any.
         /// </summary>
-        public readonly Outputs.GetDataorchestratorWorkflowCronScheduleResult CronSchedule;
+        public readonly Outputs.GetWorkflowCronScheduleResult CronSchedule;
         /// <summary>
         /// Description of the workflow definition.
         /// </summary>
@@ -240,10 +240,10 @@ namespace Pulumiverse.Scaleway
         public readonly string WorkflowId;
 
         [OutputConstructor]
-        private GetDataorchestratorWorkflowResult(
+        private GetWorkflowResult(
             string createdAt,
 
-            Outputs.GetDataorchestratorWorkflowCronScheduleResult cronSchedule,
+            Outputs.GetWorkflowCronScheduleResult cronSchedule,
 
             string description,
 

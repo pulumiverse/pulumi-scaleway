@@ -12,20 +12,20 @@ if sys.version_info >= (3, 11):
     from typing import NotRequired, TypedDict, TypeAlias
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
-from . import _utilities
+from .. import _utilities
 from . import outputs
 
 __all__ = [
-    'GetDataorchestratorWorkflowResult',
-    'AwaitableGetDataorchestratorWorkflowResult',
-    'get_dataorchestrator_workflow',
-    'get_dataorchestrator_workflow_output',
+    'GetWorkflowResult',
+    'AwaitableGetWorkflowResult',
+    'get_workflow',
+    'get_workflow_output',
 ]
 
 @pulumi.output_type
-class GetDataorchestratorWorkflowResult:
+class GetWorkflowResult:
     """
-    A collection of values returned by getDataorchestratorWorkflow.
+    A collection of values returned by getWorkflow.
     """
     def __init__(__self__, created_at=None, cron_schedule=None, description=None, environment_variables=None, id=None, name=None, project_id=None, region=None, srn=None, updated_at=None, version_description=None, version_id=None, version_name=None, workflow_dsl=None, workflow_id=None):
         if created_at and not isinstance(created_at, str):
@@ -84,7 +84,7 @@ class GetDataorchestratorWorkflowResult:
 
     @_builtins.property
     @pulumi.getter(name="cronSchedule")
-    def cron_schedule(self) -> 'outputs.GetDataorchestratorWorkflowCronScheduleResult':
+    def cron_schedule(self) -> 'outputs.GetWorkflowCronScheduleResult':
         """
         Cron schedule of the workflow, if any.
         """
@@ -189,12 +189,12 @@ class GetDataorchestratorWorkflowResult:
         return pulumi.get(self, "workflow_id")
 
 
-class AwaitableGetDataorchestratorWorkflowResult(GetDataorchestratorWorkflowResult):
+class AwaitableGetWorkflowResult(GetWorkflowResult):
     # pylint: disable=using-constant-test
     def __await__(self):
         if False:
             yield self
-        return GetDataorchestratorWorkflowResult(
+        return GetWorkflowResult(
             created_at=self.created_at,
             cron_schedule=self.cron_schedule,
             description=self.description,
@@ -212,9 +212,9 @@ class AwaitableGetDataorchestratorWorkflowResult(GetDataorchestratorWorkflowResu
             workflow_id=self.workflow_id)
 
 
-def get_dataorchestrator_workflow(region: Optional[_builtins.str] = None,
-                                  workflow_id: Optional[_builtins.str] = None,
-                                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDataorchestratorWorkflowResult:
+def get_workflow(region: Optional[_builtins.str] = None,
+                 workflow_id: Optional[_builtins.str] = None,
+                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetWorkflowResult:
     """
     Gets information about a Scaleway Data Orchestrator workflow definition.
 
@@ -225,7 +225,7 @@ def get_dataorchestrator_workflow(region: Optional[_builtins.str] = None,
     import pulumi_scaleway as scaleway
     import pulumiverse_scaleway as scaleway
 
-    main = scaleway.DataorchestratorWorkflow("main",
+    main = scaleway.dataorchestrator.Workflow("main",
         name="example-workflow",
         description="Managed by Pulumi",
         region="fr-par",
@@ -240,7 +240,7 @@ def get_dataorchestrator_workflow(region: Optional[_builtins.str] = None,
           set:
             color: blue
     \"\"\")
-    by_id = scaleway.get_dataorchestrator_workflow_output(workflow_id=main.id)
+    by_id = scaleway.dataorchestrator.get_workflow_output(workflow_id=main.id)
     ```
 
 
@@ -251,9 +251,9 @@ def get_dataorchestrator_workflow(region: Optional[_builtins.str] = None,
     __args__['region'] = region
     __args__['workflowId'] = workflow_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow', __args__, opts=opts, typ=GetDataorchestratorWorkflowResult).value
+    __ret__ = pulumi.runtime.invoke('scaleway:dataorchestrator/getWorkflow:getWorkflow', __args__, opts=opts, typ=GetWorkflowResult).value
 
-    return AwaitableGetDataorchestratorWorkflowResult(
+    return AwaitableGetWorkflowResult(
         created_at=pulumi.get(__ret__, 'created_at'),
         cron_schedule=pulumi.get(__ret__, 'cron_schedule'),
         description=pulumi.get(__ret__, 'description'),
@@ -269,9 +269,9 @@ def get_dataorchestrator_workflow(region: Optional[_builtins.str] = None,
         version_name=pulumi.get(__ret__, 'version_name'),
         workflow_dsl=pulumi.get(__ret__, 'workflow_dsl'),
         workflow_id=pulumi.get(__ret__, 'workflow_id'))
-def get_dataorchestrator_workflow_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         workflow_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataorchestratorWorkflowResult]:
+def get_workflow_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        workflow_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkflowResult]:
     """
     Gets information about a Scaleway Data Orchestrator workflow definition.
 
@@ -282,7 +282,7 @@ def get_dataorchestrator_workflow_output(region: pulumi.Input[Optional[Optional[
     import pulumi_scaleway as scaleway
     import pulumiverse_scaleway as scaleway
 
-    main = scaleway.DataorchestratorWorkflow("main",
+    main = scaleway.dataorchestrator.Workflow("main",
         name="example-workflow",
         description="Managed by Pulumi",
         region="fr-par",
@@ -297,7 +297,7 @@ def get_dataorchestrator_workflow_output(region: pulumi.Input[Optional[Optional[
           set:
             color: blue
     \"\"\")
-    by_id = scaleway.get_dataorchestrator_workflow_output(workflow_id=main.id)
+    by_id = scaleway.dataorchestrator.get_workflow_output(workflow_id=main.id)
     ```
 
 
@@ -308,8 +308,8 @@ def get_dataorchestrator_workflow_output(region: pulumi.Input[Optional[Optional[
     __args__['region'] = region
     __args__['workflowId'] = workflow_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke_output('scaleway:index/getDataorchestratorWorkflow:getDataorchestratorWorkflow', __args__, opts=opts, typ=GetDataorchestratorWorkflowResult)
-    return __ret__.apply(lambda __response__: GetDataorchestratorWorkflowResult(
+    __ret__ = pulumi.runtime.invoke_output('scaleway:dataorchestrator/getWorkflow:getWorkflow', __args__, opts=opts, typ=GetWorkflowResult)
+    return __ret__.apply(lambda __response__: GetWorkflowResult(
         created_at=pulumi.get(__response__, 'created_at'),
         cron_schedule=pulumi.get(__response__, 'cron_schedule'),
         description=pulumi.get(__response__, 'description'),

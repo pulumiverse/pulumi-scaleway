@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using Pulumi.Serialization;
 using Pulumi;
 
-namespace Pulumiverse.Scaleway
+namespace Pulumiverse.Scaleway.Dataorchestrator
 {
     /// <summary>
     /// Manages a Scaleway Data Orchestrator workflow definition.
@@ -30,7 +30,7 @@ namespace Pulumiverse.Scaleway
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var main = new Scaleway.DataorchestratorWorkflow("main", new()
+    ///     var main = new Scaleway.Dataorchestrator.Workflow("main", new()
     ///     {
     ///         Name = "example-workflow",
     ///         Description = "Managed by Pulumi",
@@ -46,7 +46,7 @@ namespace Pulumiverse.Scaleway
     ///       set:
     ///         color: blue
     /// ",
-    ///         CronSchedule = new Scaleway.Inputs.DataorchestratorWorkflowCronScheduleArgs
+    ///         CronSchedule = new Scaleway.Dataorchestrator.Inputs.WorkflowCronScheduleArgs
     ///         {
     ///             Schedule = "0 6 * * *",
     ///             TimezoneIdentifier = "Europe/Paris",
@@ -62,11 +62,11 @@ namespace Pulumiverse.Scaleway
     /// Workflows can be imported using the `{region}/{id}`, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow main fr-par/11111111-1111-1111-1111-111111111111
+    /// $ pulumi import scaleway:dataorchestrator/workflow:Workflow main fr-par/11111111-1111-1111-1111-111111111111
     /// ```
     /// </summary>
-    [ScalewayResourceType("scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow")]
-    public partial class DataorchestratorWorkflow : global::Pulumi.CustomResource
+    [ScalewayResourceType("scaleway:dataorchestrator/workflow:Workflow")]
+    public partial class Workflow : global::Pulumi.CustomResource
     {
         /// <summary>
         /// Creation timestamp.
@@ -78,7 +78,7 @@ namespace Pulumiverse.Scaleway
         /// Cron schedule of the workflow.
         /// </summary>
         [Output("cronSchedule")]
-        public Output<Outputs.DataorchestratorWorkflowCronSchedule?> CronSchedule { get; private set; } = null!;
+        public Output<Outputs.WorkflowCronSchedule?> CronSchedule { get; private set; } = null!;
 
         /// <summary>
         /// Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
@@ -148,19 +148,19 @@ namespace Pulumiverse.Scaleway
 
 
         /// <summary>
-        /// Create a DataorchestratorWorkflow resource with the given unique name, arguments, and options.
+        /// Create a Workflow resource with the given unique name, arguments, and options.
         /// </summary>
         ///
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public DataorchestratorWorkflow(string name, DataorchestratorWorkflowArgs args, CustomResourceOptions? options = null)
-            : base("scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow", name, args ?? new DataorchestratorWorkflowArgs(), MakeResourceOptions(options, ""))
+        public Workflow(string name, WorkflowArgs args, CustomResourceOptions? options = null)
+            : base("scaleway:dataorchestrator/workflow:Workflow", name, args ?? new WorkflowArgs(), MakeResourceOptions(options, ""))
         {
         }
 
-        private DataorchestratorWorkflow(string name, Input<string> id, DataorchestratorWorkflowState? state = null, CustomResourceOptions? options = null)
-            : base("scaleway:index/dataorchestratorWorkflow:DataorchestratorWorkflow", name, state, MakeResourceOptions(options, id))
+        private Workflow(string name, Input<string> id, WorkflowState? state = null, CustomResourceOptions? options = null)
+            : base("scaleway:dataorchestrator/workflow:Workflow", name, state, MakeResourceOptions(options, id))
         {
         }
 
@@ -177,7 +177,7 @@ namespace Pulumiverse.Scaleway
             return merged;
         }
         /// <summary>
-        /// Get an existing DataorchestratorWorkflow resource's state with the given name, ID, and optional extra
+        /// Get an existing Workflow resource's state with the given name, ID, and optional extra
         /// properties used to qualify the lookup.
         /// </summary>
         ///
@@ -185,19 +185,19 @@ namespace Pulumiverse.Scaleway
         /// <param name="id">The unique provider ID of the resource to lookup.</param>
         /// <param name="state">Any extra arguments used during the lookup.</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public static DataorchestratorWorkflow Get(string name, Input<string> id, DataorchestratorWorkflowState? state = null, CustomResourceOptions? options = null)
+        public static Workflow Get(string name, Input<string> id, WorkflowState? state = null, CustomResourceOptions? options = null)
         {
-            return new DataorchestratorWorkflow(name, id, state, options);
+            return new Workflow(name, id, state, options);
         }
     }
 
-    public sealed class DataorchestratorWorkflowArgs : global::Pulumi.ResourceArgs
+    public sealed class WorkflowArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
         /// Cron schedule of the workflow.
         /// </summary>
         [Input("cronSchedule")]
-        public Input<Inputs.DataorchestratorWorkflowCronScheduleArgs>? CronSchedule { get; set; }
+        public Input<Inputs.WorkflowCronScheduleArgs>? CronSchedule { get; set; }
 
         /// <summary>
         /// Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
@@ -253,13 +253,13 @@ namespace Pulumiverse.Scaleway
         [Input("workflowDsl", required: true)]
         public Input<string> WorkflowDsl { get; set; } = null!;
 
-        public DataorchestratorWorkflowArgs()
+        public WorkflowArgs()
         {
         }
-        public static new DataorchestratorWorkflowArgs Empty => new DataorchestratorWorkflowArgs();
+        public static new WorkflowArgs Empty => new WorkflowArgs();
     }
 
-    public sealed class DataorchestratorWorkflowState : global::Pulumi.ResourceArgs
+    public sealed class WorkflowState : global::Pulumi.ResourceArgs
     {
         /// <summary>
         /// Creation timestamp.
@@ -271,7 +271,7 @@ namespace Pulumiverse.Scaleway
         /// Cron schedule of the workflow.
         /// </summary>
         [Input("cronSchedule")]
-        public Input<Inputs.DataorchestratorWorkflowCronScheduleGetArgs>? CronSchedule { get; set; }
+        public Input<Inputs.WorkflowCronScheduleGetArgs>? CronSchedule { get; set; }
 
         /// <summary>
         /// Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed.
@@ -345,9 +345,9 @@ namespace Pulumiverse.Scaleway
         [Input("workflowDsl")]
         public Input<string>? WorkflowDsl { get; set; }
 
-        public DataorchestratorWorkflowState()
+        public WorkflowState()
         {
         }
-        public static new DataorchestratorWorkflowState Empty => new DataorchestratorWorkflowState();
+        public static new WorkflowState Empty => new WorkflowState();
     }
 }

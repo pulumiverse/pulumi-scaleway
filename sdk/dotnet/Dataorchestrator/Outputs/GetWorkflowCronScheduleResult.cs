@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 using Pulumi.Serialization;
 using Pulumi;
 
-namespace Pulumiverse.Scaleway.Outputs
+namespace Pulumiverse.Scaleway.Dataorchestrator.Outputs
 {
 
     [OutputType]
-    public sealed class GetDataorchestratorWorkflowCronScheduleResult
+    public sealed class GetWorkflowCronScheduleResult
     {
         /// <summary>
         /// Overlap policy.
@@ -28,7 +28,7 @@ namespace Pulumiverse.Scaleway.Outputs
         public readonly string TimezoneIdentifier;
 
         [OutputConstructor]
-        private GetDataorchestratorWorkflowCronScheduleResult(
+        private GetWorkflowCronScheduleResult(
             string overlap,
 
             string schedule,
