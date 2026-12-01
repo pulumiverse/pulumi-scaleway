@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.143.0
 	github.com/pulumi/pulumi/sdk/v3 v3.274.0
-	github.com/scaleway/terraform-provider-scaleway/v2 v2.93.0
+	github.com/scaleway/terraform-provider-scaleway/v2 v2.94.1
 )
 
 require (
@@ -196,7 +196,7 @@ require (
 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
 	github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06 // indirect
 	github.com/santhosh-tekuri/jsonschema/v5 v5.3.1 // indirect
-	github.com/scaleway/scaleway-sdk-go v1.39.1-0.20261109092512-5f7a51a2884a // indirect
+	github.com/scaleway/scaleway-sdk-go v1.40.2-0.20261127111253-6b83debe6777 // indirect
 	github.com/segmentio/asm v1.1.3 // indirect
 	github.com/segmentio/encoding v0.3.6 // indirect
 	github.com/sergi/go-diff v1.4.0 // indirect
