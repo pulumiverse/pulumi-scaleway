@@ -40,7 +40,7 @@ namespace Pulumiverse.Scaleway.Network
     ///             {
     ///                 Protocol = "TCP",
     ///                 SrcPortLow = 0,
-    ///                 SrcPortHigh = 0,
+    ///                 SrcPortHigh = 65535,
     ///                 DstPortLow = 80,
     ///                 DstPortHigh = 80,
     ///                 Source = "0.0.0.0/0",

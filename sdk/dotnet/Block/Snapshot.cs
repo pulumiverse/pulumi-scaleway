@@ -170,6 +170,12 @@ namespace Pulumiverse.Scaleway.Block
         public Output<string> Srn { get; private set; } = null!;
 
         /// <summary>
+        /// The current status of the snapshot (`Available`, `InUse`, `Error`, ...).
+        /// </summary>
+        [Output("status")]
+        public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
         /// A list of tags to apply to the snapshot.
         /// </summary>
         [Output("tags")]
@@ -345,6 +351,12 @@ namespace Pulumiverse.Scaleway.Block
         /// </summary>
         [Input("srn")]
         public Input<string>? Srn { get; set; }
+
+        /// <summary>
+        /// The current status of the snapshot (`Available`, `InUse`, `Error`, ...).
+        /// </summary>
+        [Input("status")]
+        public Input<string>? Status { get; set; }
 
         [Input("tags")]
         private InputList<string>? _tags;

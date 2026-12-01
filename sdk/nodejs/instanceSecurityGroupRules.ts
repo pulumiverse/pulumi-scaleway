@@ -28,6 +28,7 @@ import * as utilities from "./utilities";
  *         action: "accept",
  *         port: 80,
  *         ipRange: "0.0.0.0/0",
+ *         position: 1,
  *     }],
  * });
  * ```

@@ -150,6 +150,10 @@ export class BlockSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly srn: pulumi.Output<string>;
     /**
+     * The current status of the snapshot (`available`, `inUse`, `error`, ...).
+     */
+    declare public /*out*/ readonly status: pulumi.Output<string>;
+    /**
      * A list of tags to apply to the snapshot.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
@@ -190,6 +194,7 @@ export class BlockSnapshot extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["srn"] = state?.srn;
+            resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["timeouts"] = state?.timeouts;
             resourceInputs["volumeId"] = state?.volumeId;
@@ -206,6 +211,7 @@ export class BlockSnapshot extends pulumi.CustomResource {
             resourceInputs["zone"] = args?.zone;
             resourceInputs["kmsKeyId"] = undefined /*out*/;
             resourceInputs["srn"] = undefined /*out*/;
+            resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BlockSnapshot.__pulumiType, name, resourceInputs, opts);
@@ -240,6 +246,10 @@ export interface BlockSnapshotState {
      * The Scaleway Resource Name (SRN) of the snapshot.
      */
     srn?: pulumi.Input<string | undefined>;
+    /**
+     * The current status of the snapshot (`available`, `inUse`, `error`, ...).
+     */
+    status?: pulumi.Input<string | undefined>;
     /**
      * A list of tags to apply to the snapshot.
      */

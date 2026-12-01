@@ -225,7 +225,7 @@ class Acl(pulumi.CustomResource):
             rules=[{
                 "protocol": "TCP",
                 "src_port_low": 0,
-                "src_port_high": 0,
+                "src_port_high": 65535,
                 "dst_port_low": 80,
                 "dst_port_high": 80,
                 "source": "0.0.0.0/0",
@@ -277,7 +277,7 @@ class Acl(pulumi.CustomResource):
             rules=[{
                 "protocol": "TCP",
                 "src_port_low": 0,
-                "src_port_high": 0,
+                "src_port_high": 65535,
                 "dst_port_low": 80,
                 "dst_port_high": 80,
                 "source": "0.0.0.0/0",

@@ -173,6 +173,8 @@ type BlockSnapshot struct {
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
 	// The Scaleway Resource Name (SRN) of the snapshot.
 	Srn pulumi.StringOutput `pulumi:"srn"`
+	// The current status of the snapshot (`available`, `inUse`, `error`, ...).
+	Status pulumi.StringOutput `pulumi:"status"`
 	// A list of tags to apply to the snapshot.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// The `timeouts` block allows you to configure how long Terraform waits for certain long-running operations. See the Increase Timeout in pulumi up guide for more details.
@@ -227,6 +229,8 @@ type blockSnapshotState struct {
 	ProjectId *string `pulumi:"projectId"`
 	// The Scaleway Resource Name (SRN) of the snapshot.
 	Srn *string `pulumi:"srn"`
+	// The current status of the snapshot (`available`, `inUse`, `error`, ...).
+	Status *string `pulumi:"status"`
 	// A list of tags to apply to the snapshot.
 	Tags []string `pulumi:"tags"`
 	// The `timeouts` block allows you to configure how long Terraform waits for certain long-running operations. See the Increase Timeout in pulumi up guide for more details.
@@ -252,6 +256,8 @@ type BlockSnapshotState struct {
 	ProjectId pulumi.StringPtrInput
 	// The Scaleway Resource Name (SRN) of the snapshot.
 	Srn pulumi.StringPtrInput
+	// The current status of the snapshot (`available`, `inUse`, `error`, ...).
+	Status pulumi.StringPtrInput
 	// A list of tags to apply to the snapshot.
 	Tags pulumi.StringArrayInput
 	// The `timeouts` block allows you to configure how long Terraform waits for certain long-running operations. See the Increase Timeout in pulumi up guide for more details.
@@ -432,6 +438,11 @@ func (o BlockSnapshotOutput) ProjectId() pulumi.StringOutput {
 // The Scaleway Resource Name (SRN) of the snapshot.
 func (o BlockSnapshotOutput) Srn() pulumi.StringOutput {
 	return o.ApplyT(func(v *BlockSnapshot) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
+}
+
+// The current status of the snapshot (`available`, `inUse`, `error`, ...).
+func (o BlockSnapshotOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v *BlockSnapshot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
 // A list of tags to apply to the snapshot.

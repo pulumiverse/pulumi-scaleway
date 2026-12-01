@@ -44,9 +44,10 @@ import (
 //				SecurityGroupId: sg01.ID(),
 //				InboundRules: instance.SecurityGroupRulesInboundRuleArray{
 //					&instance.SecurityGroupRulesInboundRuleArgs{
-//						Action:  pulumi.String("accept"),
-//						Port:    pulumi.Int(80),
-//						IpRange: pulumi.String("0.0.0.0/0"),
+//						Action:   pulumi.String("accept"),
+//						Port:     pulumi.Int(80),
+//						IpRange:  pulumi.String("0.0.0.0/0"),
+//						Position: pulumi.Int(1),
 //					},
 //				},
 //			})

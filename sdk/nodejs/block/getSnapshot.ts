@@ -57,6 +57,7 @@ export interface GetSnapshotResult {
     readonly projectId: string;
     readonly snapshotId?: string;
     readonly srn: string;
+    readonly status: string;
     readonly tags: string[];
     readonly volumeId: string;
     readonly zone: string;

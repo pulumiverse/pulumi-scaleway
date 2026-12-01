@@ -59,6 +59,7 @@ export interface GetBlockSnapshotResult {
     readonly projectId: string;
     readonly snapshotId?: string;
     readonly srn: string;
+    readonly status: string;
     readonly tags: string[];
     readonly volumeId: string;
     readonly zone: string;

@@ -46,6 +46,7 @@ type LookupSnapshotResult struct {
 	ProjectId  string   `pulumi:"projectId"`
 	SnapshotId *string  `pulumi:"snapshotId"`
 	Srn        string   `pulumi:"srn"`
+	Status     string   `pulumi:"status"`
 	Tags       []string `pulumi:"tags"`
 	VolumeId   string   `pulumi:"volumeId"`
 	Zone       string   `pulumi:"zone"`
@@ -111,6 +112,10 @@ func (o LookupSnapshotResultOutput) SnapshotId() pulumi.StringPtrOutput {
 
 func (o LookupSnapshotResultOutput) Srn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSnapshotResult) string { return v.Srn }).(pulumi.StringOutput)
+}
+
+func (o LookupSnapshotResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSnapshotResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
 func (o LookupSnapshotResultOutput) Tags() pulumi.StringArrayOutput {

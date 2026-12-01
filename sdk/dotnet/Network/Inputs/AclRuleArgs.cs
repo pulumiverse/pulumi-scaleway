@@ -32,7 +32,7 @@ namespace Pulumiverse.Scaleway.Network.Inputs
         public Input<string>? Destination { get; set; }
 
         /// <summary>
-        /// The ending port of the destination port range to which this rule applies (inclusive).
+        /// The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
         /// </summary>
         [Input("dstPortHigh")]
         public Input<int>? DstPortHigh { get; set; }
@@ -56,7 +56,7 @@ namespace Pulumiverse.Scaleway.Network.Inputs
         public Input<string>? Source { get; set; }
 
         /// <summary>
-        /// The ending port of the source port range to which this rule applies (inclusive).
+        /// The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
         /// </summary>
         [Input("srcPortHigh")]
         public Input<int>? SrcPortHigh { get; set; }

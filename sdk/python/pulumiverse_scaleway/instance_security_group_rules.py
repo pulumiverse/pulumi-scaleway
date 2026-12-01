@@ -168,6 +168,7 @@ class InstanceSecurityGroupRules(pulumi.CustomResource):
                 "action": "accept",
                 "port": 80,
                 "ip_range": "0.0.0.0/0",
+                "position": 1,
             }])
         ```
 
@@ -278,6 +279,7 @@ class InstanceSecurityGroupRules(pulumi.CustomResource):
                 "action": "accept",
                 "port": 80,
                 "ip_range": "0.0.0.0/0",
+                "position": 1,
             }])
         ```
 

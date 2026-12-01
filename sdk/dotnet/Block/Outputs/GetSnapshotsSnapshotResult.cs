@@ -35,6 +35,10 @@ namespace Pulumiverse.Scaleway.Block.Outputs
         /// </summary>
         public readonly string Srn;
         /// <summary>
+        /// The current status of the snapshot (`Available`, `InUse`, `Error`, ...).
+        /// </summary>
+        public readonly string Status;
+        /// <summary>
         /// List of tags used as filter. Snapshots with one or more matching tags are listed.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
@@ -59,6 +63,8 @@ namespace Pulumiverse.Scaleway.Block.Outputs
 
             string srn,
 
+            string status,
+
             ImmutableArray<string> tags,
 
             string volumeId,
@@ -70,6 +76,7 @@ namespace Pulumiverse.Scaleway.Block.Outputs
             Name = name;
             ProjectId = projectId;
             Srn = srn;
+            Status = status;
             Tags = tags;
             VolumeId = volumeId;
             Zone = zone;

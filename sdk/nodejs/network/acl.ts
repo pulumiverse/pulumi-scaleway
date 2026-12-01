@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *     rules: [{
  *         protocol: "TCP",
  *         srcPortLow: 0,
- *         srcPortHigh: 0,
+ *         srcPortHigh: 65535,
  *         dstPortLow: 80,
  *         dstPortHigh: 80,
  *         source: "0.0.0.0/0",

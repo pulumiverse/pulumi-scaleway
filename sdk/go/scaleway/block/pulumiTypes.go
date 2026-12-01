@@ -672,6 +672,8 @@ type GetSnapshotsSnapshot struct {
 	ProjectId string `pulumi:"projectId"`
 	// The Scaleway Resource Name (SRN) of the snapshot.
 	Srn string `pulumi:"srn"`
+	// The current status of the snapshot (`available`, `inUse`, `error`, ...).
+	Status string `pulumi:"status"`
 	// List of tags used as filter. Snapshots with one or more matching tags are listed.
 	Tags []string `pulumi:"tags"`
 	// The ID of the volume the snapshots were created from, used as filter. Can be a bare UUID or a zoned ID (`zone/uuid`).
@@ -702,6 +704,8 @@ type GetSnapshotsSnapshotArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// The Scaleway Resource Name (SRN) of the snapshot.
 	Srn pulumi.StringInput `pulumi:"srn"`
+	// The current status of the snapshot (`available`, `inUse`, `error`, ...).
+	Status pulumi.StringInput `pulumi:"status"`
 	// List of tags used as filter. Snapshots with one or more matching tags are listed.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The ID of the volume the snapshots were created from, used as filter. Can be a bare UUID or a zoned ID (`zone/uuid`).
@@ -784,6 +788,11 @@ func (o GetSnapshotsSnapshotOutput) ProjectId() pulumi.StringOutput {
 // The Scaleway Resource Name (SRN) of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Srn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Srn }).(pulumi.StringOutput)
+}
+
+// The current status of the snapshot (`available`, `inUse`, `error`, ...).
+func (o GetSnapshotsSnapshotOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Status }).(pulumi.StringOutput)
 }
 
 // List of tags used as filter. Snapshots with one or more matching tags are listed.

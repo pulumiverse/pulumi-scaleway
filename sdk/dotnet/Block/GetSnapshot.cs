@@ -124,6 +124,7 @@ namespace Pulumiverse.Scaleway.Block
         public readonly string ProjectId;
         public readonly string? SnapshotId;
         public readonly string Srn;
+        public readonly string Status;
         public readonly ImmutableArray<string> Tags;
         public readonly string VolumeId;
         public readonly string Zone;
@@ -142,6 +143,8 @@ namespace Pulumiverse.Scaleway.Block
 
             string srn,
 
+            string status,
+
             ImmutableArray<string> tags,
 
             string volumeId,
@@ -154,6 +157,7 @@ namespace Pulumiverse.Scaleway.Block
             ProjectId = projectId;
             SnapshotId = snapshotId;
             Srn = srn;
+            Status = status;
             Tags = tags;
             VolumeId = volumeId;
             Zone = zone;

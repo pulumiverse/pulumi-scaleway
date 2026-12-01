@@ -68,11 +68,11 @@ class AclRule(dict):
         :param _builtins.str action: The policy to apply to the packet.
         :param _builtins.str description: The rule description.
         :param _builtins.str destination: The destination IP range to which this rule applies (CIDR notation with subnet mask).
-        :param _builtins.int dst_port_high: The ending port of the destination port range to which this rule applies (inclusive).
+        :param _builtins.int dst_port_high: The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
         :param _builtins.int dst_port_low: The starting port of the destination port range to which this rule applies (inclusive).
         :param _builtins.str protocol: The protocol to which this rule applies. Default value: ANY.
         :param _builtins.str source: The Source IP range to which this rule applies (CIDR notation with subnet mask).
-        :param _builtins.int src_port_high: The ending port of the source port range to which this rule applies (inclusive).
+        :param _builtins.int src_port_high: The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
         :param _builtins.int src_port_low: The starting port of the source port range to which this rule applies (inclusive).
         """
         if action is not None:
@@ -122,7 +122,7 @@ class AclRule(dict):
     @pulumi.getter(name="dstPortHigh")
     def dst_port_high(self) -> Optional[_builtins.int]:
         """
-        The ending port of the destination port range to which this rule applies (inclusive).
+        The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
         """
         return pulumi.get(self, "dst_port_high")
 
@@ -154,7 +154,7 @@ class AclRule(dict):
     @pulumi.getter(name="srcPortHigh")
     def src_port_high(self) -> Optional[_builtins.int]:
         """
-        The ending port of the source port range to which this rule applies (inclusive).
+        The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
         """
         return pulumi.get(self, "src_port_high")
 
@@ -516,11 +516,11 @@ class GetAclRuleResult(dict):
         :param _builtins.str action: The policy to apply to the packet
         :param _builtins.str description: The rule description
         :param _builtins.str destination: Destination IP range to which this rule applies (CIDR notation with subnet mask)
-        :param _builtins.int dst_port_high: Ending port of the destination port range to which this rule applies (inclusive)
+        :param _builtins.int dst_port_high: Ending port of the destination port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
         :param _builtins.int dst_port_low: Starting port of the destination port range to which this rule applies (inclusive)
         :param _builtins.str protocol: The protocol to which this rule applies. Default value: ANY
         :param _builtins.str source: Source IP range to which this rule applies (CIDR notation with subnet mask)
-        :param _builtins.int src_port_high: Ending port of the source port range to which this rule applies (inclusive)
+        :param _builtins.int src_port_high: Ending port of the source port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
         :param _builtins.int src_port_low: Starting port of the source port range to which this rule applies (inclusive)
         """
         pulumi.set(__self__, "action", action)
@@ -561,7 +561,7 @@ class GetAclRuleResult(dict):
     @pulumi.getter(name="dstPortHigh")
     def dst_port_high(self) -> _builtins.int:
         """
-        Ending port of the destination port range to which this rule applies (inclusive)
+        Ending port of the destination port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
         """
         return pulumi.get(self, "dst_port_high")
 
@@ -593,7 +593,7 @@ class GetAclRuleResult(dict):
     @pulumi.getter(name="srcPortHigh")
     def src_port_high(self) -> _builtins.int:
         """
-        Ending port of the source port range to which this rule applies (inclusive)
+        Ending port of the source port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
         """
         return pulumi.get(self, "src_port_high")
 

@@ -35,6 +35,10 @@ namespace Pulumiverse.Scaleway.Instance.Outputs
         /// </summary>
         public readonly string? PortRange;
         /// <summary>
+        /// Position of the rule. Start at 1 (Rule with the highest priority)
+        /// </summary>
+        public readonly int? Position;
+        /// <summary>
         /// Protocol for this rule (TCP, UDP, ICMP or ANY)
         /// </summary>
         public readonly string? Protocol;
@@ -51,6 +55,8 @@ namespace Pulumiverse.Scaleway.Instance.Outputs
 
             string? portRange,
 
+            int? position,
+
             string? protocol)
         {
             Action = action;
@@ -58,6 +64,7 @@ namespace Pulumiverse.Scaleway.Instance.Outputs
             IpRange = ipRange;
             Port = port;
             PortRange = portRange;
+            Position = position;
             Protocol = protocol;
         }
     }

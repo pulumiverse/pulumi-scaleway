@@ -44,6 +44,12 @@ namespace Pulumiverse.Scaleway.Instance.Inputs
         public Input<string>? PortRange { get; set; }
 
         /// <summary>
+        /// Position of the rule. Start at 1 (Rule with the highest priority)
+        /// </summary>
+        [Input("position")]
+        public Input<int>? Position { get; set; }
+
+        /// <summary>
         /// Protocol for this rule (TCP, UDP, ICMP or ANY)
         /// </summary>
         [Input("protocol")]

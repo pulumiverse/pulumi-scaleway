@@ -1649,6 +1649,10 @@ export interface GetInstanceSecurityGroupInboundRule {
      */
     portRange: string;
     /**
+     * Position of the rule. Start at 1 (Rule with the highest priority).
+     */
+    position: number;
+    /**
      * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
      */
     protocol: string;
@@ -1677,6 +1681,10 @@ export interface GetInstanceSecurityGroupOutboundRule {
      * Only one of `port` and `portRange` should be specified.
      */
     portRange: string;
+    /**
+     * Position of the rule. Start at 1 (Rule with the highest priority).
+     */
+    position: number;
     /**
      * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
      */
@@ -3767,6 +3775,10 @@ export interface InstanceSecurityGroupInboundRule {
      */
     portRange?: string;
     /**
+     * Position of the rule. Start at 1 (Rule with the highest priority).
+     */
+    position?: number;
+    /**
      * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
      */
     protocol?: string;
@@ -3795,6 +3807,10 @@ export interface InstanceSecurityGroupOutboundRule {
      * Computed port range for this rule (e.g: 1-1024, 22-22)
      */
     portRange?: string;
+    /**
+     * Position of the rule. Start at 1 (Rule with the highest priority)
+     */
+    position?: number;
     /**
      * Protocol for this rule (TCP, UDP, ICMP or ANY)
      */
@@ -3827,6 +3843,10 @@ export interface InstanceSecurityGroupRulesInboundRule {
      */
     portRange?: string;
     /**
+     * Position of the rule. Start at 1 (Rule with the highest priority).
+     */
+    position?: number;
+    /**
      * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
      */
     protocol?: string;
@@ -3855,6 +3875,10 @@ export interface InstanceSecurityGroupRulesOutboundRule {
      * Computed port range for this rule (e.g: 1-1024, 22-22)
      */
     portRange?: string;
+    /**
+     * Position of the rule. Start at 1 (Rule with the highest priority)
+     */
+    position?: number;
     /**
      * Protocol for this rule (TCP, UDP, ICMP or ANY)
      */
@@ -5865,6 +5889,10 @@ export namespace block {
          * The Scaleway Resource Name (SRN) of the snapshot.
          */
         srn: string;
+        /**
+         * The current status of the snapshot (`available`, `inUse`, `error`, ...).
+         */
+        status: string;
         /**
          * List of tags used as filter. Snapshots with one or more matching tags are listed.
          */
@@ -9527,6 +9555,10 @@ export namespace instance {
          */
         portRange: string;
         /**
+         * Position of the rule. Start at 1 (Rule with the highest priority).
+         */
+        position: number;
+        /**
          * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
          */
         protocol: string;
@@ -9555,6 +9587,10 @@ export namespace instance {
          * Only one of `port` and `portRange` should be specified.
          */
         portRange: string;
+        /**
+         * Position of the rule. Start at 1 (Rule with the highest priority).
+         */
+        position: number;
         /**
          * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
          */
@@ -9930,6 +9966,10 @@ export namespace instance {
          */
         portRange?: string;
         /**
+         * Position of the rule. Start at 1 (Rule with the highest priority).
+         */
+        position?: number;
+        /**
          * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
          */
         protocol?: string;
@@ -9958,6 +9998,10 @@ export namespace instance {
          * Computed port range for this rule (e.g: 1-1024, 22-22)
          */
         portRange?: string;
+        /**
+         * Position of the rule. Start at 1 (Rule with the highest priority)
+         */
+        position?: number;
         /**
          * Protocol for this rule (TCP, UDP, ICMP or ANY)
          */
@@ -9990,6 +10034,10 @@ export namespace instance {
          */
         portRange?: string;
         /**
+         * Position of the rule. Start at 1 (Rule with the highest priority).
+         */
+        position?: number;
+        /**
          * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
          */
         protocol?: string;
@@ -10018,6 +10066,10 @@ export namespace instance {
          * Computed port range for this rule (e.g: 1-1024, 22-22)
          */
         portRange?: string;
+        /**
+         * Position of the rule. Start at 1 (Rule with the highest priority)
+         */
+        position?: number;
         /**
          * Protocol for this rule (TCP, UDP, ICMP or ANY)
          */
@@ -12563,7 +12615,7 @@ export namespace network {
          */
         destination?: string;
         /**
-         * The ending port of the destination port range to which this rule applies (inclusive).
+         * The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
          */
         dstPortHigh?: number;
         /**
@@ -12579,7 +12631,7 @@ export namespace network {
          */
         source?: string;
         /**
-         * The ending port of the source port range to which this rule applies (inclusive).
+         * The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
          */
         srcPortHigh?: number;
         /**
@@ -12624,7 +12676,7 @@ export namespace network {
          */
         destination: string;
         /**
-         * Ending port of the destination port range to which this rule applies (inclusive)
+         * Ending port of the destination port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
          */
         dstPortHigh: number;
         /**
@@ -12640,7 +12692,7 @@ export namespace network {
          */
         source: string;
         /**
-         * Ending port of the source port range to which this rule applies (inclusive)
+         * Ending port of the source port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
          */
         srcPortHigh: number;
         /**
