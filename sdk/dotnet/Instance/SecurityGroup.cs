@@ -37,17 +37,20 @@ namespace Pulumiverse.Scaleway.Instance
     ///                 Action = "accept",
     ///                 Port = 22,
     ///                 IpRange = "212.47.225.64/32",
+    ///                 Position = 1,
     ///             },
     ///             new Scaleway.Instance.Inputs.SecurityGroupInboundRuleArgs
     ///             {
     ///                 Action = "accept",
     ///                 Port = 80,
+    ///                 Position = 2,
     ///             },
     ///             new Scaleway.Instance.Inputs.SecurityGroupInboundRuleArgs
     ///             {
     ///                 Action = "accept",
     ///                 Protocol = "UDP",
     ///                 PortRange = "22-23",
+    ///                 Position = 3,
     ///             },
     ///         },
     ///     });

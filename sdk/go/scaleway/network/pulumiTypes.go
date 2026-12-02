@@ -20,7 +20,7 @@ type AclRule struct {
 	Description *string `pulumi:"description"`
 	// The destination IP range to which this rule applies (CIDR notation with subnet mask).
 	Destination *string `pulumi:"destination"`
-	// The ending port of the destination port range to which this rule applies (inclusive).
+	// The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
 	DstPortHigh *int `pulumi:"dstPortHigh"`
 	// The starting port of the destination port range to which this rule applies (inclusive).
 	DstPortLow *int `pulumi:"dstPortLow"`
@@ -28,7 +28,7 @@ type AclRule struct {
 	Protocol *string `pulumi:"protocol"`
 	// The Source IP range to which this rule applies (CIDR notation with subnet mask).
 	Source *string `pulumi:"source"`
-	// The ending port of the source port range to which this rule applies (inclusive).
+	// The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
 	SrcPortHigh *int `pulumi:"srcPortHigh"`
 	// The starting port of the source port range to which this rule applies (inclusive).
 	SrcPortLow *int `pulumi:"srcPortLow"`
@@ -52,7 +52,7 @@ type AclRuleArgs struct {
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// The destination IP range to which this rule applies (CIDR notation with subnet mask).
 	Destination pulumi.StringPtrInput `pulumi:"destination"`
-	// The ending port of the destination port range to which this rule applies (inclusive).
+	// The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
 	DstPortHigh pulumi.IntPtrInput `pulumi:"dstPortHigh"`
 	// The starting port of the destination port range to which this rule applies (inclusive).
 	DstPortLow pulumi.IntPtrInput `pulumi:"dstPortLow"`
@@ -60,7 +60,7 @@ type AclRuleArgs struct {
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 	// The Source IP range to which this rule applies (CIDR notation with subnet mask).
 	Source pulumi.StringPtrInput `pulumi:"source"`
-	// The ending port of the source port range to which this rule applies (inclusive).
+	// The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
 	SrcPortHigh pulumi.IntPtrInput `pulumi:"srcPortHigh"`
 	// The starting port of the source port range to which this rule applies (inclusive).
 	SrcPortLow pulumi.IntPtrInput `pulumi:"srcPortLow"`
@@ -132,7 +132,7 @@ func (o AclRuleOutput) Destination() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AclRule) *string { return v.Destination }).(pulumi.StringPtrOutput)
 }
 
-// The ending port of the destination port range to which this rule applies (inclusive).
+// The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
 func (o AclRuleOutput) DstPortHigh() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AclRule) *int { return v.DstPortHigh }).(pulumi.IntPtrOutput)
 }
@@ -152,7 +152,7 @@ func (o AclRuleOutput) Source() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AclRule) *string { return v.Source }).(pulumi.StringPtrOutput)
 }
 
-// The ending port of the source port range to which this rule applies (inclusive).
+// The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
 func (o AclRuleOutput) SrcPortHigh() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AclRule) *int { return v.SrcPortHigh }).(pulumi.IntPtrOutput)
 }
@@ -831,7 +831,7 @@ type GetAclRule struct {
 	Description string `pulumi:"description"`
 	// Destination IP range to which this rule applies (CIDR notation with subnet mask)
 	Destination string `pulumi:"destination"`
-	// Ending port of the destination port range to which this rule applies (inclusive)
+	// Ending port of the destination port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
 	DstPortHigh int `pulumi:"dstPortHigh"`
 	// Starting port of the destination port range to which this rule applies (inclusive)
 	DstPortLow int `pulumi:"dstPortLow"`
@@ -839,7 +839,7 @@ type GetAclRule struct {
 	Protocol string `pulumi:"protocol"`
 	// Source IP range to which this rule applies (CIDR notation with subnet mask)
 	Source string `pulumi:"source"`
-	// Ending port of the source port range to which this rule applies (inclusive)
+	// Ending port of the source port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
 	SrcPortHigh int `pulumi:"srcPortHigh"`
 	// Starting port of the source port range to which this rule applies (inclusive)
 	SrcPortLow int `pulumi:"srcPortLow"`
@@ -863,7 +863,7 @@ type GetAclRuleArgs struct {
 	Description pulumi.StringInput `pulumi:"description"`
 	// Destination IP range to which this rule applies (CIDR notation with subnet mask)
 	Destination pulumi.StringInput `pulumi:"destination"`
-	// Ending port of the destination port range to which this rule applies (inclusive)
+	// Ending port of the destination port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
 	DstPortHigh pulumi.IntInput `pulumi:"dstPortHigh"`
 	// Starting port of the destination port range to which this rule applies (inclusive)
 	DstPortLow pulumi.IntInput `pulumi:"dstPortLow"`
@@ -871,7 +871,7 @@ type GetAclRuleArgs struct {
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 	// Source IP range to which this rule applies (CIDR notation with subnet mask)
 	Source pulumi.StringInput `pulumi:"source"`
-	// Ending port of the source port range to which this rule applies (inclusive)
+	// Ending port of the source port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
 	SrcPortHigh pulumi.IntInput `pulumi:"srcPortHigh"`
 	// Starting port of the source port range to which this rule applies (inclusive)
 	SrcPortLow pulumi.IntInput `pulumi:"srcPortLow"`
@@ -943,7 +943,7 @@ func (o GetAclRuleOutput) Destination() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclRule) string { return v.Destination }).(pulumi.StringOutput)
 }
 
-// Ending port of the destination port range to which this rule applies (inclusive)
+// Ending port of the destination port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
 func (o GetAclRuleOutput) DstPortHigh() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAclRule) int { return v.DstPortHigh }).(pulumi.IntOutput)
 }
@@ -963,7 +963,7 @@ func (o GetAclRuleOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclRule) string { return v.Source }).(pulumi.StringOutput)
 }
 
-// Ending port of the source port range to which this rule applies (inclusive)
+// Ending port of the source port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535
 func (o GetAclRuleOutput) SrcPortHigh() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAclRule) int { return v.SrcPortHigh }).(pulumi.IntOutput)
 }

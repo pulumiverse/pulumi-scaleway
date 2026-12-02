@@ -43,7 +43,7 @@ import (
 //					&network.AclRuleArgs{
 //						Protocol:    pulumi.String("TCP"),
 //						SrcPortLow:  pulumi.Int(0),
-//						SrcPortHigh: pulumi.Int(0),
+//						SrcPortHigh: pulumi.Int(65535),
 //						DstPortLow:  pulumi.Int(80),
 //						DstPortHigh: pulumi.Int(80),
 //						Source:      pulumi.String("0.0.0.0/0"),

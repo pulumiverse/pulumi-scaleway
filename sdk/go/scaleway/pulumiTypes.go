@@ -9524,6 +9524,8 @@ type InstanceSecurityGroupInboundRule struct {
 	// If no `port` nor `portRange` are specified, rule will apply to all port.
 	// Only one of `port` and `portRange` should be specified.
 	PortRange *string `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority).
+	Position *int `pulumi:"position"`
 	// The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 	Protocol *string `pulumi:"protocol"`
 }
@@ -9554,6 +9556,8 @@ type InstanceSecurityGroupInboundRuleArgs struct {
 	// If no `port` nor `portRange` are specified, rule will apply to all port.
 	// Only one of `port` and `portRange` should be specified.
 	PortRange pulumi.StringPtrInput `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority).
+	Position pulumi.IntPtrInput `pulumi:"position"`
 	// The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
@@ -9638,6 +9642,11 @@ func (o InstanceSecurityGroupInboundRuleOutput) PortRange() pulumi.StringPtrOutp
 	return o.ApplyT(func(v InstanceSecurityGroupInboundRule) *string { return v.PortRange }).(pulumi.StringPtrOutput)
 }
 
+// Position of the rule. Start at 1 (Rule with the highest priority).
+func (o InstanceSecurityGroupInboundRuleOutput) Position() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceSecurityGroupInboundRule) *int { return v.Position }).(pulumi.IntPtrOutput)
+}
+
 // The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 func (o InstanceSecurityGroupInboundRuleOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceSecurityGroupInboundRule) *string { return v.Protocol }).(pulumi.StringPtrOutput)
@@ -9676,6 +9685,8 @@ type InstanceSecurityGroupOutboundRule struct {
 	Port *int `pulumi:"port"`
 	// Computed port range for this rule (e.g: 1-1024, 22-22)
 	PortRange *string `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority)
+	Position *int `pulumi:"position"`
 	// Protocol for this rule (TCP, UDP, ICMP or ANY)
 	Protocol *string `pulumi:"protocol"`
 }
@@ -9704,6 +9715,8 @@ type InstanceSecurityGroupOutboundRuleArgs struct {
 	Port pulumi.IntPtrInput `pulumi:"port"`
 	// Computed port range for this rule (e.g: 1-1024, 22-22)
 	PortRange pulumi.StringPtrInput `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority)
+	Position pulumi.IntPtrInput `pulumi:"position"`
 	// Protocol for this rule (TCP, UDP, ICMP or ANY)
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
@@ -9786,6 +9799,11 @@ func (o InstanceSecurityGroupOutboundRuleOutput) PortRange() pulumi.StringPtrOut
 	return o.ApplyT(func(v InstanceSecurityGroupOutboundRule) *string { return v.PortRange }).(pulumi.StringPtrOutput)
 }
 
+// Position of the rule. Start at 1 (Rule with the highest priority)
+func (o InstanceSecurityGroupOutboundRuleOutput) Position() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceSecurityGroupOutboundRule) *int { return v.Position }).(pulumi.IntPtrOutput)
+}
+
 // Protocol for this rule (TCP, UDP, ICMP or ANY)
 func (o InstanceSecurityGroupOutboundRuleOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceSecurityGroupOutboundRule) *string { return v.Protocol }).(pulumi.StringPtrOutput)
@@ -9826,6 +9844,8 @@ type InstanceSecurityGroupRulesInboundRule struct {
 	// If no `port` nor `portRange` are specified, rule will apply to all port.
 	// Only one of `port` and `portRange` should be specified.
 	PortRange *string `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority).
+	Position *int `pulumi:"position"`
 	// The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 	Protocol *string `pulumi:"protocol"`
 }
@@ -9856,6 +9876,8 @@ type InstanceSecurityGroupRulesInboundRuleArgs struct {
 	// If no `port` nor `portRange` are specified, rule will apply to all port.
 	// Only one of `port` and `portRange` should be specified.
 	PortRange pulumi.StringPtrInput `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority).
+	Position pulumi.IntPtrInput `pulumi:"position"`
 	// The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
@@ -9940,6 +9962,11 @@ func (o InstanceSecurityGroupRulesInboundRuleOutput) PortRange() pulumi.StringPt
 	return o.ApplyT(func(v InstanceSecurityGroupRulesInboundRule) *string { return v.PortRange }).(pulumi.StringPtrOutput)
 }
 
+// Position of the rule. Start at 1 (Rule with the highest priority).
+func (o InstanceSecurityGroupRulesInboundRuleOutput) Position() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceSecurityGroupRulesInboundRule) *int { return v.Position }).(pulumi.IntPtrOutput)
+}
+
 // The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 func (o InstanceSecurityGroupRulesInboundRuleOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceSecurityGroupRulesInboundRule) *string { return v.Protocol }).(pulumi.StringPtrOutput)
@@ -9978,6 +10005,8 @@ type InstanceSecurityGroupRulesOutboundRule struct {
 	Port *int `pulumi:"port"`
 	// Computed port range for this rule (e.g: 1-1024, 22-22)
 	PortRange *string `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority)
+	Position *int `pulumi:"position"`
 	// Protocol for this rule (TCP, UDP, ICMP or ANY)
 	Protocol *string `pulumi:"protocol"`
 }
@@ -10006,6 +10035,8 @@ type InstanceSecurityGroupRulesOutboundRuleArgs struct {
 	Port pulumi.IntPtrInput `pulumi:"port"`
 	// Computed port range for this rule (e.g: 1-1024, 22-22)
 	PortRange pulumi.StringPtrInput `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority)
+	Position pulumi.IntPtrInput `pulumi:"position"`
 	// Protocol for this rule (TCP, UDP, ICMP or ANY)
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
@@ -10086,6 +10117,11 @@ func (o InstanceSecurityGroupRulesOutboundRuleOutput) Port() pulumi.IntPtrOutput
 // Computed port range for this rule (e.g: 1-1024, 22-22)
 func (o InstanceSecurityGroupRulesOutboundRuleOutput) PortRange() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceSecurityGroupRulesOutboundRule) *string { return v.PortRange }).(pulumi.StringPtrOutput)
+}
+
+// Position of the rule. Start at 1 (Rule with the highest priority)
+func (o InstanceSecurityGroupRulesOutboundRuleOutput) Position() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceSecurityGroupRulesOutboundRule) *int { return v.Position }).(pulumi.IntPtrOutput)
 }
 
 // Protocol for this rule (TCP, UDP, ICMP or ANY)
@@ -26759,6 +26795,8 @@ type GetInstanceSecurityGroupInboundRule struct {
 	// If no `port` nor `portRange` are specified, rule will apply to all port.
 	// Only one of `port` and `portRange` should be specified.
 	PortRange string `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority).
+	Position int `pulumi:"position"`
 	// The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 	Protocol string `pulumi:"protocol"`
 }
@@ -26787,6 +26825,8 @@ type GetInstanceSecurityGroupInboundRuleArgs struct {
 	// If no `port` nor `portRange` are specified, rule will apply to all port.
 	// Only one of `port` and `portRange` should be specified.
 	PortRange pulumi.StringInput `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority).
+	Position pulumi.IntInput `pulumi:"position"`
 	// The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
@@ -26869,6 +26909,11 @@ func (o GetInstanceSecurityGroupInboundRuleOutput) PortRange() pulumi.StringOutp
 	return o.ApplyT(func(v GetInstanceSecurityGroupInboundRule) string { return v.PortRange }).(pulumi.StringOutput)
 }
 
+// Position of the rule. Start at 1 (Rule with the highest priority).
+func (o GetInstanceSecurityGroupInboundRuleOutput) Position() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceSecurityGroupInboundRule) int { return v.Position }).(pulumi.IntOutput)
+}
+
 // The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 func (o GetInstanceSecurityGroupInboundRuleOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceSecurityGroupInboundRule) string { return v.Protocol }).(pulumi.StringOutput)
@@ -26907,6 +26952,8 @@ type GetInstanceSecurityGroupOutboundRule struct {
 	// If no `port` nor `portRange` are specified, rule will apply to all port.
 	// Only one of `port` and `portRange` should be specified.
 	PortRange string `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority).
+	Position int `pulumi:"position"`
 	// The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 	Protocol string `pulumi:"protocol"`
 }
@@ -26935,6 +26982,8 @@ type GetInstanceSecurityGroupOutboundRuleArgs struct {
 	// If no `port` nor `portRange` are specified, rule will apply to all port.
 	// Only one of `port` and `portRange` should be specified.
 	PortRange pulumi.StringInput `pulumi:"portRange"`
+	// Position of the rule. Start at 1 (Rule with the highest priority).
+	Position pulumi.IntInput `pulumi:"position"`
 	// The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
@@ -27015,6 +27064,11 @@ func (o GetInstanceSecurityGroupOutboundRuleOutput) Port() pulumi.IntOutput {
 // Only one of `port` and `portRange` should be specified.
 func (o GetInstanceSecurityGroupOutboundRuleOutput) PortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceSecurityGroupOutboundRule) string { return v.PortRange }).(pulumi.StringOutput)
+}
+
+// Position of the rule. Start at 1 (Rule with the highest priority).
+func (o GetInstanceSecurityGroupOutboundRuleOutput) Position() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceSecurityGroupOutboundRule) int { return v.Position }).(pulumi.IntOutput)
 }
 
 // The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.

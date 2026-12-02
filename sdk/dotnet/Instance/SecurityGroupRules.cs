@@ -44,6 +44,7 @@ namespace Pulumiverse.Scaleway.Instance
     ///                 Action = "accept",
     ///                 Port = 80,
     ///                 IpRange = "0.0.0.0/0",
+    ///                 Position = 1,
     ///             },
     ///         },
     ///     });

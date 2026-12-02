@@ -25,15 +25,18 @@ import * as utilities from "./utilities";
  *             action: "accept",
  *             port: 22,
  *             ipRange: "212.47.225.64/32",
+ *             position: 1,
  *         },
  *         {
  *             action: "accept",
  *             port: 80,
+ *             position: 2,
  *         },
  *         {
  *             action: "accept",
  *             protocol: "UDP",
  *             portRange: "22-23",
+ *             position: 3,
  *         },
  *     ],
  * });

@@ -176,6 +176,7 @@ class GetSnapshotsSnapshotResult(dict):
                  name: _builtins.str,
                  project_id: _builtins.str,
                  srn: _builtins.str,
+                 status: _builtins.str,
                  tags: Sequence[_builtins.str],
                  volume_id: _builtins.str,
                  zone: _builtins.str):
@@ -185,6 +186,7 @@ class GetSnapshotsSnapshotResult(dict):
         :param _builtins.str name: Filter snapshots by their name. Snapshots with a matching name are listed.
         :param _builtins.str project_id: The ID of the Project the snapshots are associated with, used as filter.
         :param _builtins.str srn: The Scaleway Resource Name (SRN) of the snapshot.
+        :param _builtins.str status: The current status of the snapshot (`available`, `in_use`, `error`, ...).
         :param Sequence[_builtins.str] tags: List of tags used as filter. Snapshots with one or more matching tags are listed.
         :param _builtins.str volume_id: The ID of the volume the snapshots were created from, used as filter. Can be a bare UUID or a zoned ID (`zone/uuid`).
         :param _builtins.str zone: `zone`) The zone in which snapshots exist.
@@ -194,6 +196,7 @@ class GetSnapshotsSnapshotResult(dict):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "srn", srn)
+        pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "volume_id", volume_id)
         pulumi.set(__self__, "zone", zone)
@@ -237,6 +240,14 @@ class GetSnapshotsSnapshotResult(dict):
         The Scaleway Resource Name (SRN) of the snapshot.
         """
         return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The current status of the snapshot (`available`, `in_use`, `error`, ...).
+        """
+        return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter

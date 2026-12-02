@@ -1162,6 +1162,10 @@ export interface InstanceSecurityGroupInboundRule {
      */
     portRange?: pulumi.Input<string | undefined>;
     /**
+     * Position of the rule. Start at 1 (Rule with the highest priority).
+     */
+    position?: pulumi.Input<number | undefined>;
+    /**
      * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
      */
     protocol?: pulumi.Input<string | undefined>;
@@ -1190,6 +1194,10 @@ export interface InstanceSecurityGroupOutboundRule {
      * Computed port range for this rule (e.g: 1-1024, 22-22)
      */
     portRange?: pulumi.Input<string | undefined>;
+    /**
+     * Position of the rule. Start at 1 (Rule with the highest priority)
+     */
+    position?: pulumi.Input<number | undefined>;
     /**
      * Protocol for this rule (TCP, UDP, ICMP or ANY)
      */
@@ -1222,6 +1230,10 @@ export interface InstanceSecurityGroupRulesInboundRule {
      */
     portRange?: pulumi.Input<string | undefined>;
     /**
+     * Position of the rule. Start at 1 (Rule with the highest priority).
+     */
+    position?: pulumi.Input<number | undefined>;
+    /**
      * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
      */
     protocol?: pulumi.Input<string | undefined>;
@@ -1250,6 +1262,10 @@ export interface InstanceSecurityGroupRulesOutboundRule {
      * Computed port range for this rule (e.g: 1-1024, 22-22)
      */
     portRange?: pulumi.Input<string | undefined>;
+    /**
+     * Position of the rule. Start at 1 (Rule with the highest priority)
+     */
+    position?: pulumi.Input<number | undefined>;
     /**
      * Protocol for this rule (TCP, UDP, ICMP or ANY)
      */
@@ -4845,6 +4861,10 @@ export namespace instance {
          */
         portRange?: pulumi.Input<string | undefined>;
         /**
+         * Position of the rule. Start at 1 (Rule with the highest priority).
+         */
+        position?: pulumi.Input<number | undefined>;
+        /**
          * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
          */
         protocol?: pulumi.Input<string | undefined>;
@@ -4873,6 +4893,10 @@ export namespace instance {
          * Computed port range for this rule (e.g: 1-1024, 22-22)
          */
         portRange?: pulumi.Input<string | undefined>;
+        /**
+         * Position of the rule. Start at 1 (Rule with the highest priority)
+         */
+        position?: pulumi.Input<number | undefined>;
         /**
          * Protocol for this rule (TCP, UDP, ICMP or ANY)
          */
@@ -4905,6 +4929,10 @@ export namespace instance {
          */
         portRange?: pulumi.Input<string | undefined>;
         /**
+         * Position of the rule. Start at 1 (Rule with the highest priority).
+         */
+        position?: pulumi.Input<number | undefined>;
+        /**
          * The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
          */
         protocol?: pulumi.Input<string | undefined>;
@@ -4933,6 +4961,10 @@ export namespace instance {
          * Computed port range for this rule (e.g: 1-1024, 22-22)
          */
         portRange?: pulumi.Input<string | undefined>;
+        /**
+         * Position of the rule. Start at 1 (Rule with the highest priority)
+         */
+        position?: pulumi.Input<number | undefined>;
         /**
          * Protocol for this rule (TCP, UDP, ICMP or ANY)
          */
@@ -6167,7 +6199,7 @@ export namespace network {
          */
         destination?: pulumi.Input<string | undefined>;
         /**
-         * The ending port of the destination port range to which this rule applies (inclusive).
+         * The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
          */
         dstPortHigh?: pulumi.Input<number | undefined>;
         /**
@@ -6183,7 +6215,7 @@ export namespace network {
          */
         source?: pulumi.Input<string | undefined>;
         /**
-         * The ending port of the source port range to which this rule applies (inclusive).
+         * The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
          */
         srcPortHigh?: pulumi.Input<number | undefined>;
         /**

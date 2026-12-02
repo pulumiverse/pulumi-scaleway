@@ -7,11 +7,50 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * > **Important:** The resource `scaleway.observability.Token` is deprecated.
+ * Please use IAM authentication instead. You will find an implementation example in the IAM authentication section below.
+ *
  * The `scaleway.observability.Token` resource allows you to create and manage your Cockpit [tokens](https://www.scaleway.com/en/docs/observability/cockpit/concepts/#tokens).
  *
  * Refer to Cockpit's [product documentation](https://www.scaleway.com/en/docs/observability/cockpit/concepts/) and [API documentation](https://www.scaleway.com/en/developers/api/cockpit/regional-api) for more information.
  *
  * ## Example Usage
+ *
+ * ### Authenticating to Cockpit with IAM
+ *
+ * Prefer an IAM application and API key over `scaleway.observability.Token`. Use the secret key in the `X-Auth-Token` header (not `Authorization: Bearer`) when pushing metrics/logs or querying Loki.
+ *
+ * Shared IAM + Cockpit setup:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as scaleway from "@pulumiverse/scaleway";
+ *
+ * const _default = scaleway.account.getProject({
+ *     name: "default",
+ * });
+ * const cockpitAuth = new scaleway.iam.Application("cockpit_auth", {name: "cockpit-auth"});
+ * const observability = new scaleway.iam.Policy("observability", {
+ *     applicationId: cockpitAuth.id,
+ *     rules: [{
+ *         projectIds: [_default.then(_default => _default.id)],
+ *         permissionSetNames: ["ObservabilityFullAccess"],
+ *     }],
+ * });
+ * const metrics = new scaleway.observability.Source("metrics", {
+ *     name: "my-metrics",
+ *     type: "metrics",
+ *     retentionDays: 31,
+ * });
+ * const logs = new scaleway.observability.Source("logs", {
+ *     name: "my-logs",
+ *     type: "logs",
+ *     retentionDays: 7,
+ * });
+ * export const metricsPushUrl = metrics.pushUrl;
+ * export const logsUrl = logs.url;
+ * export const logsPushUrl = logs.pushUrl;
+ * ```
  *
  * ### Use a Cockpit token
  *

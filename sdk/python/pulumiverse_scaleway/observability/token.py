@@ -224,11 +224,46 @@ class Token(pulumi.CustomResource):
                  scopes: pulumi.Input[Optional[Union['TokenScopesArgs', 'TokenScopesArgsDict', 'outputs.TokenScopes']]] = None,
                  __props__=None):
         """
+        > **Important:** The resource `observability.Token` is deprecated.
+        Please use IAM authentication instead. You will find an implementation example in the IAM authentication section below.
+
         The `observability.Token` resource allows you to create and manage your Cockpit [tokens](https://www.scaleway.com/en/docs/observability/cockpit/concepts/#tokens).
 
         Refer to Cockpit's [product documentation](https://www.scaleway.com/en/docs/observability/cockpit/concepts/) and [API documentation](https://www.scaleway.com/en/developers/api/cockpit/regional-api) for more information.
 
         ## Example Usage
+
+        ### Authenticating to Cockpit with IAM
+
+        Prefer an IAM application and API key over `observability.Token`. Use the secret key in the `X-Auth-Token` header (not `Authorization: Bearer`) when pushing metrics/logs or querying Loki.
+
+        Shared IAM + Cockpit setup:
+
+        ```python
+        import pulumi
+        import pulumi_scaleway as scaleway
+        import pulumiverse_scaleway as scaleway
+
+        default = scaleway.account.get_project(name="default")
+        cockpit_auth = scaleway.iam.Application("cockpit_auth", name="cockpit-auth")
+        observability = scaleway.iam.Policy("observability",
+            application_id=cockpit_auth.id,
+            rules=[{
+                "project_ids": [default.id],
+                "permission_set_names": ["ObservabilityFullAccess"],
+            }])
+        metrics = scaleway.observability.Source("metrics",
+            name="my-metrics",
+            type="metrics",
+            retention_days=31)
+        logs = scaleway.observability.Source("logs",
+            name="my-logs",
+            type="logs",
+            retention_days=7)
+        pulumi.export("metricsPushUrl", metrics.push_url)
+        pulumi.export("logsUrl", logs.url)
+        pulumi.export("logsPushUrl", logs.push_url)
+        ```
 
         ### Use a Cockpit token
 
@@ -289,11 +324,46 @@ class Token(pulumi.CustomResource):
                  args: Optional[TokenArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        > **Important:** The resource `observability.Token` is deprecated.
+        Please use IAM authentication instead. You will find an implementation example in the IAM authentication section below.
+
         The `observability.Token` resource allows you to create and manage your Cockpit [tokens](https://www.scaleway.com/en/docs/observability/cockpit/concepts/#tokens).
 
         Refer to Cockpit's [product documentation](https://www.scaleway.com/en/docs/observability/cockpit/concepts/) and [API documentation](https://www.scaleway.com/en/developers/api/cockpit/regional-api) for more information.
 
         ## Example Usage
+
+        ### Authenticating to Cockpit with IAM
+
+        Prefer an IAM application and API key over `observability.Token`. Use the secret key in the `X-Auth-Token` header (not `Authorization: Bearer`) when pushing metrics/logs or querying Loki.
+
+        Shared IAM + Cockpit setup:
+
+        ```python
+        import pulumi
+        import pulumi_scaleway as scaleway
+        import pulumiverse_scaleway as scaleway
+
+        default = scaleway.account.get_project(name="default")
+        cockpit_auth = scaleway.iam.Application("cockpit_auth", name="cockpit-auth")
+        observability = scaleway.iam.Policy("observability",
+            application_id=cockpit_auth.id,
+            rules=[{
+                "project_ids": [default.id],
+                "permission_set_names": ["ObservabilityFullAccess"],
+            }])
+        metrics = scaleway.observability.Source("metrics",
+            name="my-metrics",
+            type="metrics",
+            retention_days=31)
+        logs = scaleway.observability.Source("logs",
+            name="my-logs",
+            type="logs",
+            retention_days=7)
+        pulumi.export("metricsPushUrl", metrics.push_url)
+        pulumi.export("logsUrl", logs.url)
+        pulumi.export("logsPushUrl", logs.push_url)
+        ```
 
         ### Use a Cockpit token
 

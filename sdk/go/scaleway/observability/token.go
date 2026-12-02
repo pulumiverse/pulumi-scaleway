@@ -11,11 +11,87 @@ import (
 	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/internal"
 )
 
+// > **Important:** The resource `observability.Token` is deprecated.
+// Please use IAM authentication instead. You will find an implementation example in the IAM authentication section below.
+//
 // The `observability.Token` resource allows you to create and manage your Cockpit [tokens](https://www.scaleway.com/en/docs/observability/cockpit/concepts/#tokens).
 //
 // Refer to Cockpit's [product documentation](https://www.scaleway.com/en/docs/observability/cockpit/concepts/) and [API documentation](https://www.scaleway.com/en/developers/api/cockpit/regional-api) for more information.
 //
 // ## Example Usage
+//
+// ### Authenticating to Cockpit with IAM
+//
+// Prefer an IAM application and API key over `observability.Token`. Use the secret key in the `X-Auth-Token` header (not `Authorization: Bearer`) when pushing metrics/logs or querying Loki.
+//
+// Shared IAM + Cockpit setup:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/account"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/iam"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/observability"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_default, err := account.LookupProject(ctx, &account.LookupProjectArgs{
+//				Name: pulumi.StringRef("default"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			cockpitAuth, err := iam.NewApplication(ctx, "cockpit_auth", &iam.ApplicationArgs{
+//				Name: pulumi.String("cockpit-auth"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = iam.NewPolicy(ctx, "observability", &iam.PolicyArgs{
+//				ApplicationId: cockpitAuth.ID(),
+//				Rules: iam.PolicyRuleArray{
+//					&iam.PolicyRuleArgs{
+//						ProjectIds: pulumi.StringArray{
+//							pulumi.String(_default.Id),
+//						},
+//						PermissionSetNames: pulumi.StringArray{
+//							pulumi.String("ObservabilityFullAccess"),
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			metrics, err := observability.NewSource(ctx, "metrics", &observability.SourceArgs{
+//				Name:          pulumi.String("my-metrics"),
+//				Type:          pulumi.String("metrics"),
+//				RetentionDays: pulumi.Int(31),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			logs, err := observability.NewSource(ctx, "logs", &observability.SourceArgs{
+//				Name:          pulumi.String("my-logs"),
+//				Type:          pulumi.String("logs"),
+//				RetentionDays: pulumi.Int(7),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("metricsPushUrl", metrics.PushUrl)
+//			ctx.Export("logsUrl", logs.Url)
+//			ctx.Export("logsPushUrl", logs.PushUrl)
+//			return nil
+//		})
+//	}
+//
+// ```
 //
 // ### Use a Cockpit token
 //

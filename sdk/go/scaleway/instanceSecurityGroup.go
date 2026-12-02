@@ -37,18 +37,21 @@ import (
 //				InboundDefaultPolicy: pulumi.String("drop"),
 //				InboundRules: instance.SecurityGroupInboundRuleArray{
 //					&instance.SecurityGroupInboundRuleArgs{
-//						Action:  pulumi.String("accept"),
-//						Port:    pulumi.Int(22),
-//						IpRange: pulumi.String("212.47.225.64/32"),
+//						Action:   pulumi.String("accept"),
+//						Port:     pulumi.Int(22),
+//						IpRange:  pulumi.String("212.47.225.64/32"),
+//						Position: pulumi.Int(1),
 //					},
 //					&instance.SecurityGroupInboundRuleArgs{
-//						Action: pulumi.String("accept"),
-//						Port:   pulumi.Int(80),
+//						Action:   pulumi.String("accept"),
+//						Port:     pulumi.Int(80),
+//						Position: pulumi.Int(2),
 //					},
 //					&instance.SecurityGroupInboundRuleArgs{
 //						Action:    pulumi.String("accept"),
 //						Protocol:  pulumi.String("UDP"),
 //						PortRange: pulumi.String("22-23"),
+//						Position:  pulumi.Int(3),
 //					},
 //				},
 //			})

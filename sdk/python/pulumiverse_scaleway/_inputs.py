@@ -5200,6 +5200,10 @@ class InstanceSecurityGroupInboundRuleArgsDict(TypedDict):
     If no `port` nor `port_range` are specified, rule will apply to all port.
     Only one of `port` and `port_range` should be specified.
     """
+    position: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Position of the rule. Start at 1 (Rule with the highest priority).
+    """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
@@ -5213,6 +5217,7 @@ class InstanceSecurityGroupInboundRuleArgs:
                  ip_range: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  port_range: pulumi.Input[Optional[_builtins.str]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: The action to take when rule match. Possible values are: `accept` or `drop`.
@@ -5222,6 +5227,7 @@ class InstanceSecurityGroupInboundRuleArgs:
         :param pulumi.Input[_builtins.str] port_range: Need terraform >= 0.13.0 (Optional) The port range (e.g `22-23`) this rule applies to.
                If no `port` nor `port_range` are specified, rule will apply to all port.
                Only one of `port` and `port_range` should be specified.
+        :param pulumi.Input[_builtins.int] position: Position of the rule. Start at 1 (Rule with the highest priority).
         :param pulumi.Input[_builtins.str] protocol: The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
         """
         pulumi.set(__self__, "action", action)
@@ -5236,6 +5242,8 @@ class InstanceSecurityGroupInboundRuleArgs:
             pulumi.set(__self__, "port", port)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
 
@@ -5304,6 +5312,18 @@ class InstanceSecurityGroupInboundRuleArgs:
 
     @_builtins.property
     @pulumi.getter
+    def position(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority).
+        """
+        return pulumi.get(self, "position")
+
+    @position.setter
+    def position(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "position", value)
+
+    @_builtins.property
+    @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
@@ -5336,6 +5356,10 @@ class InstanceSecurityGroupOutboundRuleArgsDict(TypedDict):
     """
     Computed port range for this rule (e.g: 1-1024, 22-22)
     """
+    position: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Position of the rule. Start at 1 (Rule with the highest priority)
+    """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Protocol for this rule (TCP, UDP, ICMP or ANY)
@@ -5349,6 +5373,7 @@ class InstanceSecurityGroupOutboundRuleArgs:
                  ip_range: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  port_range: pulumi.Input[Optional[_builtins.str]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Action when rule match request (drop or accept)
@@ -5356,6 +5381,7 @@ class InstanceSecurityGroupOutboundRuleArgs:
         :param pulumi.Input[_builtins.str] ip_range: Ip range for this rule (e.g: 192.168.1.0/24). Only one of ip or ip_range should be provided
         :param pulumi.Input[_builtins.int] port: Network port for this rule
         :param pulumi.Input[_builtins.str] port_range: Computed port range for this rule (e.g: 1-1024, 22-22)
+        :param pulumi.Input[_builtins.int] position: Position of the rule. Start at 1 (Rule with the highest priority)
         :param pulumi.Input[_builtins.str] protocol: Protocol for this rule (TCP, UDP, ICMP or ANY)
         """
         pulumi.set(__self__, "action", action)
@@ -5370,6 +5396,8 @@ class InstanceSecurityGroupOutboundRuleArgs:
             pulumi.set(__self__, "port", port)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
 
@@ -5436,6 +5464,18 @@ class InstanceSecurityGroupOutboundRuleArgs:
 
     @_builtins.property
     @pulumi.getter
+    def position(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority)
+        """
+        return pulumi.get(self, "position")
+
+    @position.setter
+    def position(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "position", value)
+
+    @_builtins.property
+    @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Protocol for this rule (TCP, UDP, ICMP or ANY)
@@ -5470,6 +5510,10 @@ class InstanceSecurityGroupRulesInboundRuleArgsDict(TypedDict):
     If no `port` nor `port_range` are specified, rule will apply to all port.
     Only one of `port` and `port_range` should be specified.
     """
+    position: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Position of the rule. Start at 1 (Rule with the highest priority).
+    """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
@@ -5483,6 +5527,7 @@ class InstanceSecurityGroupRulesInboundRuleArgs:
                  ip_range: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  port_range: pulumi.Input[Optional[_builtins.str]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: The action to take when rule match. Possible values are: `accept` or `drop`.
@@ -5492,6 +5537,7 @@ class InstanceSecurityGroupRulesInboundRuleArgs:
         :param pulumi.Input[_builtins.str] port_range: Need terraform >= 0.13.0 (Optional) The port range (e.g `22-23`) this rule applies to.
                If no `port` nor `port_range` are specified, rule will apply to all port.
                Only one of `port` and `port_range` should be specified.
+        :param pulumi.Input[_builtins.int] position: Position of the rule. Start at 1 (Rule with the highest priority).
         :param pulumi.Input[_builtins.str] protocol: The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
         """
         pulumi.set(__self__, "action", action)
@@ -5506,6 +5552,8 @@ class InstanceSecurityGroupRulesInboundRuleArgs:
             pulumi.set(__self__, "port", port)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
 
@@ -5574,6 +5622,18 @@ class InstanceSecurityGroupRulesInboundRuleArgs:
 
     @_builtins.property
     @pulumi.getter
+    def position(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority).
+        """
+        return pulumi.get(self, "position")
+
+    @position.setter
+    def position(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "position", value)
+
+    @_builtins.property
+    @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
@@ -5606,6 +5666,10 @@ class InstanceSecurityGroupRulesOutboundRuleArgsDict(TypedDict):
     """
     Computed port range for this rule (e.g: 1-1024, 22-22)
     """
+    position: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Position of the rule. Start at 1 (Rule with the highest priority)
+    """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Protocol for this rule (TCP, UDP, ICMP or ANY)
@@ -5619,6 +5683,7 @@ class InstanceSecurityGroupRulesOutboundRuleArgs:
                  ip_range: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  port_range: pulumi.Input[Optional[_builtins.str]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Action when rule match request (drop or accept)
@@ -5626,6 +5691,7 @@ class InstanceSecurityGroupRulesOutboundRuleArgs:
         :param pulumi.Input[_builtins.str] ip_range: Ip range for this rule (e.g: 192.168.1.0/24). Only one of ip or ip_range should be provided
         :param pulumi.Input[_builtins.int] port: Network port for this rule
         :param pulumi.Input[_builtins.str] port_range: Computed port range for this rule (e.g: 1-1024, 22-22)
+        :param pulumi.Input[_builtins.int] position: Position of the rule. Start at 1 (Rule with the highest priority)
         :param pulumi.Input[_builtins.str] protocol: Protocol for this rule (TCP, UDP, ICMP or ANY)
         """
         pulumi.set(__self__, "action", action)
@@ -5640,6 +5706,8 @@ class InstanceSecurityGroupRulesOutboundRuleArgs:
             pulumi.set(__self__, "port", port)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
 
@@ -5703,6 +5771,18 @@ class InstanceSecurityGroupRulesOutboundRuleArgs:
     @port_range.setter
     def port_range(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "port_range", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def position(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority)
+        """
+        return pulumi.get(self, "position")
+
+    @position.setter
+    def position(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "position", value)
 
     @_builtins.property
     @pulumi.getter

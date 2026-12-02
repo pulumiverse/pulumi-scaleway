@@ -168,6 +168,7 @@ class _SnapshotState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  srn: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional['SnapshotTimeoutsArgs']] = None,
                  volume_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -181,6 +182,7 @@ class _SnapshotState:
         :param pulumi.Input[_builtins.str] name: The name of the snapshot. If not provided, a name will be randomly generated.
         :param pulumi.Input[_builtins.str] project_id: ). The ID of the Scaleway Project the snapshot is associated with.
         :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the snapshot.
+        :param pulumi.Input[_builtins.str] status: The current status of the snapshot (`available`, `in_use`, `error`, ...).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tags to apply to the snapshot.
         :param pulumi.Input['SnapshotTimeoutsArgs'] timeouts: The `timeouts` block allows you to configure how long Terraform waits for certain long-running operations. See the Increase Timeout in pulumi up guide for more details.
                
@@ -200,6 +202,8 @@ class _SnapshotState:
             pulumi.set(__self__, "project_id", project_id)
         if srn is not None:
             pulumi.set(__self__, "srn", srn)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if timeouts is not None:
@@ -280,6 +284,18 @@ class _SnapshotState:
     @srn.setter
     def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "srn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The current status of the snapshot (`available`, `in_use`, `error`, ...).
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
@@ -552,6 +568,7 @@ class Snapshot(pulumi.CustomResource):
             __props__.__dict__["zone"] = zone
             __props__.__dict__["kms_key_id"] = None
             __props__.__dict__["srn"] = None
+            __props__.__dict__["status"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/blockSnapshot:BlockSnapshot")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(Snapshot, __self__).__init__(
@@ -570,6 +587,7 @@ class Snapshot(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             srn: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             timeouts: pulumi.Input[Optional[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']]] = None,
             volume_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -587,6 +605,7 @@ class Snapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the snapshot. If not provided, a name will be randomly generated.
         :param pulumi.Input[_builtins.str] project_id: ). The ID of the Scaleway Project the snapshot is associated with.
         :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the snapshot.
+        :param pulumi.Input[_builtins.str] status: The current status of the snapshot (`available`, `in_use`, `error`, ...).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tags to apply to the snapshot.
         :param pulumi.Input[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']] timeouts: The `timeouts` block allows you to configure how long Terraform waits for certain long-running operations. See the Increase Timeout in pulumi up guide for more details.
                
@@ -604,6 +623,7 @@ class Snapshot(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["srn"] = srn
+        __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["timeouts"] = timeouts
         __props__.__dict__["volume_id"] = volume_id
@@ -619,6 +639,7 @@ class Snapshot(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             srn: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             timeouts: pulumi.Input[Optional[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']]] = None,
             volume_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -630,6 +651,7 @@ class Snapshot(pulumi.CustomResource):
         __props__["name"] = name
         __props__["projectId"] = project_id
         __props__["srn"] = srn
+        __props__["status"] = status
         __props__["tags"] = tags
         __props__["timeouts"] = timeouts
         __props__["volumeId"] = volume_id
@@ -683,6 +705,14 @@ class Snapshot(pulumi.CustomResource):
         The Scaleway Resource Name (SRN) of the snapshot.
         """
         return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Output[_builtins.str]:
+        """
+        The current status of the snapshot (`available`, `in_use`, `error`, ...).
+        """
+        return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter

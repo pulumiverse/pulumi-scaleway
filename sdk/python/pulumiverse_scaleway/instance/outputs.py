@@ -273,6 +273,7 @@ class SecurityGroupInboundRule(dict):
                  ip_range: Optional[_builtins.str] = None,
                  port: Optional[_builtins.int] = None,
                  port_range: Optional[_builtins.str] = None,
+                 position: Optional[_builtins.int] = None,
                  protocol: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: The action to take when rule match. Possible values are: `accept` or `drop`.
@@ -282,6 +283,7 @@ class SecurityGroupInboundRule(dict):
         :param _builtins.str port_range: Need terraform >= 0.13.0 (Optional) The port range (e.g `22-23`) this rule applies to.
                If no `port` nor `port_range` are specified, rule will apply to all port.
                Only one of `port` and `port_range` should be specified.
+        :param _builtins.int position: Position of the rule. Start at 1 (Rule with the highest priority).
         :param _builtins.str protocol: The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
         """
         pulumi.set(__self__, "action", action)
@@ -293,6 +295,8 @@ class SecurityGroupInboundRule(dict):
             pulumi.set(__self__, "port", port)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
 
@@ -341,6 +345,14 @@ class SecurityGroupInboundRule(dict):
 
     @_builtins.property
     @pulumi.getter
+    def position(self) -> Optional[_builtins.int]:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority).
+        """
+        return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
         The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
@@ -375,6 +387,7 @@ class SecurityGroupOutboundRule(dict):
                  ip_range: Optional[_builtins.str] = None,
                  port: Optional[_builtins.int] = None,
                  port_range: Optional[_builtins.str] = None,
+                 position: Optional[_builtins.int] = None,
                  protocol: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Action when rule match request (drop or accept)
@@ -382,6 +395,7 @@ class SecurityGroupOutboundRule(dict):
         :param _builtins.str ip_range: Ip range for this rule (e.g: 192.168.1.0/24). Only one of ip or ip_range should be provided
         :param _builtins.int port: Network port for this rule
         :param _builtins.str port_range: Computed port range for this rule (e.g: 1-1024, 22-22)
+        :param _builtins.int position: Position of the rule. Start at 1 (Rule with the highest priority)
         :param _builtins.str protocol: Protocol for this rule (TCP, UDP, ICMP or ANY)
         """
         pulumi.set(__self__, "action", action)
@@ -393,6 +407,8 @@ class SecurityGroupOutboundRule(dict):
             pulumi.set(__self__, "port", port)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
 
@@ -439,6 +455,14 @@ class SecurityGroupOutboundRule(dict):
 
     @_builtins.property
     @pulumi.getter
+    def position(self) -> Optional[_builtins.int]:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority)
+        """
+        return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
         Protocol for this rule (TCP, UDP, ICMP or ANY)
@@ -473,6 +497,7 @@ class SecurityGroupRulesInboundRule(dict):
                  ip_range: Optional[_builtins.str] = None,
                  port: Optional[_builtins.int] = None,
                  port_range: Optional[_builtins.str] = None,
+                 position: Optional[_builtins.int] = None,
                  protocol: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: The action to take when rule match. Possible values are: `accept` or `drop`.
@@ -482,6 +507,7 @@ class SecurityGroupRulesInboundRule(dict):
         :param _builtins.str port_range: Need terraform >= 0.13.0 (Optional) The port range (e.g `22-23`) this rule applies to.
                If no `port` nor `port_range` are specified, rule will apply to all port.
                Only one of `port` and `port_range` should be specified.
+        :param _builtins.int position: Position of the rule. Start at 1 (Rule with the highest priority).
         :param _builtins.str protocol: The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
         """
         pulumi.set(__self__, "action", action)
@@ -493,6 +519,8 @@ class SecurityGroupRulesInboundRule(dict):
             pulumi.set(__self__, "port", port)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
 
@@ -541,6 +569,14 @@ class SecurityGroupRulesInboundRule(dict):
 
     @_builtins.property
     @pulumi.getter
+    def position(self) -> Optional[_builtins.int]:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority).
+        """
+        return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
         The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
@@ -575,6 +611,7 @@ class SecurityGroupRulesOutboundRule(dict):
                  ip_range: Optional[_builtins.str] = None,
                  port: Optional[_builtins.int] = None,
                  port_range: Optional[_builtins.str] = None,
+                 position: Optional[_builtins.int] = None,
                  protocol: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Action when rule match request (drop or accept)
@@ -582,6 +619,7 @@ class SecurityGroupRulesOutboundRule(dict):
         :param _builtins.str ip_range: Ip range for this rule (e.g: 192.168.1.0/24). Only one of ip or ip_range should be provided
         :param _builtins.int port: Network port for this rule
         :param _builtins.str port_range: Computed port range for this rule (e.g: 1-1024, 22-22)
+        :param _builtins.int position: Position of the rule. Start at 1 (Rule with the highest priority)
         :param _builtins.str protocol: Protocol for this rule (TCP, UDP, ICMP or ANY)
         """
         pulumi.set(__self__, "action", action)
@@ -593,6 +631,8 @@ class SecurityGroupRulesOutboundRule(dict):
             pulumi.set(__self__, "port", port)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
 
@@ -636,6 +676,14 @@ class SecurityGroupRulesOutboundRule(dict):
         Computed port range for this rule (e.g: 1-1024, 22-22)
         """
         return pulumi.get(self, "port_range")
+
+    @_builtins.property
+    @pulumi.getter
+    def position(self) -> Optional[_builtins.int]:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority)
+        """
+        return pulumi.get(self, "position")
 
     @_builtins.property
     @pulumi.getter
@@ -1232,6 +1280,7 @@ class GetSecurityGroupInboundRuleResult(dict):
                  ip_range: _builtins.str,
                  port: _builtins.int,
                  port_range: _builtins.str,
+                 position: _builtins.int,
                  protocol: _builtins.str):
         """
         :param _builtins.str action: The action to take when rule match. Possible values are: `accept` or `drop`.
@@ -1241,6 +1290,7 @@ class GetSecurityGroupInboundRuleResult(dict):
         :param _builtins.str port_range: The port range (e.g `22-23`) this rule applies to.
                If no `port` nor `port_range` are specified, rule will apply to all port.
                Only one of `port` and `port_range` should be specified.
+        :param _builtins.int position: Position of the rule. Start at 1 (Rule with the highest priority).
         :param _builtins.str protocol: The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
         """
         pulumi.set(__self__, "action", action)
@@ -1248,6 +1298,7 @@ class GetSecurityGroupInboundRuleResult(dict):
         pulumi.set(__self__, "ip_range", ip_range)
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "port_range", port_range)
+        pulumi.set(__self__, "position", position)
         pulumi.set(__self__, "protocol", protocol)
 
     @_builtins.property
@@ -1291,6 +1342,14 @@ class GetSecurityGroupInboundRuleResult(dict):
         Only one of `port` and `port_range` should be specified.
         """
         return pulumi.get(self, "port_range")
+
+    @_builtins.property
+    @pulumi.getter
+    def position(self) -> _builtins.int:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority).
+        """
+        return pulumi.get(self, "position")
 
     @_builtins.property
     @pulumi.getter
@@ -1309,6 +1368,7 @@ class GetSecurityGroupOutboundRuleResult(dict):
                  ip_range: _builtins.str,
                  port: _builtins.int,
                  port_range: _builtins.str,
+                 position: _builtins.int,
                  protocol: _builtins.str):
         """
         :param _builtins.str action: The action to take when rule match. Possible values are: `accept` or `drop`.
@@ -1318,6 +1378,7 @@ class GetSecurityGroupOutboundRuleResult(dict):
         :param _builtins.str port_range: The port range (e.g `22-23`) this rule applies to.
                If no `port` nor `port_range` are specified, rule will apply to all port.
                Only one of `port` and `port_range` should be specified.
+        :param _builtins.int position: Position of the rule. Start at 1 (Rule with the highest priority).
         :param _builtins.str protocol: The protocol this rule apply to. Possible values are: `TCP`, `UDP`, `ICMP` or `ANY`.
         """
         pulumi.set(__self__, "action", action)
@@ -1325,6 +1386,7 @@ class GetSecurityGroupOutboundRuleResult(dict):
         pulumi.set(__self__, "ip_range", ip_range)
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "port_range", port_range)
+        pulumi.set(__self__, "position", position)
         pulumi.set(__self__, "protocol", protocol)
 
     @_builtins.property
@@ -1368,6 +1430,14 @@ class GetSecurityGroupOutboundRuleResult(dict):
         Only one of `port` and `port_range` should be specified.
         """
         return pulumi.get(self, "port_range")
+
+    @_builtins.property
+    @pulumi.getter
+    def position(self) -> _builtins.int:
+        """
+        Position of the rule. Start at 1 (Rule with the highest priority).
+        """
+        return pulumi.get(self, "position")
 
     @_builtins.property
     @pulumi.getter

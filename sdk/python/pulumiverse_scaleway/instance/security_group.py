@@ -494,15 +494,18 @@ class SecurityGroup(pulumi.CustomResource):
                     "action": "accept",
                     "port": 22,
                     "ip_range": "212.47.225.64/32",
+                    "position": 1,
                 },
                 {
                     "action": "accept",
                     "port": 80,
+                    "position": 2,
                 },
                 {
                     "action": "accept",
                     "protocol": "UDP",
                     "port_range": "22-23",
+                    "position": 3,
                 },
             ])
         ```
@@ -610,15 +613,18 @@ class SecurityGroup(pulumi.CustomResource):
                     "action": "accept",
                     "port": 22,
                     "ip_range": "212.47.225.64/32",
+                    "position": 1,
                 },
                 {
                     "action": "accept",
                     "port": 80,
+                    "position": 2,
                 },
                 {
                     "action": "accept",
                     "protocol": "UDP",
                     "port_range": "22-23",
+                    "position": 3,
                 },
             ])
         ```

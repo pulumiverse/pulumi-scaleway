@@ -26,7 +26,7 @@ class GetSnapshotResult:
     """
     A collection of values returned by getSnapshot.
     """
-    def __init__(__self__, id=None, kms_key_id=None, name=None, project_id=None, snapshot_id=None, srn=None, tags=None, volume_id=None, zone=None):
+    def __init__(__self__, id=None, kms_key_id=None, name=None, project_id=None, snapshot_id=None, srn=None, status=None, tags=None, volume_id=None, zone=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -45,6 +45,9 @@ class GetSnapshotResult:
         if srn and not isinstance(srn, str):
             raise TypeError("Expected argument 'srn' to be a str")
         pulumi.set(__self__, "srn", srn)
+        if status and not isinstance(status, str):
+            raise TypeError("Expected argument 'status' to be a str")
+        pulumi.set(__self__, "status", status)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -87,6 +90,11 @@ class GetSnapshotResult:
 
     @_builtins.property
     @pulumi.getter
+    def status(self) -> _builtins.str:
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "tags")
 
@@ -113,6 +121,7 @@ class AwaitableGetSnapshotResult(GetSnapshotResult):
             project_id=self.project_id,
             snapshot_id=self.snapshot_id,
             srn=self.srn,
+            status=self.status,
             tags=self.tags,
             volume_id=self.volume_id,
             zone=self.zone)
@@ -152,6 +161,7 @@ def get_snapshot(name: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         snapshot_id=pulumi.get(__ret__, 'snapshot_id'),
         srn=pulumi.get(__ret__, 'srn'),
+        status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         volume_id=pulumi.get(__ret__, 'volume_id'),
         zone=pulumi.get(__ret__, 'zone'))
@@ -188,6 +198,7 @@ def get_snapshot_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = 
         project_id=pulumi.get(__response__, 'project_id'),
         snapshot_id=pulumi.get(__response__, 'snapshot_id'),
         srn=pulumi.get(__response__, 'srn'),
+        status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags'),
         volume_id=pulumi.get(__response__, 'volume_id'),
         zone=pulumi.get(__response__, 'zone')))

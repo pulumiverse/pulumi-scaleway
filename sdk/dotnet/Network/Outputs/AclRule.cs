@@ -27,7 +27,7 @@ namespace Pulumiverse.Scaleway.Network.Outputs
         /// </summary>
         public readonly string? Destination;
         /// <summary>
-        /// The ending port of the destination port range to which this rule applies (inclusive).
+        /// The ending port of the destination port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
         /// </summary>
         public readonly int? DstPortHigh;
         /// <summary>
@@ -43,7 +43,7 @@ namespace Pulumiverse.Scaleway.Network.Outputs
         /// </summary>
         public readonly string? Source;
         /// <summary>
-        /// The ending port of the source port range to which this rule applies (inclusive).
+        /// The ending port of the source port range to which this rule applies (inclusive). A `0`-`0` range matches all ports and is stored as `0`-`65535`.
         /// </summary>
         public readonly int? SrcPortHigh;
         /// <summary>
