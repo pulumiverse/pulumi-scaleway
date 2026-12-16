@@ -89,65 +89,6 @@
                     }
                 }
             },
-            "scaleway_autoscaling_instance_group": {
-                "current": "scaleway:autoscaling/instanceGroup:InstanceGroup",
-                "majorVersion": 1,
-                "fields": {
-                    "capacity": {
-                        "maxItemsOne": false
-                    },
-                    "load_balancer": {
-                        "maxItemsOne": false,
-                        "elem": {
-                            "fields": {
-                                "backend_ids": {
-                                    "maxItemsOne": false
-                                }
-                            }
-                        }
-                    },
-                    "tags": {
-                        "maxItemsOne": false
-                    }
-                }
-            },
-            "scaleway_autoscaling_instance_policy": {
-                "current": "scaleway:autoscaling/instancePolicy:InstancePolicy",
-                "majorVersion": 1,
-                "fields": {
-                    "metric": {
-                        "maxItemsOne": false
-                    }
-                }
-            },
-            "scaleway_autoscaling_instance_template": {
-                "current": "scaleway:autoscaling/instanceTemplate:InstanceTemplate",
-                "majorVersion": 1,
-                "fields": {
-                    "private_network_ids": {
-                        "maxItemsOne": false
-                    },
-                    "tags": {
-                        "maxItemsOne": false
-                    },
-                    "volumes": {
-                        "maxItemsOne": false,
-                        "elem": {
-                            "fields": {
-                                "from_empty": {
-                                    "maxItemsOne": true
-                                },
-                                "from_snapshot": {
-                                    "maxItemsOne": true
-                                },
-                                "tags": {
-                                    "maxItemsOne": false
-                                }
-                            }
-                        }
-                    }
-                }
-            },
             "scaleway_baremetal_server": {
                 "current": "scaleway:elasticmetal/server:Server",
                 "past": [
@@ -2795,6 +2736,15 @@
                     }
                 }
             },
+            "scaleway_vpc_object_storage_private_access": {
+                "current": "scaleway:network/objectStoragePrivateAccess:ObjectStoragePrivateAccess",
+                "majorVersion": 1,
+                "fields": {
+                    "private_network_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "scaleway_vpc_private_network": {
                 "current": "scaleway:network/privateNetwork:PrivateNetwork",
                 "past": [
@@ -3016,37 +2966,6 @@
                                 }
                             }
                         }
-                    }
-                }
-            },
-            "scaleway_autoscaling_instance_group": {
-                "current": "scaleway:autoscaling/getInstanceGroup:getInstanceGroup",
-                "majorVersion": 1,
-                "fields": {
-                    "capacity": {
-                        "maxItemsOne": false
-                    },
-                    "load_balancer": {
-                        "maxItemsOne": false,
-                        "elem": {
-                            "fields": {
-                                "backend_ids": {
-                                    "maxItemsOne": false
-                                }
-                            }
-                        }
-                    },
-                    "tags": {
-                        "maxItemsOne": false
-                    }
-                }
-            },
-            "scaleway_autoscaling_instance_policy": {
-                "current": "scaleway:autoscaling/getInstancePolicy:getInstancePolicy",
-                "majorVersion": 1,
-                "fields": {
-                    "metric": {
-                        "maxItemsOne": false
                     }
                 }
             },
@@ -6822,6 +6741,7 @@
             "scaleway_messageq_user": {},
             "scaleway_object_bucket_policy": {},
             "scaleway_partner_organization": {},
+            "scaleway_vpc_object_storage_private_access": {},
             "scaleway_webhosting": {}
         }
     },
@@ -6835,9 +6755,6 @@
             "scaleway:applesilicon/runner:Runner": 0,
             "scaleway:applesilicon/server:Server": 0,
             "scaleway:autoscaling/group:Group": 1,
-            "scaleway:autoscaling/instanceGroup:InstanceGroup": 0,
-            "scaleway:autoscaling/instancePolicy:InstancePolicy": 0,
-            "scaleway:autoscaling/instanceTemplate:InstanceTemplate": 0,
             "scaleway:billing/budget:Budget": 1,
             "scaleway:billing/budgetAlert:BudgetAlert": 1,
             "scaleway:billing/budgetAlertNotification:BudgetAlertNotification": 1,
@@ -7071,6 +6988,7 @@
             "scaleway:network/connector:Connector": 0,
             "scaleway:network/gatewayNetwork:GatewayNetwork": 0,
             "scaleway:network/ingressRule:IngressRule": 0,
+            "scaleway:network/objectStoragePrivateAccess:ObjectStoragePrivateAccess": 1,
             "scaleway:network/privateNetwork:PrivateNetwork": 0,
             "scaleway:network/publicGateway:PublicGateway": 0,
             "scaleway:network/publicGatewayDhcp:PublicGatewayDhcp": 0,
@@ -7117,8 +7035,6 @@
             "scaleway:annotations/getValue:getValue": 1,
             "scaleway:applesilicon/getOs:getOs": 0,
             "scaleway:audittrail/getEvent:getEvent": 0,
-            "scaleway:autoscaling/getInstanceGroup:getInstanceGroup": 0,
-            "scaleway:autoscaling/getInstancePolicy:getInstancePolicy": 0,
             "scaleway:billing/getBudget:getBudget": 1,
             "scaleway:billing/getBudgetAlert:getBudgetAlert": 1,
             "scaleway:billing/getBudgetAlertNotification:getBudgetAlertNotification": 1,
