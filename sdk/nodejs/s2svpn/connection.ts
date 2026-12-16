@@ -154,7 +154,7 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly customerGatewayId: pulumi.Output<string>;
     /**
-     * Defines whether route propagation is enabled or not.
+     * Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
      */
     declare public readonly enableRoutePropagation: pulumi.Output<boolean>;
     /**
@@ -190,7 +190,7 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Whether route propagation is enabled.
+     * Current route propagation state as reported by the API (read-only mirror of `enableRoutePropagation`).
      */
     declare public /*out*/ readonly routePropagationEnabled: pulumi.Output<boolean>;
     /**
@@ -336,7 +336,7 @@ export interface ConnectionState {
      */
     customerGatewayId?: pulumi.Input<string | undefined>;
     /**
-     * Defines whether route propagation is enabled or not.
+     * Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
      */
     enableRoutePropagation?: pulumi.Input<boolean | undefined>;
     /**
@@ -372,7 +372,7 @@ export interface ConnectionState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Whether route propagation is enabled.
+     * Current route propagation state as reported by the API (read-only mirror of `enableRoutePropagation`).
      */
     routePropagationEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -426,7 +426,7 @@ export interface ConnectionArgs {
      */
     customerGatewayId?: pulumi.Input<string | undefined>;
     /**
-     * Defines whether route propagation is enabled or not.
+     * Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
      */
     enableRoutePropagation?: pulumi.Input<boolean | undefined>;
     /**

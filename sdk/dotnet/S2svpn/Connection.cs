@@ -182,7 +182,7 @@ namespace Pulumiverse.Scaleway.S2svpn
         public Output<string> CustomerGatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// Defines whether route propagation is enabled or not.
+        /// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `ScalewayS2sVpnConnectionEnableRoutePropagation` / `ScalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
         /// </summary>
         [Output("enableRoutePropagation")]
         public Output<bool> EnableRoutePropagation { get; private set; } = null!;
@@ -236,7 +236,7 @@ namespace Pulumiverse.Scaleway.S2svpn
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Whether route propagation is enabled.
+        /// Current route propagation state as reported by the API (read-only mirror of `EnableRoutePropagation`).
         /// </summary>
         [Output("routePropagationEnabled")]
         public Output<bool> RoutePropagationEnabled { get; private set; } = null!;
@@ -367,7 +367,7 @@ namespace Pulumiverse.Scaleway.S2svpn
         public Input<string>? CustomerGatewayId { get; set; }
 
         /// <summary>
-        /// Defines whether route propagation is enabled or not.
+        /// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `ScalewayS2sVpnConnectionEnableRoutePropagation` / `ScalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
         /// </summary>
         [Input("enableRoutePropagation")]
         public Input<bool>? EnableRoutePropagation { get; set; }
@@ -537,7 +537,7 @@ namespace Pulumiverse.Scaleway.S2svpn
         public Input<string>? CustomerGatewayId { get; set; }
 
         /// <summary>
-        /// Defines whether route propagation is enabled or not.
+        /// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `ScalewayS2sVpnConnectionEnableRoutePropagation` / `ScalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
         /// </summary>
         [Input("enableRoutePropagation")]
         public Input<bool>? EnableRoutePropagation { get; set; }
@@ -603,7 +603,7 @@ namespace Pulumiverse.Scaleway.S2svpn
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Whether route propagation is enabled.
+        /// Current route propagation state as reported by the API (read-only mirror of `EnableRoutePropagation`).
         /// </summary>
         [Input("routePropagationEnabled")]
         public Input<bool>? RoutePropagationEnabled { get; set; }

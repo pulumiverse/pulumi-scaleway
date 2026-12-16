@@ -42,8 +42,6 @@ type LookupInstancePlacementGroupResult struct {
 	Id               string  `pulumi:"id"`
 	Name             *string `pulumi:"name"`
 	PlacementGroupId *string `pulumi:"placementGroupId"`
-	// The [policy mode](https://developers.scaleway.com/en/products/instance/api/#placement-groups-d8f653) of the placement group.
-	PolicyMode string `pulumi:"policyMode"`
 	// Is true when the policy is respected.
 	PolicyRespected bool `pulumi:"policyRespected"`
 	// The [policy type](https://developers.scaleway.com/en/products/instance/api/#placement-groups-d8f653) of the placement group.
@@ -103,11 +101,6 @@ func (o LookupInstancePlacementGroupResultOutput) Name() pulumi.StringPtrOutput 
 
 func (o LookupInstancePlacementGroupResultOutput) PlacementGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupInstancePlacementGroupResult) *string { return v.PlacementGroupId }).(pulumi.StringPtrOutput)
-}
-
-// The [policy mode](https://developers.scaleway.com/en/products/instance/api/#placement-groups-d8f653) of the placement group.
-func (o LookupInstancePlacementGroupResultOutput) PolicyMode() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupInstancePlacementGroupResult) string { return v.PolicyMode }).(pulumi.StringOutput)
 }
 
 // Is true when the policy is respected.

@@ -15,13 +15,21 @@ namespace Pulumiverse.Scaleway.Outputs
     public sealed class EdgeServicesBackendStageLbBackendConfig
     {
         /// <summary>
+        /// The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `Tcp` (default, establishes a TCP connection) and `Http` (sends an HTTP request).
+        /// </summary>
+        public readonly string? HealthCheckMode;
+        /// <summary>
         /// The Load Balancer config.
         /// </summary>
         public readonly Outputs.EdgeServicesBackendStageLbBackendConfigLbConfig? LbConfig;
 
         [OutputConstructor]
-        private EdgeServicesBackendStageLbBackendConfig(Outputs.EdgeServicesBackendStageLbBackendConfigLbConfig? lbConfig)
+        private EdgeServicesBackendStageLbBackendConfig(
+            string? healthCheckMode,
+
+            Outputs.EdgeServicesBackendStageLbBackendConfigLbConfig? lbConfig)
         {
+            HealthCheckMode = healthCheckMode;
             LbConfig = lbConfig;
         }
     }

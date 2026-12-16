@@ -1153,7 +1153,6 @@ class KubernetesNodePool(pulumi.CustomResource):
         placement_group = scaleway.instance.PlacementGroup("placement_group",
             name="pool-placement-group",
             policy_type="max_availability",
-            policy_mode="optional",
             zone="nl-ams-1")
         cluster = scaleway.kubernetes.Cluster("cluster",
             name="placement_group",
@@ -1309,7 +1308,6 @@ class KubernetesNodePool(pulumi.CustomResource):
         placement_group = scaleway.instance.PlacementGroup("placement_group",
             name="pool-placement-group",
             policy_type="max_availability",
-            policy_mode="optional",
             zone="nl-ams-1")
         cluster = scaleway.kubernetes.Cluster("cluster",
             name="placement_group",

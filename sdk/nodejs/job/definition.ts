@@ -171,6 +171,10 @@ export class Definition extends pulumi.CustomResource {
      */
     declare public readonly secretReferences: pulumi.Output<outputs.job.DefinitionSecretReference[] | undefined>;
     /**
+     * The Scaleway Resource Name (SRN) of the job definition
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.
      */
     declare public readonly startupCommands: pulumi.Output<string[] | undefined>;
@@ -206,6 +210,7 @@ export class Definition extends pulumi.CustomResource {
             resourceInputs["region"] = state?.region;
             resourceInputs["retryPolicy"] = state?.retryPolicy;
             resourceInputs["secretReferences"] = state?.secretReferences;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["startupCommands"] = state?.startupCommands;
             resourceInputs["timeout"] = state?.timeout;
         } else {
@@ -238,6 +243,7 @@ export class Definition extends pulumi.CustomResource {
             resourceInputs["secretReferences"] = args?.secretReferences;
             resourceInputs["startupCommands"] = args?.startupCommands;
             resourceInputs["timeout"] = args?.timeout;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "scaleway:index/jobDefinition:JobDefinition" }] };
@@ -308,6 +314,10 @@ export interface DefinitionState {
      * A reference to a secret stored in Secret Manager.
      */
     secretReferences?: pulumi.Input<pulumi.Input<inputs.job.DefinitionSecretReference>[] | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the job definition
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.
      */

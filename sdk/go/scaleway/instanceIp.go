@@ -61,6 +61,8 @@ type InstanceIp struct {
 	Reverse pulumi.StringOutput `pulumi:"reverse"`
 	// The server associated with this IP
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The tags associated with the IP.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// The type of the IP (`routedIpv4`, `routedIpv6`), more information in [the documentation](https://www.scaleway.com/en/docs/compute/instances/api-cli/using-routed-ips/)
@@ -111,6 +113,8 @@ type instanceIpState struct {
 	Reverse *string `pulumi:"reverse"`
 	// The server associated with this IP
 	ServerId *string `pulumi:"serverId"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn *string `pulumi:"srn"`
 	// The tags associated with the IP.
 	Tags []string `pulumi:"tags"`
 	// The type of the IP (`routedIpv4`, `routedIpv6`), more information in [the documentation](https://www.scaleway.com/en/docs/compute/instances/api-cli/using-routed-ips/)
@@ -132,6 +136,8 @@ type InstanceIpState struct {
 	Reverse pulumi.StringPtrInput
 	// The server associated with this IP
 	ServerId pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn pulumi.StringPtrInput
 	// The tags associated with the IP.
 	Tags pulumi.StringArrayInput
 	// The type of the IP (`routedIpv4`, `routedIpv6`), more information in [the documentation](https://www.scaleway.com/en/docs/compute/instances/api-cli/using-routed-ips/)
@@ -288,6 +294,11 @@ func (o InstanceIpOutput) Reverse() pulumi.StringOutput {
 // The server associated with this IP
 func (o InstanceIpOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceIp) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IP.
+func (o InstanceIpOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *InstanceIp) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The tags associated with the IP.

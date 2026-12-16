@@ -86,6 +86,10 @@ export class IpReverseDns extends pulumi.CustomResource {
      */
     declare public readonly reverse: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the IP.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * `zone`) The zone in which the IP should be reserved.
      */
     declare public readonly zone: pulumi.Output<string>;
@@ -105,6 +109,7 @@ export class IpReverseDns extends pulumi.CustomResource {
             const state = argsOrState as IpReverseDnsState | undefined;
             resourceInputs["ipId"] = state?.ipId;
             resourceInputs["reverse"] = state?.reverse;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["zone"] = state?.zone;
         } else {
             const args = argsOrState as IpReverseDnsArgs | undefined;
@@ -117,6 +122,7 @@ export class IpReverseDns extends pulumi.CustomResource {
             resourceInputs["ipId"] = args?.ipId;
             resourceInputs["reverse"] = args?.reverse;
             resourceInputs["zone"] = args?.zone;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "scaleway:index/instanceIpReverseDns:InstanceIpReverseDns" }] };
@@ -137,6 +143,10 @@ export interface IpReverseDnsState {
      * The reverse DNS for this IP.
      */
     reverse?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the IP.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * `zone`) The zone in which the IP should be reserved.
      */

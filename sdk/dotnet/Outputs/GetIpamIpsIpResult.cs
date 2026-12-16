@@ -39,6 +39,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpamIpsIpResourceResult> Resources;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IP
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The IP tags to filter for.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
@@ -65,6 +69,8 @@ namespace Pulumiverse.Scaleway.Outputs
 
             ImmutableArray<Outputs.GetIpamIpsIpResourceResult> resources,
 
+            string srn,
+
             ImmutableArray<string> tags,
 
             string updatedAt,
@@ -77,6 +83,7 @@ namespace Pulumiverse.Scaleway.Outputs
             ProjectId = projectId;
             Region = region;
             Resources = resources;
+            Srn = srn;
             Tags = tags;
             UpdatedAt = updatedAt;
             Zone = zone;

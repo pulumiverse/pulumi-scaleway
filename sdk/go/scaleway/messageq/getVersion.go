@@ -74,6 +74,8 @@ type GetVersionResult struct {
 	Id     string `pulumi:"id"`
 	Name   string `pulumi:"name"`
 	Region string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the version.
+	Srn string `pulumi:"srn"`
 	// The MessageQ version string.
 	Version string `pulumi:"version"`
 }
@@ -136,6 +138,11 @@ func (o GetVersionResultOutput) Name() pulumi.StringOutput {
 
 func (o GetVersionResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVersionResult) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the version.
+func (o GetVersionResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVersionResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The MessageQ version string.

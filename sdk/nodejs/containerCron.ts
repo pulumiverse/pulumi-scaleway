@@ -114,6 +114,10 @@ export class ContainerCron extends pulumi.CustomResource {
      */
     declare public readonly schedule: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the cron trigger
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The CRON status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -139,6 +143,7 @@ export class ContainerCron extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["region"] = state?.region;
             resourceInputs["schedule"] = state?.schedule;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
         } else {
             const args = argsOrState as ContainerCronArgs | undefined;
@@ -156,6 +161,7 @@ export class ContainerCron extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["region"] = args?.region;
             resourceInputs["schedule"] = args?.schedule;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -188,6 +194,10 @@ export interface ContainerCronState {
      * CRON format string (refer to the [CRON schedule reference](https://www.scaleway.com/en/docs/serverless/containers/reference-content/cron-schedules/) for more information).
      */
     schedule?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the cron trigger
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The CRON status.
      */

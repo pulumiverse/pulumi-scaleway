@@ -161,6 +161,8 @@ type KeyMaterial struct {
 	SaltWo pulumi.StringPtrOutput `pulumi:"saltWo"`
 	// Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `saltWo`.
 	SaltWoVersion pulumi.IntPtrOutput `pulumi:"saltWoVersion"`
+	// The Scaleway Resource Name (SRN) of the key
+	Srn pulumi.StringOutput `pulumi:"srn"`
 }
 
 // NewKeyMaterial registers a new resource with the given unique name, arguments, and options.
@@ -237,6 +239,8 @@ type keyMaterialState struct {
 	SaltWo *string `pulumi:"saltWo"`
 	// Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `saltWo`.
 	SaltWoVersion *int `pulumi:"saltWoVersion"`
+	// The Scaleway Resource Name (SRN) of the key
+	Srn *string `pulumi:"srn"`
 }
 
 type KeyMaterialState struct {
@@ -262,6 +266,8 @@ type KeyMaterialState struct {
 	SaltWo pulumi.StringPtrInput
 	// Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `saltWo`.
 	SaltWoVersion pulumi.IntPtrInput
+	// The Scaleway Resource Name (SRN) of the key
+	Srn pulumi.StringPtrInput
 }
 
 func (KeyMaterialState) ElementType() reflect.Type {
@@ -454,6 +460,11 @@ func (o KeyMaterialOutput) SaltWo() pulumi.StringPtrOutput {
 // Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `saltWo`.
 func (o KeyMaterialOutput) SaltWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *KeyMaterial) pulumi.IntPtrOutput { return v.SaltWoVersion }).(pulumi.IntPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the key
+func (o KeyMaterialOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *KeyMaterial) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 type KeyMaterialArrayOutput struct{ *pulumi.OutputState }

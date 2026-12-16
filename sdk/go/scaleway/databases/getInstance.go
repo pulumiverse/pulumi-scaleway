@@ -47,8 +47,6 @@ type LookupInstanceResult struct {
 	CloneFrom               string `pulumi:"cloneFrom"`
 	DisableBackup           bool   `pulumi:"disableBackup"`
 	EncryptionAtRest        bool   `pulumi:"encryptionAtRest"`
-	EndpointIp              string `pulumi:"endpointIp"`
-	EndpointPort            int    `pulumi:"endpointPort"`
 	Engine                  string `pulumi:"engine"`
 	// The provider-assigned unique ID for this managed resource.
 	Id                 string                         `pulumi:"id"`
@@ -67,6 +65,8 @@ type LookupInstanceResult struct {
 	PrivateIps         []GetInstancePrivateIp         `pulumi:"privateIps"`
 	PrivateNetworks    []GetInstancePrivateNetwork    `pulumi:"privateNetworks"`
 	ProjectId          *string                        `pulumi:"projectId"`
+	PublicEndpoint     map[string]string              `pulumi:"publicEndpoint"`
+	PublicExposition   bool                           `pulumi:"publicExposition"`
 	ReadReplicas       []GetInstanceReadReplica       `pulumi:"readReplicas"`
 	Region             *string                        `pulumi:"region"`
 	Settings           map[string]string              `pulumi:"settings"`
@@ -144,14 +144,6 @@ func (o LookupInstanceResultOutput) EncryptionAtRest() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupInstanceResult) bool { return v.EncryptionAtRest }).(pulumi.BoolOutput)
 }
 
-func (o LookupInstanceResultOutput) EndpointIp() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupInstanceResult) string { return v.EndpointIp }).(pulumi.StringOutput)
-}
-
-func (o LookupInstanceResultOutput) EndpointPort() pulumi.IntOutput {
-	return o.ApplyT(func(v LookupInstanceResult) int { return v.EndpointPort }).(pulumi.IntOutput)
-}
-
 func (o LookupInstanceResultOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInstanceResult) string { return v.Engine }).(pulumi.StringOutput)
 }
@@ -219,6 +211,14 @@ func (o LookupInstanceResultOutput) PrivateNetworks() GetInstancePrivateNetworkA
 
 func (o LookupInstanceResultOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupInstanceResult) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
+}
+
+func (o LookupInstanceResultOutput) PublicEndpoint() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupInstanceResult) map[string]string { return v.PublicEndpoint }).(pulumi.StringMapOutput)
+}
+
+func (o LookupInstanceResultOutput) PublicExposition() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupInstanceResult) bool { return v.PublicExposition }).(pulumi.BoolOutput)
 }
 
 func (o LookupInstanceResultOutput) ReadReplicas() GetInstanceReadReplicaArrayOutput {

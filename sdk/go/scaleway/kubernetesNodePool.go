@@ -38,7 +38,6 @@ import (
 //			placementGroup, err := instance.NewPlacementGroup(ctx, "placement_group", &instance.PlacementGroupArgs{
 //				Name:       pulumi.String("pool-placement-group"),
 //				PolicyType: pulumi.String("max_availability"),
-//				PolicyMode: pulumi.String("optional"),
 //				Zone:       pulumi.String("nl-ams-1"),
 //			})
 //			if err != nil {

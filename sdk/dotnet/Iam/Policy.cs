@@ -205,6 +205,39 @@ namespace Pulumiverse.Scaleway.Iam
     /// });
     /// ```
     /// 
+    /// ### Create a policy that denies permissions
+    /// 
+    /// A policy rule can be set to remove the permissions instead of granting them.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Scaleway = Pulumiverse.Scaleway;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var main = new Scaleway.Iam.Policy("main", new()
+    ///     {
+    ///         Name = "my deny policy",
+    ///         NoPrincipal = true,
+    ///         Rules = new[]
+    ///         {
+    ///             new Scaleway.Iam.Inputs.PolicyRuleArgs
+    ///             {
+    ///                 OrganizationId = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    ///                 PermissionSetNames = new[]
+    ///                 {
+    ///                     "AllProductsFullAccess",
+    ///                 },
+    ///                 Deny = true,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Policies can be imported using the `{id}`, e.g.

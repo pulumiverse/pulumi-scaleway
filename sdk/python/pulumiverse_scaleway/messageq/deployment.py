@@ -256,6 +256,7 @@ class _DeploymentState:
                  private_network: pulumi.Input[Optional['DeploymentPrivateNetworkArgs']] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -281,6 +282,7 @@ class _DeploymentState:
                
                > **Important:** Do not manage the same username both as bootstrap credentials on the deployment and as a `messageq.User` resource.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the deployment should be created. Currently only `fr-par` is supported.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the deployment.
         :param pulumi.Input[_builtins.str] status: The status of the deployment (e.g., "ready", "creating", "upgrading").
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags to apply to the deployment.
         :param pulumi.Input[_builtins.str] updated_at: Date and time of deployment last update (RFC 3339 format).
@@ -310,6 +312,8 @@ class _DeploymentState:
             pulumi.set(__self__, "project_id", project_id)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -459,6 +463,18 @@ class _DeploymentState:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the deployment.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -812,6 +828,7 @@ class Deployment(pulumi.CustomResource):
             __props__.__dict__["volume"] = volume
             __props__.__dict__["created_at"] = None
             __props__.__dict__["endpoints"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "passwordWo"])
@@ -837,6 +854,7 @@ class Deployment(pulumi.CustomResource):
             private_network: pulumi.Input[Optional[Union['DeploymentPrivateNetworkArgs', 'DeploymentPrivateNetworkArgsDict', 'outputs.DeploymentPrivateNetwork']]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -866,6 +884,7 @@ class Deployment(pulumi.CustomResource):
                
                > **Important:** Do not manage the same username both as bootstrap credentials on the deployment and as a `messageq.User` resource.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the deployment should be created. Currently only `fr-par` is supported.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the deployment.
         :param pulumi.Input[_builtins.str] status: The status of the deployment (e.g., "ready", "creating", "upgrading").
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags to apply to the deployment.
         :param pulumi.Input[_builtins.str] updated_at: Date and time of deployment last update (RFC 3339 format).
@@ -888,6 +907,7 @@ class Deployment(pulumi.CustomResource):
         __props__.__dict__["private_network"] = private_network
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["region"] = region
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
@@ -910,6 +930,7 @@ class Deployment(pulumi.CustomResource):
             private_network: pulumi.Input[Optional[Union['DeploymentPrivateNetworkArgs', 'DeploymentPrivateNetworkArgsDict', 'outputs.DeploymentPrivateNetwork']]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -928,6 +949,7 @@ class Deployment(pulumi.CustomResource):
         __props__["privateNetwork"] = private_network
         __props__["projectId"] = project_id
         __props__["region"] = region
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
@@ -1028,6 +1050,14 @@ class Deployment(pulumi.CustomResource):
         `region`) The region in which the deployment should be created. Currently only `fr-par` is supported.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the deployment.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

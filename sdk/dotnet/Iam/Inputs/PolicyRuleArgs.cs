@@ -15,6 +15,12 @@ namespace Pulumiverse.Scaleway.Iam.Inputs
     {
         /// <summary>
         /// The condition of the rule.
+        /// </summary>
+        [Input("condition")]
+        public Input<string>? Condition { get; set; }
+
+        /// <summary>
+        /// Select whether the rule should remove the permissions instead of granting them. Defaults to `False`.
         /// 
         /// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
         /// 
@@ -22,8 +28,8 @@ namespace Pulumiverse.Scaleway.Iam.Inputs
         /// scw iam permission-set list
         /// ```
         /// </summary>
-        [Input("condition")]
-        public Input<string>? Condition { get; set; }
+        [Input("deny")]
+        public Input<bool>? Deny { get; set; }
 
         /// <summary>
         /// ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.

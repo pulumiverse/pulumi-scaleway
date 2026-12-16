@@ -163,6 +163,10 @@ export class InstanceSecurityGroupRules extends pulumi.CustomResource {
      * The ID of the security group.
      */
     declare public readonly securityGroupId: pulumi.Output<string>;
+    /**
+     * The Scaleway Resource Name (SRN) of the security group.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
 
     /**
      * Create a InstanceSecurityGroupRules resource with the given unique name, arguments, and options.
@@ -183,6 +187,7 @@ export class InstanceSecurityGroupRules extends pulumi.CustomResource {
             resourceInputs["inboundRules"] = state?.inboundRules;
             resourceInputs["outboundRules"] = state?.outboundRules;
             resourceInputs["securityGroupId"] = state?.securityGroupId;
+            resourceInputs["srn"] = state?.srn;
         } else {
             const args = argsOrState as InstanceSecurityGroupRulesArgs | undefined;
             if (args?.securityGroupId === undefined && !opts.urn) {
@@ -191,6 +196,7 @@ export class InstanceSecurityGroupRules extends pulumi.CustomResource {
             resourceInputs["inboundRules"] = args?.inboundRules;
             resourceInputs["outboundRules"] = args?.outboundRules;
             resourceInputs["securityGroupId"] = args?.securityGroupId;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(InstanceSecurityGroupRules.__pulumiType, name, resourceInputs, opts);
@@ -213,6 +219,10 @@ export interface InstanceSecurityGroupRulesState {
      * The ID of the security group.
      */
     securityGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the security group.
+     */
+    srn?: pulumi.Input<string | undefined>;
 }
 
 /**

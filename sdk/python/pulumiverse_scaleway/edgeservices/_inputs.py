@@ -138,6 +138,10 @@ class BackendStageFunctionBackendConfigArgs:
 
 
 class BackendStageLbBackendConfigArgsDict(TypedDict):
+    health_check_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+    """
     lb_config: NotRequired[pulumi.Input[Optional['BackendStageLbBackendConfigLbConfigArgsDict']]]
     """
     The Load Balancer config.
@@ -146,12 +150,28 @@ class BackendStageLbBackendConfigArgsDict(TypedDict):
 @pulumi.input_type
 class BackendStageLbBackendConfigArgs:
     def __init__(__self__, *,
+                 health_check_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  lb_config: pulumi.Input[Optional['BackendStageLbBackendConfigLbConfigArgs']] = None):
         """
+        :param pulumi.Input[_builtins.str] health_check_mode: The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
         :param pulumi.Input['BackendStageLbBackendConfigLbConfigArgs'] lb_config: The Load Balancer config.
         """
+        if health_check_mode is not None:
+            pulumi.set(__self__, "health_check_mode", health_check_mode)
         if lb_config is not None:
             pulumi.set(__self__, "lb_config", lb_config)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckMode")
+    def health_check_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+        """
+        return pulumi.get(self, "health_check_mode")
+
+    @health_check_mode.setter
+    def health_check_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "health_check_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="lbConfig")

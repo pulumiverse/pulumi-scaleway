@@ -40,6 +40,7 @@ class DatabaseInstanceArgs:
                  private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseInstancePrivateIpArgs']]]] = None,
                  private_network: pulumi.Input[Optional['DatabaseInstancePrivateNetworkArgs']] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_exposition: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -65,13 +66,13 @@ class DatabaseInstanceArgs:
                
                > **Note** `CloneInstance` only accepts `name` and optional `node_type`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
                
-               > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`load_balancer` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
+               > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`public_exposition` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
                
                > **Note** Not applied during clone Create: `volume_type` (schema default `lssd` — set it to match a non-`lssd` source), `volume_size_in_gb`, and `project_id` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
                
                > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
                
-               > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `load_balancer {}` block, or omit the block to remove it (same behaviour as `snapshot_id`).
+               > **Note** Clone and snapshot restore initially provision a public endpoint. `public_exposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         :param pulumi.Input[_builtins.bool] disable_backup: Disable automated backup for the database instance
         :param pulumi.Input[_builtins.bool] encryption_at_rest: Enable or disable encryption at rest for the Database Instance.
         :param pulumi.Input[_builtins.str] engine: Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
@@ -98,6 +99,7 @@ class DatabaseInstanceArgs:
         :param pulumi.Input['DatabaseInstancePrivateNetworkArgs'] private_network: List of Private Networks endpoints of the Database Instance.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the Database
                Instance is associated with.
+        :param pulumi.Input[_builtins.bool] public_exposition: Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured.
         :param pulumi.Input[_builtins.str] region: `region`) The region
                in which the Database Instance should be created.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Map of engine settings to be set on a running instance.
@@ -131,6 +133,9 @@ class DatabaseInstanceArgs:
         if is_ha_cluster is not None:
             pulumi.set(__self__, "is_ha_cluster", is_ha_cluster)
         if load_balancer is not None:
+            warnings.warn("""Use the public_exposition argument to enable the public endpoint and the public_endpoint attribute to read it""", DeprecationWarning)
+            pulumi.log.warn("""load_balancer is deprecated: Use the public_exposition argument to enable the public endpoint and the public_endpoint attribute to read it""")
+        if load_balancer is not None:
             pulumi.set(__self__, "load_balancer", load_balancer)
         if logs_policy is not None:
             pulumi.set(__self__, "logs_policy", logs_policy)
@@ -148,6 +153,8 @@ class DatabaseInstanceArgs:
             pulumi.set(__self__, "private_network", private_network)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
+        if public_exposition is not None:
+            pulumi.set(__self__, "public_exposition", public_exposition)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if settings is not None:
@@ -226,13 +233,13 @@ class DatabaseInstanceArgs:
 
         > **Note** `CloneInstance` only accepts `name` and optional `node_type`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 
-        > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`load_balancer` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
+        > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`public_exposition` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
 
         > **Note** Not applied during clone Create: `volume_type` (schema default `lssd` — set it to match a non-`lssd` source), `volume_size_in_gb`, and `project_id` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 
         > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 
-        > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `load_balancer {}` block, or omit the block to remove it (same behaviour as `snapshot_id`).
+        > **Note** Clone and snapshot restore initially provision a public endpoint. `public_exposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         """
         return pulumi.get(self, "clone_from")
 
@@ -312,6 +319,7 @@ class DatabaseInstanceArgs:
 
     @_builtins.property
     @pulumi.getter(name="loadBalancer")
+    @_utilities.deprecated("""Use the public_exposition argument to enable the public endpoint and the public_endpoint attribute to read it""")
     def load_balancer(self) -> pulumi.Input[Optional['DatabaseInstanceLoadBalancerArgs']]:
         """
         List of Load Balancer endpoints of the Database Instance.
@@ -421,6 +429,18 @@ class DatabaseInstanceArgs:
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="publicExposition")
+    def public_exposition(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured.
+        """
+        return pulumi.get(self, "public_exposition")
+
+    @public_exposition.setter
+    def public_exposition(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "public_exposition", value)
+
+    @_builtins.property
     @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -520,8 +540,6 @@ class _DatabaseInstanceState:
                  clone_from: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_backup: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_rest: pulumi.Input[Optional[_builtins.bool]] = None,
-                 endpoint_ip: pulumi.Input[Optional[_builtins.str]] = None,
-                 endpoint_port: pulumi.Input[Optional[_builtins.int]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
                  init_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  is_ha_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -537,6 +555,8 @@ class _DatabaseInstanceState:
                  private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseInstancePrivateIpArgs']]]] = None,
                  private_network: pulumi.Input[Optional['DatabaseInstancePrivateNetworkArgs']] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_endpoint: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 public_exposition: pulumi.Input[Optional[_builtins.bool]] = None,
                  read_replicas: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseInstanceReadReplicaArgs']]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -559,17 +579,15 @@ class _DatabaseInstanceState:
                
                > **Note** `CloneInstance` only accepts `name` and optional `node_type`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
                
-               > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`load_balancer` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
+               > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`public_exposition` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
                
                > **Note** Not applied during clone Create: `volume_type` (schema default `lssd` — set it to match a non-`lssd` source), `volume_size_in_gb`, and `project_id` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
                
                > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
                
-               > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `load_balancer {}` block, or omit the block to remove it (same behaviour as `snapshot_id`).
+               > **Note** Clone and snapshot restore initially provision a public endpoint. `public_exposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         :param pulumi.Input[_builtins.bool] disable_backup: Disable automated backup for the database instance
         :param pulumi.Input[_builtins.bool] encryption_at_rest: Enable or disable encryption at rest for the Database Instance.
-        :param pulumi.Input[_builtins.str] endpoint_ip: (Deprecated) The IP of the Database Instance. Please use the private_network or the load_balancer attribute.
-        :param pulumi.Input[_builtins.int] endpoint_port: (Deprecated) The port of the Database Instance. Please use the private_network or the load_balancer attribute.
         :param pulumi.Input[_builtins.str] engine: Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
                
                > **Warning** Provider versions prior to `2.61.0` did not support engine upgrades. Changing the `engine` value in these versions would recreate the Database Instance **empty**, resulting in **data loss**. Ensure you are using provider version `>= 2.61.0` before upgrading your Database Instance engine version.
@@ -602,6 +620,8 @@ class _DatabaseInstanceState:
         :param pulumi.Input['DatabaseInstancePrivateNetworkArgs'] private_network: List of Private Networks endpoints of the Database Instance.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the Database
                Instance is associated with.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] public_endpoint: Map describing the public endpoint of the Database Instance. Empty when `public_exposition` is `false`.
+        :param pulumi.Input[_builtins.bool] public_exposition: Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured.
         :param pulumi.Input[Sequence[pulumi.Input['DatabaseInstanceReadReplicaArgs']]] read_replicas: List of read replicas of the Database Instance.
         :param pulumi.Input[_builtins.str] region: `region`) The region
                in which the Database Instance should be created.
@@ -631,22 +651,15 @@ class _DatabaseInstanceState:
             pulumi.set(__self__, "disable_backup", disable_backup)
         if encryption_at_rest is not None:
             pulumi.set(__self__, "encryption_at_rest", encryption_at_rest)
-        if endpoint_ip is not None:
-            warnings.warn("""Please use the private_network or the load_balancer attribute""", DeprecationWarning)
-            pulumi.log.warn("""endpoint_ip is deprecated: Please use the private_network or the load_balancer attribute""")
-        if endpoint_ip is not None:
-            pulumi.set(__self__, "endpoint_ip", endpoint_ip)
-        if endpoint_port is not None:
-            warnings.warn("""Please use the private_network or the load_balancer attribute""", DeprecationWarning)
-            pulumi.log.warn("""endpoint_port is deprecated: Please use the private_network or the load_balancer attribute""")
-        if endpoint_port is not None:
-            pulumi.set(__self__, "endpoint_port", endpoint_port)
         if engine is not None:
             pulumi.set(__self__, "engine", engine)
         if init_settings is not None:
             pulumi.set(__self__, "init_settings", init_settings)
         if is_ha_cluster is not None:
             pulumi.set(__self__, "is_ha_cluster", is_ha_cluster)
+        if load_balancer is not None:
+            warnings.warn("""Use the public_exposition argument to enable the public endpoint and the public_endpoint attribute to read it""", DeprecationWarning)
+            pulumi.log.warn("""load_balancer is deprecated: Use the public_exposition argument to enable the public endpoint and the public_endpoint attribute to read it""")
         if load_balancer is not None:
             pulumi.set(__self__, "load_balancer", load_balancer)
         if logs_policy is not None:
@@ -671,6 +684,10 @@ class _DatabaseInstanceState:
             pulumi.set(__self__, "private_network", private_network)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
+        if public_endpoint is not None:
+            pulumi.set(__self__, "public_endpoint", public_endpoint)
+        if public_exposition is not None:
+            pulumi.set(__self__, "public_exposition", public_exposition)
         if read_replicas is not None:
             pulumi.set(__self__, "read_replicas", read_replicas)
         if region is not None:
@@ -748,13 +765,13 @@ class _DatabaseInstanceState:
 
         > **Note** `CloneInstance` only accepts `name` and optional `node_type`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 
-        > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`load_balancer` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
+        > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`public_exposition` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
 
         > **Note** Not applied during clone Create: `volume_type` (schema default `lssd` — set it to match a non-`lssd` source), `volume_size_in_gb`, and `project_id` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 
         > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 
-        > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `load_balancer {}` block, or omit the block to remove it (same behaviour as `snapshot_id`).
+        > **Note** Clone and snapshot restore initially provision a public endpoint. `public_exposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         """
         return pulumi.get(self, "clone_from")
 
@@ -785,32 +802,6 @@ class _DatabaseInstanceState:
     @encryption_at_rest.setter
     def encryption_at_rest(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "encryption_at_rest", value)
-
-    @_builtins.property
-    @pulumi.getter(name="endpointIp")
-    @_utilities.deprecated("""Please use the private_network or the load_balancer attribute""")
-    def endpoint_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        (Deprecated) The IP of the Database Instance. Please use the private_network or the load_balancer attribute.
-        """
-        return pulumi.get(self, "endpoint_ip")
-
-    @endpoint_ip.setter
-    def endpoint_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "endpoint_ip", value)
-
-    @_builtins.property
-    @pulumi.getter(name="endpointPort")
-    @_utilities.deprecated("""Please use the private_network or the load_balancer attribute""")
-    def endpoint_port(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        (Deprecated) The port of the Database Instance. Please use the private_network or the load_balancer attribute.
-        """
-        return pulumi.get(self, "endpoint_port")
-
-    @endpoint_port.setter
-    def endpoint_port(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "endpoint_port", value)
 
     @_builtins.property
     @pulumi.getter
@@ -860,6 +851,7 @@ class _DatabaseInstanceState:
 
     @_builtins.property
     @pulumi.getter(name="loadBalancer")
+    @_utilities.deprecated("""Use the public_exposition argument to enable the public endpoint and the public_endpoint attribute to read it""")
     def load_balancer(self) -> pulumi.Input[Optional['DatabaseInstanceLoadBalancerArgs']]:
         """
         List of Load Balancer endpoints of the Database Instance.
@@ -1010,6 +1002,30 @@ class _DatabaseInstanceState:
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="publicEndpoint")
+    def public_endpoint(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Map describing the public endpoint of the Database Instance. Empty when `public_exposition` is `false`.
+        """
+        return pulumi.get(self, "public_endpoint")
+
+    @public_endpoint.setter
+    def public_endpoint(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "public_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicExposition")
+    def public_exposition(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured.
+        """
+        return pulumi.get(self, "public_exposition")
+
+    @public_exposition.setter
+    def public_exposition(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "public_exposition", value)
+
+    @_builtins.property
     @pulumi.getter(name="readReplicas")
     def read_replicas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseInstanceReadReplicaArgs']]]]:
         """
@@ -1153,6 +1169,7 @@ class DatabaseInstance(pulumi.CustomResource):
                  private_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseInstancePrivateIpArgs', 'DatabaseInstancePrivateIpArgsDict', 'outputs.DatabaseInstancePrivateIp']]]]] = None,
                  private_network: pulumi.Input[Optional[Union['DatabaseInstancePrivateNetworkArgs', 'DatabaseInstancePrivateNetworkArgsDict', 'outputs.DatabaseInstancePrivateNetwork']]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_exposition: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1204,7 +1221,7 @@ class DatabaseInstance(pulumi.CustomResource):
             node_type="DB-DEV-M",
             clone_from=source.id,
             volume_type="lssd",
-            load_balancer={})
+            public_exposition=True)
         ```
 
         ```python
@@ -1297,13 +1314,13 @@ class DatabaseInstance(pulumi.CustomResource):
                
                > **Note** `CloneInstance` only accepts `name` and optional `node_type`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
                
-               > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`load_balancer` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
+               > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`public_exposition` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
                
                > **Note** Not applied during clone Create: `volume_type` (schema default `lssd` — set it to match a non-`lssd` source), `volume_size_in_gb`, and `project_id` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
                
                > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
                
-               > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `load_balancer {}` block, or omit the block to remove it (same behaviour as `snapshot_id`).
+               > **Note** Clone and snapshot restore initially provision a public endpoint. `public_exposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         :param pulumi.Input[_builtins.bool] disable_backup: Disable automated backup for the database instance
         :param pulumi.Input[_builtins.bool] encryption_at_rest: Enable or disable encryption at rest for the Database Instance.
         :param pulumi.Input[_builtins.str] engine: Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
@@ -1336,6 +1353,7 @@ class DatabaseInstance(pulumi.CustomResource):
         :param pulumi.Input[Union['DatabaseInstancePrivateNetworkArgs', 'DatabaseInstancePrivateNetworkArgsDict', 'outputs.DatabaseInstancePrivateNetwork']] private_network: List of Private Networks endpoints of the Database Instance.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the Database
                Instance is associated with.
+        :param pulumi.Input[_builtins.bool] public_exposition: Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured.
         :param pulumi.Input[_builtins.str] region: `region`) The region
                in which the Database Instance should be created.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Map of engine settings to be set on a running instance.
@@ -1398,7 +1416,7 @@ class DatabaseInstance(pulumi.CustomResource):
             node_type="DB-DEV-M",
             clone_from=source.id,
             volume_type="lssd",
-            load_balancer={})
+            public_exposition=True)
         ```
 
         ```python
@@ -1514,6 +1532,7 @@ class DatabaseInstance(pulumi.CustomResource):
                  private_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseInstancePrivateIpArgs', 'DatabaseInstancePrivateIpArgsDict', 'outputs.DatabaseInstancePrivateIp']]]]] = None,
                  private_network: pulumi.Input[Optional[Union['DatabaseInstancePrivateNetworkArgs', 'DatabaseInstancePrivateNetworkArgsDict', 'outputs.DatabaseInstancePrivateNetwork']]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_exposition: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1552,6 +1571,7 @@ class DatabaseInstance(pulumi.CustomResource):
             __props__.__dict__["private_ips"] = private_ips
             __props__.__dict__["private_network"] = private_network
             __props__.__dict__["project_id"] = project_id
+            __props__.__dict__["public_exposition"] = public_exposition
             __props__.__dict__["region"] = region
             __props__.__dict__["settings"] = settings
             __props__.__dict__["snapshot_id"] = snapshot_id
@@ -1560,10 +1580,9 @@ class DatabaseInstance(pulumi.CustomResource):
             __props__.__dict__["volume_size_in_gb"] = volume_size_in_gb
             __props__.__dict__["volume_type"] = volume_type
             __props__.__dict__["certificate"] = None
-            __props__.__dict__["endpoint_ip"] = None
-            __props__.__dict__["endpoint_port"] = None
             __props__.__dict__["maintenances"] = None
             __props__.__dict__["organization_id"] = None
+            __props__.__dict__["public_endpoint"] = None
             __props__.__dict__["read_replicas"] = None
             __props__.__dict__["upgradable_versions"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "passwordWo"])
@@ -1585,8 +1604,6 @@ class DatabaseInstance(pulumi.CustomResource):
             clone_from: pulumi.Input[Optional[_builtins.str]] = None,
             disable_backup: pulumi.Input[Optional[_builtins.bool]] = None,
             encryption_at_rest: pulumi.Input[Optional[_builtins.bool]] = None,
-            endpoint_ip: pulumi.Input[Optional[_builtins.str]] = None,
-            endpoint_port: pulumi.Input[Optional[_builtins.int]] = None,
             engine: pulumi.Input[Optional[_builtins.str]] = None,
             init_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             is_ha_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1602,6 +1619,8 @@ class DatabaseInstance(pulumi.CustomResource):
             private_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseInstancePrivateIpArgs', 'DatabaseInstancePrivateIpArgsDict', 'outputs.DatabaseInstancePrivateIp']]]]] = None,
             private_network: pulumi.Input[Optional[Union['DatabaseInstancePrivateNetworkArgs', 'DatabaseInstancePrivateNetworkArgsDict', 'outputs.DatabaseInstancePrivateNetwork']]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            public_endpoint: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            public_exposition: pulumi.Input[Optional[_builtins.bool]] = None,
             read_replicas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseInstanceReadReplicaArgs', 'DatabaseInstanceReadReplicaArgsDict', 'outputs.DatabaseInstanceReadReplica']]]]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1628,17 +1647,15 @@ class DatabaseInstance(pulumi.CustomResource):
                
                > **Note** `CloneInstance` only accepts `name` and optional `node_type`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
                
-               > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`load_balancer` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
+               > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`public_exposition` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
                
                > **Note** Not applied during clone Create: `volume_type` (schema default `lssd` — set it to match a non-`lssd` source), `volume_size_in_gb`, and `project_id` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
                
                > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
                
-               > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `load_balancer {}` block, or omit the block to remove it (same behaviour as `snapshot_id`).
+               > **Note** Clone and snapshot restore initially provision a public endpoint. `public_exposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         :param pulumi.Input[_builtins.bool] disable_backup: Disable automated backup for the database instance
         :param pulumi.Input[_builtins.bool] encryption_at_rest: Enable or disable encryption at rest for the Database Instance.
-        :param pulumi.Input[_builtins.str] endpoint_ip: (Deprecated) The IP of the Database Instance. Please use the private_network or the load_balancer attribute.
-        :param pulumi.Input[_builtins.int] endpoint_port: (Deprecated) The port of the Database Instance. Please use the private_network or the load_balancer attribute.
         :param pulumi.Input[_builtins.str] engine: Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
                
                > **Warning** Provider versions prior to `2.61.0` did not support engine upgrades. Changing the `engine` value in these versions would recreate the Database Instance **empty**, resulting in **data loss**. Ensure you are using provider version `>= 2.61.0` before upgrading your Database Instance engine version.
@@ -1671,6 +1688,8 @@ class DatabaseInstance(pulumi.CustomResource):
         :param pulumi.Input[Union['DatabaseInstancePrivateNetworkArgs', 'DatabaseInstancePrivateNetworkArgsDict', 'outputs.DatabaseInstancePrivateNetwork']] private_network: List of Private Networks endpoints of the Database Instance.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the Database
                Instance is associated with.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] public_endpoint: Map describing the public endpoint of the Database Instance. Empty when `public_exposition` is `false`.
+        :param pulumi.Input[_builtins.bool] public_exposition: Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DatabaseInstanceReadReplicaArgs', 'DatabaseInstanceReadReplicaArgsDict', 'outputs.DatabaseInstanceReadReplica']]]] read_replicas: List of read replicas of the Database Instance.
         :param pulumi.Input[_builtins.str] region: `region`) The region
                in which the Database Instance should be created.
@@ -1697,8 +1716,6 @@ class DatabaseInstance(pulumi.CustomResource):
         __props__.__dict__["clone_from"] = clone_from
         __props__.__dict__["disable_backup"] = disable_backup
         __props__.__dict__["encryption_at_rest"] = encryption_at_rest
-        __props__.__dict__["endpoint_ip"] = endpoint_ip
-        __props__.__dict__["endpoint_port"] = endpoint_port
         __props__.__dict__["engine"] = engine
         __props__.__dict__["init_settings"] = init_settings
         __props__.__dict__["is_ha_cluster"] = is_ha_cluster
@@ -1714,6 +1731,8 @@ class DatabaseInstance(pulumi.CustomResource):
         __props__.__dict__["private_ips"] = private_ips
         __props__.__dict__["private_network"] = private_network
         __props__.__dict__["project_id"] = project_id
+        __props__.__dict__["public_endpoint"] = public_endpoint
+        __props__.__dict__["public_exposition"] = public_exposition
         __props__.__dict__["read_replicas"] = read_replicas
         __props__.__dict__["region"] = region
         __props__.__dict__["settings"] = settings
@@ -1735,8 +1754,6 @@ class DatabaseInstance(pulumi.CustomResource):
             clone_from: pulumi.Input[Optional[_builtins.str]] = None,
             disable_backup: pulumi.Input[Optional[_builtins.bool]] = None,
             encryption_at_rest: pulumi.Input[Optional[_builtins.bool]] = None,
-            endpoint_ip: pulumi.Input[Optional[_builtins.str]] = None,
-            endpoint_port: pulumi.Input[Optional[_builtins.int]] = None,
             engine: pulumi.Input[Optional[_builtins.str]] = None,
             init_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             is_ha_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1752,6 +1769,8 @@ class DatabaseInstance(pulumi.CustomResource):
             private_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseInstancePrivateIpArgs', 'DatabaseInstancePrivateIpArgsDict', 'outputs.DatabaseInstancePrivateIp']]]]] = None,
             private_network: pulumi.Input[Optional[Union['DatabaseInstancePrivateNetworkArgs', 'DatabaseInstancePrivateNetworkArgsDict', 'outputs.DatabaseInstancePrivateNetwork']]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            public_endpoint: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            public_exposition: pulumi.Input[Optional[_builtins.bool]] = None,
             read_replicas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseInstanceReadReplicaArgs', 'DatabaseInstanceReadReplicaArgsDict', 'outputs.DatabaseInstanceReadReplica']]]]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1769,8 +1788,6 @@ class DatabaseInstance(pulumi.CustomResource):
         __props__["cloneFrom"] = clone_from
         __props__["disableBackup"] = disable_backup
         __props__["encryptionAtRest"] = encryption_at_rest
-        __props__["endpointIp"] = endpoint_ip
-        __props__["endpointPort"] = endpoint_port
         __props__["engine"] = engine
         __props__["initSettings"] = init_settings
         __props__["isHaCluster"] = is_ha_cluster
@@ -1786,6 +1803,8 @@ class DatabaseInstance(pulumi.CustomResource):
         __props__["privateIps"] = private_ips
         __props__["privateNetwork"] = private_network
         __props__["projectId"] = project_id
+        __props__["publicEndpoint"] = public_endpoint
+        __props__["publicExposition"] = public_exposition
         __props__["readReplicas"] = read_replicas
         __props__["region"] = region
         __props__["settings"] = settings
@@ -1839,13 +1858,13 @@ class DatabaseInstance(pulumi.CustomResource):
 
         > **Note** `CloneInstance` only accepts `name` and optional `node_type`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 
-        > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`load_balancer` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
+        > **Note** Same-apply overrides after clone: set `is_ha_cluster` or `disable_backup` explicitly to change HA/backups; `tags`, `settings`, `logs_policy`, and endpoints (`public_exposition` / `private_network`) are also applied during Create. If you omit `is_ha_cluster` / `disable_backup`, the source values are kept.
 
         > **Note** Not applied during clone Create: `volume_type` (schema default `lssd` — set it to match a non-`lssd` source), `volume_size_in_gb`, and `project_id` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 
         > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 
-        > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `load_balancer {}` block, or omit the block to remove it (same behaviour as `snapshot_id`).
+        > **Note** Clone and snapshot restore initially provision a public endpoint. `public_exposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         """
         return pulumi.get(self, "clone_from")
 
@@ -1864,24 +1883,6 @@ class DatabaseInstance(pulumi.CustomResource):
         Enable or disable encryption at rest for the Database Instance.
         """
         return pulumi.get(self, "encryption_at_rest")
-
-    @_builtins.property
-    @pulumi.getter(name="endpointIp")
-    @_utilities.deprecated("""Please use the private_network or the load_balancer attribute""")
-    def endpoint_ip(self) -> pulumi.Output[_builtins.str]:
-        """
-        (Deprecated) The IP of the Database Instance. Please use the private_network or the load_balancer attribute.
-        """
-        return pulumi.get(self, "endpoint_ip")
-
-    @_builtins.property
-    @pulumi.getter(name="endpointPort")
-    @_utilities.deprecated("""Please use the private_network or the load_balancer attribute""")
-    def endpoint_port(self) -> pulumi.Output[_builtins.int]:
-        """
-        (Deprecated) The port of the Database Instance. Please use the private_network or the load_balancer attribute.
-        """
-        return pulumi.get(self, "endpoint_port")
 
     @_builtins.property
     @pulumi.getter
@@ -1919,6 +1920,7 @@ class DatabaseInstance(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="loadBalancer")
+    @_utilities.deprecated("""Use the public_exposition argument to enable the public endpoint and the public_endpoint attribute to read it""")
     def load_balancer(self) -> pulumi.Output['outputs.DatabaseInstanceLoadBalancer']:
         """
         List of Load Balancer endpoints of the Database Instance.
@@ -2019,6 +2021,22 @@ class DatabaseInstance(pulumi.CustomResource):
         Instance is associated with.
         """
         return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="publicEndpoint")
+    def public_endpoint(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
+        """
+        Map describing the public endpoint of the Database Instance. Empty when `public_exposition` is `false`.
+        """
+        return pulumi.get(self, "public_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="publicExposition")
+    def public_exposition(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured.
+        """
+        return pulumi.get(self, "public_exposition")
 
     @_builtins.property
     @pulumi.getter(name="readReplicas")

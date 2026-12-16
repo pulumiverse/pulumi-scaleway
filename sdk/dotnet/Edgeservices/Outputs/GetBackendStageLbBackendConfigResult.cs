@@ -15,13 +15,21 @@ namespace Pulumiverse.Scaleway.Edgeservices.Outputs
     public sealed class GetBackendStageLbBackendConfigResult
     {
         /// <summary>
+        /// Health check mode used to probe the Load Balancer to determine whether it is reachable (`Tcp` or `Http`)
+        /// </summary>
+        public readonly string HealthCheckMode;
+        /// <summary>
         /// The Load Balancer configuration
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBackendStageLbBackendConfigLbConfigResult> LbConfigs;
 
         [OutputConstructor]
-        private GetBackendStageLbBackendConfigResult(ImmutableArray<Outputs.GetBackendStageLbBackendConfigLbConfigResult> lbConfigs)
+        private GetBackendStageLbBackendConfigResult(
+            string healthCheckMode,
+
+            ImmutableArray<Outputs.GetBackendStageLbBackendConfigLbConfigResult> lbConfigs)
         {
+            HealthCheckMode = healthCheckMode;
             LbConfigs = lbConfigs;
         }
     }

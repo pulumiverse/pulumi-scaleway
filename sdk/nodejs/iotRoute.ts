@@ -52,8 +52,8 @@ import * as utilities from "./utilities";
  * \\t(PAYLOAD::jsonb->'humidity'):decimal:
  * );
  * `,
- *         host: iot.endpointIp,
- *         port: iot.endpointPort,
+ *         host: iot.publicEndpoint.ip,
+ *         port: iot.publicEndpoint.port.apply(x =>Number(x)),
  *         dbname: "rdb",
  *         username: iot.userName,
  *         password: iot.password,

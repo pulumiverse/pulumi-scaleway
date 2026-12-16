@@ -414,6 +414,7 @@ class GetIpsIpResult(dict):
                  organization_id: _builtins.str,
                  project_id: _builtins.str,
                  reverse: _builtins.str,
+                 srn: _builtins.str,
                  status: _builtins.str,
                  tags: Sequence[_builtins.str],
                  updated_at: _builtins.str,
@@ -427,6 +428,7 @@ class GetIpsIpResult(dict):
         :param _builtins.str organization_id: (Defaults to provider `organization_id`) The ID of the organization the IP is in.
         :param _builtins.str project_id: (Defaults to provider `project_id`) The ID of the project the IP is in.
         :param _builtins.str reverse: The reverse domain associated with this IP.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the flexible IP
         :param _builtins.str status: The status of virtual MAC.
         :param Sequence[_builtins.str] tags: List of tags used as filter. IPs with these exact tags are listed.
         :param _builtins.str updated_at: The date on which the flexible IP was last updated (RFC 3339 format).
@@ -440,6 +442,7 @@ class GetIpsIpResult(dict):
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "reverse", reverse)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -508,6 +511,14 @@ class GetIpsIpResult(dict):
         The reverse domain associated with this IP.
         """
         return pulumi.get(self, "reverse")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the flexible IP
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

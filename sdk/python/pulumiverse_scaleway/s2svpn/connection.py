@@ -42,7 +42,7 @@ class ConnectionArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionBgpConfigIpv4Args']]] bgp_config_ipv4s: BGP configuration for IPv4. See BGP Config below.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionBgpConfigIpv6Args']]] bgp_config_ipv6s: BGP configuration for IPv6. See BGP Config below.
         :param pulumi.Input[_builtins.str] customer_gateway_id: The ID of the customer gateway to attach to the connection.
-        :param pulumi.Input[_builtins.bool] enable_route_propagation: Defines whether route propagation is enabled or not.
+        :param pulumi.Input[_builtins.bool] enable_route_propagation: Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions, or add it to `lifecycle.ignore_changes`.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionEspCipherArgs']]] esp_ciphers: ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionIkev2CipherArgs']]] ikev2_ciphers: IKEv2 cipher configuration for Phase 1 (tunnel establishment). See Cipher Config below.
         :param pulumi.Input[_builtins.str] initiation_policy: Defines who initiates the IPSec tunnel. Possible values are `vpn_gateway`, `customer_gateway` or `unknown_initiation_policy`. Defaults to `unknown_initiation_policy`.
@@ -126,7 +126,7 @@ class ConnectionArgs:
     @pulumi.getter(name="enableRoutePropagation")
     def enable_route_propagation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Defines whether route propagation is enabled or not.
+        Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions, or add it to `lifecycle.ignore_changes`.
         """
         return pulumi.get(self, "enable_route_propagation")
 
@@ -307,7 +307,7 @@ class _ConnectionState:
         :param pulumi.Input[_builtins.str] bgp_status_ipv6: The status of the BGP IPv6 session.
         :param pulumi.Input[_builtins.str] created_at: The date and time of the creation of the connection (RFC 3339 format).
         :param pulumi.Input[_builtins.str] customer_gateway_id: The ID of the customer gateway to attach to the connection.
-        :param pulumi.Input[_builtins.bool] enable_route_propagation: Defines whether route propagation is enabled or not.
+        :param pulumi.Input[_builtins.bool] enable_route_propagation: Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions, or add it to `lifecycle.ignore_changes`.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionEspCipherArgs']]] esp_ciphers: ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionIkev2CipherArgs']]] ikev2_ciphers: IKEv2 cipher configuration for Phase 1 (tunnel establishment). See Cipher Config below.
         :param pulumi.Input[_builtins.str] initiation_policy: Defines who initiates the IPSec tunnel. Possible values are `vpn_gateway`, `customer_gateway` or `unknown_initiation_policy`. Defaults to `unknown_initiation_policy`.
@@ -316,7 +316,7 @@ class _ConnectionState:
         :param pulumi.Input[_builtins.str] organization_id: The Organization ID the connection is associated with.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the connection is associated with.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the connection should be created.
-        :param pulumi.Input[_builtins.bool] route_propagation_enabled: Whether route propagation is enabled.
+        :param pulumi.Input[_builtins.bool] route_propagation_enabled: Current route propagation state as reported by the API (read-only mirror of `enable_route_propagation`).
         :param pulumi.Input[_builtins.str] secret_id: The ID of a Secret Manager secret containing the pre-shared key (PSK). **Prefer creating a `secrets.Secret` and `secrets.Version` yourself and passing the ID here**, so Terraform manages the secret's lifecycle.
         :param pulumi.Input[_builtins.int] secret_version: The version of the secret containing the PSK. Requires `secret_id`. If omitted, the latest version is used.
         :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the connection.
@@ -479,7 +479,7 @@ class _ConnectionState:
     @pulumi.getter(name="enableRoutePropagation")
     def enable_route_propagation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Defines whether route propagation is enabled or not.
+        Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions, or add it to `lifecycle.ignore_changes`.
         """
         return pulumi.get(self, "enable_route_propagation")
 
@@ -587,7 +587,7 @@ class _ConnectionState:
     @pulumi.getter(name="routePropagationEnabled")
     def route_propagation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether route propagation is enabled.
+        Current route propagation state as reported by the API (read-only mirror of `enable_route_propagation`).
         """
         return pulumi.get(self, "route_propagation_enabled")
 
@@ -790,7 +790,7 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionBgpConfigIpv4Args', 'ConnectionBgpConfigIpv4ArgsDict', 'outputs.ConnectionBgpConfigIpv4']]]] bgp_config_ipv4s: BGP configuration for IPv4. See BGP Config below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionBgpConfigIpv6Args', 'ConnectionBgpConfigIpv6ArgsDict', 'outputs.ConnectionBgpConfigIpv6']]]] bgp_config_ipv6s: BGP configuration for IPv6. See BGP Config below.
         :param pulumi.Input[_builtins.str] customer_gateway_id: The ID of the customer gateway to attach to the connection.
-        :param pulumi.Input[_builtins.bool] enable_route_propagation: Defines whether route propagation is enabled or not.
+        :param pulumi.Input[_builtins.bool] enable_route_propagation: Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions, or add it to `lifecycle.ignore_changes`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionEspCipherArgs', 'ConnectionEspCipherArgsDict', 'outputs.ConnectionEspCipher']]]] esp_ciphers: ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionIkev2CipherArgs', 'ConnectionIkev2CipherArgsDict', 'outputs.ConnectionIkev2Cipher']]]] ikev2_ciphers: IKEv2 cipher configuration for Phase 1 (tunnel establishment). See Cipher Config below.
         :param pulumi.Input[_builtins.str] initiation_policy: Defines who initiates the IPSec tunnel. Possible values are `vpn_gateway`, `customer_gateway` or `unknown_initiation_policy`. Defaults to `unknown_initiation_policy`.
@@ -996,7 +996,7 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bgp_status_ipv6: The status of the BGP IPv6 session.
         :param pulumi.Input[_builtins.str] created_at: The date and time of the creation of the connection (RFC 3339 format).
         :param pulumi.Input[_builtins.str] customer_gateway_id: The ID of the customer gateway to attach to the connection.
-        :param pulumi.Input[_builtins.bool] enable_route_propagation: Defines whether route propagation is enabled or not.
+        :param pulumi.Input[_builtins.bool] enable_route_propagation: Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions, or add it to `lifecycle.ignore_changes`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionEspCipherArgs', 'ConnectionEspCipherArgsDict', 'outputs.ConnectionEspCipher']]]] esp_ciphers: ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionIkev2CipherArgs', 'ConnectionIkev2CipherArgsDict', 'outputs.ConnectionIkev2Cipher']]]] ikev2_ciphers: IKEv2 cipher configuration for Phase 1 (tunnel establishment). See Cipher Config below.
         :param pulumi.Input[_builtins.str] initiation_policy: Defines who initiates the IPSec tunnel. Possible values are `vpn_gateway`, `customer_gateway` or `unknown_initiation_policy`. Defaults to `unknown_initiation_policy`.
@@ -1005,7 +1005,7 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] organization_id: The Organization ID the connection is associated with.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the connection is associated with.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the connection should be created.
-        :param pulumi.Input[_builtins.bool] route_propagation_enabled: Whether route propagation is enabled.
+        :param pulumi.Input[_builtins.bool] route_propagation_enabled: Current route propagation state as reported by the API (read-only mirror of `enable_route_propagation`).
         :param pulumi.Input[_builtins.str] secret_id: The ID of a Secret Manager secret containing the pre-shared key (PSK). **Prefer creating a `secrets.Secret` and `secrets.Version` yourself and passing the ID here**, so Terraform manages the secret's lifecycle.
         :param pulumi.Input[_builtins.int] secret_version: The version of the secret containing the PSK. Requires `secret_id`. If omitted, the latest version is used.
         :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the connection.
@@ -1173,7 +1173,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="enableRoutePropagation")
     def enable_route_propagation(self) -> pulumi.Output[_builtins.bool]:
         """
-        Defines whether route propagation is enabled or not.
+        Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions, or add it to `lifecycle.ignore_changes`.
         """
         return pulumi.get(self, "enable_route_propagation")
 
@@ -1245,7 +1245,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="routePropagationEnabled")
     def route_propagation_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether route propagation is enabled.
+        Current route propagation state as reported by the API (read-only mirror of `enable_route_propagation`).
         """
         return pulumi.get(self, "route_propagation_enabled")
 

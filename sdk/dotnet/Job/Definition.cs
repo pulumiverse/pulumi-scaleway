@@ -185,6 +185,12 @@ namespace Pulumiverse.Scaleway.Job
         public Output<ImmutableArray<Outputs.DefinitionSecretReference>> SecretReferences { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the job definition
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.
         /// </summary>
         [Output("startupCommands")]
@@ -476,6 +482,12 @@ namespace Pulumiverse.Scaleway.Job
             get => _secretReferences ?? (_secretReferences = new InputList<Inputs.DefinitionSecretReferenceGetArgs>());
             set => _secretReferences = value;
         }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the job definition
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         [Input("startupCommands")]
         private InputList<string>? _startupCommands;

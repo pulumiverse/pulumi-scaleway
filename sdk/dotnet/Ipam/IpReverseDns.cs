@@ -116,6 +116,12 @@ namespace Pulumiverse.Scaleway.Ipam
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
 
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IP
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a IpReverseDns resource with the given unique name, arguments, and options.
@@ -222,6 +228,12 @@ namespace Pulumiverse.Scaleway.Ipam
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IP
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         public IpReverseDnsState()
         {

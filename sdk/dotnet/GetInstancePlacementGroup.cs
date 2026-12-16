@@ -108,10 +108,6 @@ namespace Pulumiverse.Scaleway
         public readonly string? Name;
         public readonly string? PlacementGroupId;
         /// <summary>
-        /// The [policy mode](https://developers.scaleway.com/en/products/instance/api/#placement-groups-d8f653) of the placement group.
-        /// </summary>
-        public readonly string PolicyMode;
-        /// <summary>
         /// Is true when the policy is respected.
         /// </summary>
         public readonly bool PolicyRespected;
@@ -138,8 +134,6 @@ namespace Pulumiverse.Scaleway
 
             string? placementGroupId,
 
-            string policyMode,
-
             bool policyRespected,
 
             string policyType,
@@ -155,7 +149,6 @@ namespace Pulumiverse.Scaleway
             Id = id;
             Name = name;
             PlacementGroupId = placementGroupId;
-            PolicyMode = policyMode;
             PolicyRespected = policyRespected;
             PolicyType = policyType;
             ProjectId = projectId;

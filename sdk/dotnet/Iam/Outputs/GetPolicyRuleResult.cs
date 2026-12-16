@@ -19,6 +19,10 @@ namespace Pulumiverse.Scaleway.Iam.Outputs
         /// </summary>
         public readonly string Condition;
         /// <summary>
+        /// Select whether the rule should remove the permissions instead of granting them.
+        /// </summary>
+        public readonly bool Deny;
+        /// <summary>
         /// ID of organization scoped to the rule.
         /// </summary>
         public readonly string OrganizationId;
@@ -35,6 +39,8 @@ namespace Pulumiverse.Scaleway.Iam.Outputs
         private GetPolicyRuleResult(
             string condition,
 
+            bool deny,
+
             string organizationId,
 
             ImmutableArray<string> permissionSetNames,
@@ -42,6 +48,7 @@ namespace Pulumiverse.Scaleway.Iam.Outputs
             ImmutableArray<string> projectIds)
         {
             Condition = condition;
+            Deny = deny;
             OrganizationId = organizationId;
             PermissionSetNames = permissionSetNames;
             ProjectIds = projectIds;

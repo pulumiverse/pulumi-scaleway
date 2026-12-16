@@ -206,6 +206,8 @@ type InstanceSecurityGroupRules struct {
 	OutboundRules InstanceSecurityGroupRulesOutboundRuleArrayOutput `pulumi:"outboundRules"`
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
+	// The Scaleway Resource Name (SRN) of the security group.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 }
 
 // NewInstanceSecurityGroupRules registers a new resource with the given unique name, arguments, and options.
@@ -247,6 +249,8 @@ type instanceSecurityGroupRulesState struct {
 	OutboundRules []InstanceSecurityGroupRulesOutboundRule `pulumi:"outboundRules"`
 	// The ID of the security group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
+	// The Scaleway Resource Name (SRN) of the security group.
+	Srn *string `pulumi:"srn"`
 }
 
 type InstanceSecurityGroupRulesState struct {
@@ -256,6 +260,8 @@ type InstanceSecurityGroupRulesState struct {
 	OutboundRules InstanceSecurityGroupRulesOutboundRuleArrayInput
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the security group.
+	Srn pulumi.StringPtrInput
 }
 
 func (InstanceSecurityGroupRulesState) ElementType() reflect.Type {
@@ -391,6 +397,11 @@ func (o InstanceSecurityGroupRulesOutput) OutboundRules() InstanceSecurityGroupR
 // The ID of the security group.
 func (o InstanceSecurityGroupRulesOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceSecurityGroupRules) pulumi.StringOutput { return v.SecurityGroupId }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the security group.
+func (o InstanceSecurityGroupRulesOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *InstanceSecurityGroupRules) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 type InstanceSecurityGroupRulesArrayOutput struct{ *pulumi.OutputState }

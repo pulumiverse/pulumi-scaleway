@@ -141,7 +141,9 @@ class BackendStageLbBackendConfig(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "lbConfig":
+        if key == "healthCheckMode":
+            suggest = "health_check_mode"
+        elif key == "lbConfig":
             suggest = "lb_config"
 
         if suggest:
@@ -156,12 +158,24 @@ class BackendStageLbBackendConfig(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 health_check_mode: Optional[_builtins.str] = None,
                  lb_config: Optional['outputs.BackendStageLbBackendConfigLbConfig'] = None):
         """
+        :param _builtins.str health_check_mode: The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
         :param 'BackendStageLbBackendConfigLbConfigArgs' lb_config: The Load Balancer config.
         """
+        if health_check_mode is not None:
+            pulumi.set(__self__, "health_check_mode", health_check_mode)
         if lb_config is not None:
             pulumi.set(__self__, "lb_config", lb_config)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckMode")
+    def health_check_mode(self) -> Optional[_builtins.str]:
+        """
+        The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+        """
+        return pulumi.get(self, "health_check_mode")
 
     @_builtins.property
     @pulumi.getter(name="lbConfig")
@@ -762,11 +776,22 @@ class GetBackendStageFunctionBackendConfigResult(dict):
 @pulumi.output_type
 class GetBackendStageLbBackendConfigResult(dict):
     def __init__(__self__, *,
+                 health_check_mode: _builtins.str,
                  lb_configs: Sequence['outputs.GetBackendStageLbBackendConfigLbConfigResult']):
         """
+        :param _builtins.str health_check_mode: Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`)
         :param Sequence['GetBackendStageLbBackendConfigLbConfigArgs'] lb_configs: The Load Balancer configuration
         """
+        pulumi.set(__self__, "health_check_mode", health_check_mode)
         pulumi.set(__self__, "lb_configs", lb_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckMode")
+    def health_check_mode(self) -> _builtins.str:
+        """
+        Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`)
+        """
+        return pulumi.get(self, "health_check_mode")
 
     @_builtins.property
     @pulumi.getter(name="lbConfigs")

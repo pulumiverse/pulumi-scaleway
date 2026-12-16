@@ -47,6 +47,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly string Reverse;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the flexible IP
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The status of virtual MAC.
         /// </summary>
         public readonly string Status;
@@ -81,6 +85,8 @@ namespace Pulumiverse.Scaleway.Outputs
 
             string reverse,
 
+            string srn,
+
             string status,
 
             ImmutableArray<string> tags,
@@ -97,6 +103,7 @@ namespace Pulumiverse.Scaleway.Outputs
             OrganizationId = organizationId;
             ProjectId = projectId;
             Reverse = reverse;
+            Srn = srn;
             Status = status;
             Tags = tags;
             UpdatedAt = updatedAt;

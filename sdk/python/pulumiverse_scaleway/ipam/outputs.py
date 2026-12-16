@@ -291,6 +291,7 @@ class GetIpsIpResult(dict):
                  project_id: _builtins.str,
                  region: _builtins.str,
                  resources: Sequence['outputs.GetIpsIpResourceResult'],
+                 srn: _builtins.str,
                  tags: Sequence[_builtins.str],
                  updated_at: _builtins.str,
                  zone: _builtins.str):
@@ -301,6 +302,7 @@ class GetIpsIpResult(dict):
         :param _builtins.str project_id: The ID of the Project to filter for.
         :param _builtins.str region: The region to filter for.
         :param Sequence['GetIpsIpResourceArgs'] resources: Filter for a resource attached to the IP, using resource ID, type or name.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the IP
         :param Sequence[_builtins.str] tags: The IP tags to filter for.
         :param _builtins.str updated_at: The date and time of the last update of the IP.
         :param _builtins.str zone: The zone of the IP.
@@ -311,6 +313,7 @@ class GetIpsIpResult(dict):
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "resources", resources)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "updated_at", updated_at)
         pulumi.set(__self__, "zone", zone)
@@ -362,6 +365,14 @@ class GetIpsIpResult(dict):
         Filter for a resource attached to the IP, using resource ID, type or name.
         """
         return pulumi.get(self, "resources")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the IP
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

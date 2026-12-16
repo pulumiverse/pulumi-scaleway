@@ -161,6 +161,10 @@ namespace Pulumiverse.Scaleway.Messageq
         public readonly string Name;
         public readonly string Region;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the node type.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// Stock status of the node type.
         /// </summary>
         public readonly string StockStatus;
@@ -189,6 +193,8 @@ namespace Pulumiverse.Scaleway.Messageq
 
             string region,
 
+            string srn,
+
             string stockStatus,
 
             int vcpus)
@@ -202,6 +208,7 @@ namespace Pulumiverse.Scaleway.Messageq
             MemorySizeInGb = memorySizeInGb;
             Name = name;
             Region = region;
+            Srn = srn;
             StockStatus = stockStatus;
             Vcpus = vcpus;
         }

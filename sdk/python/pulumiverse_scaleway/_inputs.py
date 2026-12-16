@@ -3787,6 +3787,10 @@ class EdgeServicesBackendStageFunctionBackendConfigArgs:
 
 
 class EdgeServicesBackendStageLbBackendConfigArgsDict(TypedDict):
+    health_check_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+    """
     lb_config: NotRequired[pulumi.Input[Optional['EdgeServicesBackendStageLbBackendConfigLbConfigArgsDict']]]
     """
     The Load Balancer config.
@@ -3795,12 +3799,28 @@ class EdgeServicesBackendStageLbBackendConfigArgsDict(TypedDict):
 @pulumi.input_type
 class EdgeServicesBackendStageLbBackendConfigArgs:
     def __init__(__self__, *,
+                 health_check_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  lb_config: pulumi.Input[Optional['EdgeServicesBackendStageLbBackendConfigLbConfigArgs']] = None):
         """
+        :param pulumi.Input[_builtins.str] health_check_mode: The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
         :param pulumi.Input['EdgeServicesBackendStageLbBackendConfigLbConfigArgs'] lb_config: The Load Balancer config.
         """
+        if health_check_mode is not None:
+            pulumi.set(__self__, "health_check_mode", health_check_mode)
         if lb_config is not None:
             pulumi.set(__self__, "lb_config", lb_config)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckMode")
+    def health_check_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+        """
+        return pulumi.get(self, "health_check_mode")
+
+    @health_check_mode.setter
+    def health_check_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "health_check_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="lbConfig")
@@ -4579,6 +4599,10 @@ class IamPolicyRuleArgsDict(TypedDict):
     condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The condition of the rule.
+    """
+    deny: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
 
     **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
 
@@ -4602,11 +4626,13 @@ class IamPolicyRuleArgs:
     def __init__(__self__, *,
                  permission_set_names: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  condition: pulumi.Input[Optional[_builtins.str]] = None,
+                 deny: pulumi.Input[Optional[_builtins.bool]] = None,
                  organization_id: pulumi.Input[Optional[_builtins.str]] = None,
                  project_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permission_set_names: Names of permission sets bind to the rule.
         :param pulumi.Input[_builtins.str] condition: The condition of the rule.
+        :param pulumi.Input[_builtins.bool] deny: Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
                
                **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
                
@@ -4621,6 +4647,8 @@ class IamPolicyRuleArgs:
         pulumi.set(__self__, "permission_set_names", permission_set_names)
         if condition is not None:
             pulumi.set(__self__, "condition", condition)
+        if deny is not None:
+            pulumi.set(__self__, "deny", deny)
         if organization_id is not None:
             pulumi.set(__self__, "organization_id", organization_id)
         if project_ids is not None:
@@ -4643,6 +4671,18 @@ class IamPolicyRuleArgs:
     def condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The condition of the rule.
+        """
+        return pulumi.get(self, "condition")
+
+    @condition.setter
+    def condition(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "condition", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def deny(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
 
         **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
 
@@ -4650,11 +4690,11 @@ class IamPolicyRuleArgs:
         scw iam permission-set list
         ```
         """
-        return pulumi.get(self, "condition")
+        return pulumi.get(self, "deny")
 
-    @condition.setter
-    def condition(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "condition", value)
+    @deny.setter
+    def deny(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "deny", value)
 
     @_builtins.property
     @pulumi.getter(name="organizationId")

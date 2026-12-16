@@ -107,6 +107,8 @@ type IpReverseDns struct {
 	IpamIpId pulumi.StringOutput `pulumi:"ipamIpId"`
 	// `region`) The region of the IP reverse DNS.
 	Region pulumi.StringOutput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the IP
+	Srn pulumi.StringOutput `pulumi:"srn"`
 }
 
 // NewIpReverseDns registers a new resource with the given unique name, arguments, and options.
@@ -162,6 +164,8 @@ type ipReverseDnsState struct {
 	IpamIpId *string `pulumi:"ipamIpId"`
 	// `region`) The region of the IP reverse DNS.
 	Region *string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the IP
+	Srn *string `pulumi:"srn"`
 }
 
 type IpReverseDnsState struct {
@@ -173,6 +177,8 @@ type IpReverseDnsState struct {
 	IpamIpId pulumi.StringPtrInput
 	// `region`) The region of the IP reverse DNS.
 	Region pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the IP
+	Srn pulumi.StringPtrInput
 }
 
 func (IpReverseDnsState) ElementType() reflect.Type {
@@ -313,6 +319,11 @@ func (o IpReverseDnsOutput) IpamIpId() pulumi.StringOutput {
 // `region`) The region of the IP reverse DNS.
 func (o IpReverseDnsOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpReverseDns) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IP
+func (o IpReverseDnsOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *IpReverseDns) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 type IpReverseDnsArrayOutput struct{ *pulumi.OutputState }

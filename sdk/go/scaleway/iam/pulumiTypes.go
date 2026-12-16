@@ -15,9 +15,11 @@ var _ = internal.GetEnvOrDefault
 
 type PolicyRule struct {
 	// The condition of the rule.
+	Condition *string `pulumi:"condition"`
+	// Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
 	//
 	// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
-	Condition *string `pulumi:"condition"`
+	Deny *bool `pulumi:"deny"`
 	// ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
 	OrganizationId *string `pulumi:"organizationId"`
 	// Names of permission sets bind to the rule.
@@ -41,9 +43,11 @@ type PolicyRuleInput interface {
 
 type PolicyRuleArgs struct {
 	// The condition of the rule.
+	Condition pulumi.StringPtrInput `pulumi:"condition"`
+	// Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
 	//
 	// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
-	Condition pulumi.StringPtrInput `pulumi:"condition"`
+	Deny pulumi.BoolPtrInput `pulumi:"deny"`
 	// ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
 	OrganizationId pulumi.StringPtrInput `pulumi:"organizationId"`
 	// Names of permission sets bind to the rule.
@@ -106,10 +110,15 @@ func (o PolicyRuleOutput) ToPolicyRuleOutputWithContext(ctx context.Context) Pol
 }
 
 // The condition of the rule.
-//
-// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
 func (o PolicyRuleOutput) Condition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyRule) *string { return v.Condition }).(pulumi.StringPtrOutput)
+}
+
+// Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
+//
+// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
+func (o PolicyRuleOutput) Deny() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PolicyRule) *bool { return v.Deny }).(pulumi.BoolPtrOutput)
 }
 
 // ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
@@ -308,6 +317,8 @@ func (o SamlServiceProviderPtrOutput) EntityId() pulumi.StringPtrOutput {
 type GetPolicyRule struct {
 	// The condition of the rule.
 	Condition string `pulumi:"condition"`
+	// Select whether the rule should remove the permissions instead of granting them.
+	Deny bool `pulumi:"deny"`
 	// ID of organization scoped to the rule.
 	OrganizationId string `pulumi:"organizationId"`
 	// Names of permission sets bound to the rule.
@@ -330,6 +341,8 @@ type GetPolicyRuleInput interface {
 type GetPolicyRuleArgs struct {
 	// The condition of the rule.
 	Condition pulumi.StringInput `pulumi:"condition"`
+	// Select whether the rule should remove the permissions instead of granting them.
+	Deny pulumi.BoolInput `pulumi:"deny"`
 	// ID of organization scoped to the rule.
 	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
 	// Names of permission sets bound to the rule.
@@ -392,6 +405,11 @@ func (o GetPolicyRuleOutput) ToGetPolicyRuleOutputWithContext(ctx context.Contex
 // The condition of the rule.
 func (o GetPolicyRuleOutput) Condition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyRule) string { return v.Condition }).(pulumi.StringOutput)
+}
+
+// Select whether the rule should remove the permissions instead of granting them.
+func (o GetPolicyRuleOutput) Deny() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPolicyRule) bool { return v.Deny }).(pulumi.BoolOutput)
 }
 
 // ID of organization scoped to the rule.

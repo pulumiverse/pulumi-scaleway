@@ -771,6 +771,10 @@ export interface EdgeServicesBackendStageFunctionBackendConfig {
 
 export interface EdgeServicesBackendStageLbBackendConfig {
     /**
+     * The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+     */
+    healthCheckMode: string;
+    /**
      * The Load Balancer config.
      */
     lbConfig?: outputs.EdgeServicesBackendStageLbBackendConfigLbConfig;
@@ -1566,6 +1570,10 @@ export interface GetFlexibleIpsIp {
      */
     reverse: string;
     /**
+     * The Scaleway Resource Name (SRN) of the flexible IP
+     */
+    srn: string;
+    /**
      * The status of virtual MAC.
      */
     status: string;
@@ -1854,6 +1862,10 @@ export interface GetInstanceServersServer {
      */
     securityGroupId: string;
     /**
+     * The Scaleway Resource Name (SRN) of the server.
+     */
+    srn: string;
+    /**
      * The state of the server. Possible values are: `started`, `stopped` or `standby`.
      */
     state: string;
@@ -2008,6 +2020,10 @@ export interface GetIpamIpsIp {
      * Filter for a resource attached to the IP, using resource ID, type or name.
      */
     resources: outputs.GetIpamIpsIpResource[];
+    /**
+     * The Scaleway Resource Name (SRN) of the IP
+     */
+    srn: string;
     /**
      * The IP tags to filter for.
      */
@@ -3390,6 +3406,10 @@ export interface GetVpcRoutesRoute {
      */
     region: string;
     /**
+     * The Scaleway Resource Name (SRN) of the route
+     */
+    srn: string;
+    /**
      * List of tags to filter for. routes with these exact tags are listed.
      */
     tags: string[];
@@ -3619,6 +3639,10 @@ export interface GetWebhostingRecord {
 export interface IamPolicyRule {
     /**
      * The condition of the rule.
+     */
+    condition?: string;
+    /**
+     * Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
      *
      * **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
      *
@@ -3626,7 +3650,7 @@ export interface IamPolicyRule {
      * scw iam permission-set list
      * ```
      */
-    condition?: string;
+    deny?: boolean;
     /**
      * ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
      */
@@ -5507,67 +5531,6 @@ export namespace audittrail {
 }
 
 export namespace autoscaling {
-    export interface GetInstanceGroupCapacity {
-        /**
-         * Time (in seconds) after a scaling action during which requests to carry out a new scaling action will be denied
-         */
-        cooldownDelay: number;
-        /**
-         * The maximum count of Instances for the Instance group
-         */
-        maxReplicas: number;
-        /**
-         * The minimum count of Instances for the Instance group
-         */
-        minReplicas: number;
-    }
-
-    export interface GetInstanceGroupLoadBalancer {
-        /**
-         * The Load Balancer backend IDs
-         */
-        backendIds: string[];
-        /**
-         * The ID of the load balancer
-         */
-        id: string;
-        /**
-         * The ID of the Private Network attached to the Load Balancer
-         */
-        privateNetworkId: string;
-    }
-
-    export interface GetInstancePolicyMetric {
-        /**
-         * How the values sampled for the `metric` should be aggregated
-         */
-        aggregate: string;
-        /**
-         * Custom metric to use for this policy. This must be stored in Scaleway Cockpit. The metric forms the basis of the condition that will be checked to determine whether a scaling action should be triggered
-         */
-        cockpitMetricName: string;
-        /**
-         * Managed metric to use for this policy. These are available by default in Cockpit without any configuration or `nodeExporter`. The chosen metric forms the basis of the condition that will be checked to determine whether a scaling action should be triggered
-         */
-        managedMetric: string;
-        /**
-         * The name of the Instance policy. Only one of `name` and `instancePolicyId` should be specified. When using `name`, `instanceGroupId` is required.
-         */
-        name: string;
-        /**
-         * Operator used when comparing the threshold value of the chosen `metric` to the actual sampled and aggregated value
-         */
-        operator: string;
-        /**
-         * Interval of time, in minutes, during which metric is sampled
-         */
-        samplingRangeMin: number;
-        /**
-         * Threshold value to measure the aggregated sampled `metric` value against. Combined with the `operator` field, determines whether a scaling action should be triggered
-         */
-        threshold: number;
-    }
-
     export interface GroupLoadBalancerConfiguration {
         /**
          * The auto-healing configuration.
@@ -5652,116 +5615,6 @@ export namespace autoscaling {
          * The number of instances to add during scale-out event.
          */
         scaleOutStep: number;
-    }
-
-    export interface InstanceGroupCapacity {
-        /**
-         * Time (in seconds) after a scaling action during which requests to carry out a new scaling action will be denied.
-         */
-        cooldownDelay?: number;
-        /**
-         * The maximum count of Instances for the Instance group.
-         */
-        maxReplicas?: number;
-        /**
-         * The minimum count of Instances for the Instance group.
-         */
-        minReplicas?: number;
-    }
-
-    export interface InstanceGroupLoadBalancer {
-        /**
-         * The Load Balancer backend IDs.
-         */
-        backendIds?: string[];
-        /**
-         * The ID of the Load Balancer.
-         */
-        id?: string;
-        /**
-         * The ID of the Private Network attached to the Load Balancer.
-         */
-        privateNetworkId?: string;
-    }
-
-    export interface InstancePolicyMetric {
-        /**
-         * How the values sampled for the `metric` should be aggregated.
-         */
-        aggregate: string;
-        /**
-         * The custom metric to use for this policy. This must be stored in Scaleway Cockpit. The metric forms the basis of the condition that will be checked to determine whether a scaling action should be triggered
-         */
-        cockpitMetricName?: string;
-        /**
-         * The managed metric to use for this policy. These are available by default in Cockpit without any configuration or `nodeExporter`. The chosen metric forms the basis of the condition that will be checked to determine whether a scaling action should be triggered.
-         */
-        managedMetric?: string;
-        /**
-         * Name or description of the metric policy.
-         */
-        name: string;
-        /**
-         * Operator used when comparing the threshold value of the chosen `metric` to the actual sampled and aggregated value.
-         */
-        operator: string;
-        /**
-         * The Interval of time, in minutes, during which metric is sampled.
-         */
-        samplingRangeMin?: number;
-        /**
-         * The threshold value to measure the aggregated sampled `metric` value against. Combined with the `operator` field, determines whether a scaling action should be triggered.
-         */
-        threshold?: number;
-    }
-
-    export interface InstanceTemplateVolume {
-        /**
-         * Force the Instance to boot on this volume.
-         */
-        boot?: boolean;
-        /**
-         * Volume instance template from empty
-         */
-        fromEmpty?: outputs.autoscaling.InstanceTemplateVolumeFromEmpty;
-        /**
-         * Volume instance template from snapshot
-         */
-        fromSnapshot?: outputs.autoscaling.InstanceTemplateVolumeFromSnapshot;
-        /**
-         * The name of the volume.
-         */
-        name: string;
-        /**
-         * The maximum IO/s expected, according to the different options available in stock (`5000 | 15000`).
-         */
-        perfIops?: number;
-        /**
-         * The list of tags assigned to the volume.
-         */
-        tags?: string[];
-        /**
-         * The type of the volume.
-         */
-        volumeType: string;
-    }
-
-    export interface InstanceTemplateVolumeFromEmpty {
-        /**
-         * Size in GB of the new empty volume
-         */
-        size: number;
-    }
-
-    export interface InstanceTemplateVolumeFromSnapshot {
-        /**
-         * Override size (in GB) of the cloned volume
-         */
-        size?: number;
-        /**
-         * ID of the snapshot to clone
-         */
-        snapshotId: string;
     }
 
 }
@@ -8411,6 +8264,10 @@ export namespace edgeservices {
 
     export interface BackendStageLbBackendConfig {
         /**
+         * The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+         */
+        healthCheckMode: string;
+        /**
          * The Load Balancer config.
          */
         lbConfig?: outputs.edgeservices.BackendStageLbBackendConfigLbConfig;
@@ -8496,6 +8353,10 @@ export namespace edgeservices {
     }
 
     export interface GetBackendStageLbBackendConfig {
+        /**
+         * Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`)
+         */
+        healthCheckMode: string;
         /**
          * The Load Balancer configuration
          */
@@ -8735,6 +8596,10 @@ export namespace elasticmetal {
          * The reverse domain associated with this IP.
          */
         reverse: string;
+        /**
+         * The Scaleway Resource Name (SRN) of the flexible IP
+         */
+        srn: string;
         /**
          * The status of virtual MAC.
          */
@@ -9357,6 +9222,10 @@ export namespace iam {
          */
         condition: string;
         /**
+         * Select whether the rule should remove the permissions instead of granting them.
+         */
+        deny: boolean;
+        /**
          * ID of organization scoped to the rule.
          */
         organizationId: string;
@@ -9378,6 +9247,10 @@ export namespace iam {
     export interface PolicyRule {
         /**
          * The condition of the rule.
+         */
+        condition?: string;
+        /**
+         * Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
          *
          * **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
          *
@@ -9385,7 +9258,7 @@ export namespace iam {
          * scw iam permission-set list
          * ```
          */
-        condition?: string;
+        deny?: boolean;
         /**
          * ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
          */
@@ -9812,6 +9685,10 @@ export namespace instance {
          * The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
          */
         securityGroupId: string;
+        /**
+         * The Scaleway Resource Name (SRN) of the server.
+         */
+        srn: string;
         /**
          * The state of the server. Possible values are: `started`, `stopped` or `standby`.
          */
@@ -10584,6 +10461,10 @@ export namespace ipam {
          * Filter for a resource attached to the IP, using resource ID, type or name.
          */
         resources: outputs.ipam.GetIpsIpResource[];
+        /**
+         * The Scaleway Resource Name (SRN) of the IP
+         */
+        srn: string;
         /**
          * The IP tags to filter for.
          */
@@ -12835,6 +12716,10 @@ export namespace network {
          * `region`). The region in which the routes exist.
          */
         region: string;
+        /**
+         * The Scaleway Resource Name (SRN) of the route
+         */
+        srn: string;
         /**
          * List of tags to filter for. routes with these exact tags are listed.
          */

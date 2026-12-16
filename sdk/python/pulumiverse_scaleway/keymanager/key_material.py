@@ -168,7 +168,8 @@ class _KeyMaterialState:
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  salt: pulumi.Input[Optional[_builtins.str]] = None,
                  salt_wo: pulumi.Input[Optional[_builtins.str]] = None,
-                 salt_wo_version: pulumi.Input[Optional[_builtins.int]] = None):
+                 salt_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering KeyMaterial resources.
 
@@ -184,6 +185,7 @@ class _KeyMaterialState:
         :param pulumi.Input[_builtins.str] salt_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Optional salt for key derivation in write-only mode. A salt is random data added to key material to ensure unique derived keys. Must be provided as a base64-encoded string. The salt will not be stored in the Terraform state. Only one of `salt` or `salt_wo` can be specified.
         :param pulumi.Input[_builtins.int] salt_wo_version: Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `salt_wo`.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the key
         """
         if key_id is not None:
             pulumi.set(__self__, "key_id", key_id)
@@ -205,6 +207,8 @@ class _KeyMaterialState:
             pulumi.set(__self__, "salt_wo", salt_wo)
         if salt_wo_version is not None:
             pulumi.set(__self__, "salt_wo_version", salt_wo_version)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
 
     @_builtins.property
     @pulumi.getter(name="keyId")
@@ -327,6 +331,18 @@ class _KeyMaterialState:
     @salt_wo_version.setter
     def salt_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "salt_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the key
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
 
 @pulumi.type_token("scaleway:keymanager/keyMaterial:KeyMaterial")
@@ -515,6 +531,7 @@ class KeyMaterial(pulumi.CustomResource):
             __props__.__dict__["salt_wo_version"] = salt_wo_version
             __props__.__dict__["key_state"] = None
             __props__.__dict__["origin"] = None
+            __props__.__dict__["srn"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["keyMaterial", "keyMaterialWo", "salt", "saltWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(KeyMaterial, __self__).__init__(
@@ -536,7 +553,8 @@ class KeyMaterial(pulumi.CustomResource):
             region: pulumi.Input[Optional[_builtins.str]] = None,
             salt: pulumi.Input[Optional[_builtins.str]] = None,
             salt_wo: pulumi.Input[Optional[_builtins.str]] = None,
-            salt_wo_version: pulumi.Input[Optional[_builtins.int]] = None) -> 'KeyMaterial':
+            salt_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None) -> 'KeyMaterial':
         """
         Get an existing KeyMaterial resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -556,6 +574,7 @@ class KeyMaterial(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] salt_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Optional salt for key derivation in write-only mode. A salt is random data added to key material to ensure unique derived keys. Must be provided as a base64-encoded string. The salt will not be stored in the Terraform state. Only one of `salt` or `salt_wo` can be specified.
         :param pulumi.Input[_builtins.int] salt_wo_version: Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `salt_wo`.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the key
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -571,6 +590,7 @@ class KeyMaterial(pulumi.CustomResource):
         __props__.__dict__["salt"] = salt
         __props__.__dict__["salt_wo"] = salt_wo
         __props__.__dict__["salt_wo_version"] = salt_wo_version
+        __props__.__dict__["srn"] = srn
         return KeyMaterial(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -585,7 +605,8 @@ class KeyMaterial(pulumi.CustomResource):
             region: pulumi.Input[Optional[_builtins.str]] = None,
             salt: pulumi.Input[Optional[_builtins.str]] = None,
             salt_wo: pulumi.Input[Optional[_builtins.str]] = None,
-            salt_wo_version: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+            salt_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["keyId"] = key_id
         __props__["keyMaterial"] = key_material
@@ -597,6 +618,7 @@ class KeyMaterial(pulumi.CustomResource):
         __props__["salt"] = salt
         __props__["saltWo"] = salt_wo
         __props__["saltWoVersion"] = salt_wo_version
+        __props__["srn"] = srn
         return pulumi.runtime.exists_resource(None, 'scaleway:keymanager/keyMaterial:KeyMaterial', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -680,4 +702,12 @@ class KeyMaterial(pulumi.CustomResource):
         Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `salt_wo`.
         """
         return pulumi.get(self, "salt_wo_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the key
+        """
+        return pulumi.get(self, "srn")
 

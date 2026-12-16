@@ -504,6 +504,24 @@ class Policy(pulumi.CustomResource):
             }])
         ```
 
+        ### Create a policy that denies permissions
+
+        A policy rule can be set to remove the permissions instead of granting them.
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        main = scaleway.iam.Policy("main",
+            name="my deny policy",
+            no_principal=True,
+            rules=[{
+                "organization_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                "permission_set_names": ["AllProductsFullAccess"],
+                "deny": True,
+            }])
+        ```
+
         ## Import
 
         Policies can be imported using the `{id}`, e.g.
@@ -623,6 +641,24 @@ class Policy(pulumi.CustomResource):
                 "organization_id": "%s",
                 "permission_set_names": ["AllProductsFullAccess"],
                 "condition": "request.user_agent == 'My User Agent'",
+            }])
+        ```
+
+        ### Create a policy that denies permissions
+
+        A policy rule can be set to remove the permissions instead of granting them.
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        main = scaleway.iam.Policy("main",
+            name="my deny policy",
+            no_principal=True,
+            rules=[{
+                "organization_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                "permission_set_names": ["AllProductsFullAccess"],
+                "deny": True,
             }])
         ```
 

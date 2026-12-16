@@ -66,8 +66,8 @@ namespace Pulumiverse.Scaleway
     /// \t($PAYLOAD::jsonb-&gt;'humidity'):decimal:
     /// );
     /// ",
-    ///             Host = iot.EndpointIp,
-    ///             Port = iot.EndpointPort,
+    ///             Host = iot.PublicEndpoint.Apply(publicEndpoint =&gt; publicEndpoint.Ip),
+    ///             Port = iot.PublicEndpoint.Apply(publicEndpoint =&gt; publicEndpoint.Port).Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
     ///             Dbname = "rdb",
     ///             Username = iot.UserName,
     ///             Password = iot.Password,

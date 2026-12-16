@@ -79,13 +79,15 @@ class _InstanceSecurityGroupRulesState:
     def __init__(__self__, *,
                  inbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceSecurityGroupRulesInboundRuleArgs']]]] = None,
                  outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceSecurityGroupRulesOutboundRuleArgs']]]] = None,
-                 security_group_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering InstanceSecurityGroupRules resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['InstanceSecurityGroupRulesInboundRuleArgs']]] inbound_rules: A list of inbound rule to add to the security group. (Structure is documented below.)
         :param pulumi.Input[Sequence[pulumi.Input['InstanceSecurityGroupRulesOutboundRuleArgs']]] outbound_rules: A list of outbound rule to add to the security group. (Structure is documented below.)
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the security group.
         """
         if inbound_rules is not None:
             pulumi.set(__self__, "inbound_rules", inbound_rules)
@@ -93,6 +95,8 @@ class _InstanceSecurityGroupRulesState:
             pulumi.set(__self__, "outbound_rules", outbound_rules)
         if security_group_id is not None:
             pulumi.set(__self__, "security_group_id", security_group_id)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
 
     @_builtins.property
     @pulumi.getter(name="inboundRules")
@@ -129,6 +133,18 @@ class _InstanceSecurityGroupRulesState:
     @security_group_id.setter
     def security_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "security_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the security group.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
 
 warnings.warn("""scaleway.index/instancesecuritygrouprules.InstanceSecurityGroupRules has been deprecated in favor of scaleway.instance/securitygrouprules.SecurityGroupRules""", DeprecationWarning)
@@ -389,6 +405,7 @@ class InstanceSecurityGroupRules(pulumi.CustomResource):
             if security_group_id is None and not opts.urn:
                 raise TypeError("Missing required property 'security_group_id'")
             __props__.__dict__["security_group_id"] = security_group_id
+            __props__.__dict__["srn"] = None
         super(InstanceSecurityGroupRules, __self__).__init__(
             'scaleway:index/instanceSecurityGroupRules:InstanceSecurityGroupRules',
             resource_name,
@@ -401,7 +418,8 @@ class InstanceSecurityGroupRules(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             inbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceSecurityGroupRulesInboundRuleArgs', 'InstanceSecurityGroupRulesInboundRuleArgsDict', 'outputs.InstanceSecurityGroupRulesInboundRule']]]]] = None,
             outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceSecurityGroupRulesOutboundRuleArgs', 'InstanceSecurityGroupRulesOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupRulesOutboundRule']]]]] = None,
-            security_group_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'InstanceSecurityGroupRules':
+            security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None) -> 'InstanceSecurityGroupRules':
         """
         Get an existing InstanceSecurityGroupRules resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -412,6 +430,7 @@ class InstanceSecurityGroupRules(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceSecurityGroupRulesInboundRuleArgs', 'InstanceSecurityGroupRulesInboundRuleArgsDict', 'outputs.InstanceSecurityGroupRulesInboundRule']]]] inbound_rules: A list of inbound rule to add to the security group. (Structure is documented below.)
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceSecurityGroupRulesOutboundRuleArgs', 'InstanceSecurityGroupRulesOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupRulesOutboundRule']]]] outbound_rules: A list of outbound rule to add to the security group. (Structure is documented below.)
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the security group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -420,6 +439,7 @@ class InstanceSecurityGroupRules(pulumi.CustomResource):
         __props__.__dict__["inbound_rules"] = inbound_rules
         __props__.__dict__["outbound_rules"] = outbound_rules
         __props__.__dict__["security_group_id"] = security_group_id
+        __props__.__dict__["srn"] = srn
         return InstanceSecurityGroupRules(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -427,11 +447,13 @@ class InstanceSecurityGroupRules(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             inbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceSecurityGroupRulesInboundRuleArgs', 'InstanceSecurityGroupRulesInboundRuleArgsDict', 'outputs.InstanceSecurityGroupRulesInboundRule']]]]] = None,
             outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceSecurityGroupRulesOutboundRuleArgs', 'InstanceSecurityGroupRulesOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupRulesOutboundRule']]]]] = None,
-            security_group_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["inboundRules"] = inbound_rules
         __props__["outboundRules"] = outbound_rules
         __props__["securityGroupId"] = security_group_id
+        __props__["srn"] = srn
         return pulumi.runtime.exists_resource(None, 'scaleway:index/instanceSecurityGroupRules:InstanceSecurityGroupRules', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -457,4 +479,12 @@ class InstanceSecurityGroupRules(pulumi.CustomResource):
         The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the security group.
+        """
+        return pulumi.get(self, "srn")
 

@@ -415,30 +415,6 @@ _utilities.register(
  },
  {
   "pkg": "scaleway",
-  "mod": "autoscaling/instanceGroup",
-  "fqn": "pulumiverse_scaleway.autoscaling",
-  "classes": {
-   "scaleway:autoscaling/instanceGroup:InstanceGroup": "InstanceGroup"
-  }
- },
- {
-  "pkg": "scaleway",
-  "mod": "autoscaling/instancePolicy",
-  "fqn": "pulumiverse_scaleway.autoscaling",
-  "classes": {
-   "scaleway:autoscaling/instancePolicy:InstancePolicy": "InstancePolicy"
-  }
- },
- {
-  "pkg": "scaleway",
-  "mod": "autoscaling/instanceTemplate",
-  "fqn": "pulumiverse_scaleway.autoscaling",
-  "classes": {
-   "scaleway:autoscaling/instanceTemplate:InstanceTemplate": "InstanceTemplate"
-  }
- },
- {
-  "pkg": "scaleway",
   "mod": "billing/budget",
   "fqn": "pulumiverse_scaleway.billing",
   "classes": {
@@ -2299,6 +2275,14 @@ _utilities.register(
   "fqn": "pulumiverse_scaleway.network",
   "classes": {
    "scaleway:network/ingressRule:IngressRule": "IngressRule"
+  }
+ },
+ {
+  "pkg": "scaleway",
+  "mod": "network/objectStoragePrivateAccess",
+  "fqn": "pulumiverse_scaleway.network",
+  "classes": {
+   "scaleway:network/objectStoragePrivateAccess:ObjectStoragePrivateAccess": "ObjectStoragePrivateAccess"
   }
  },
  {

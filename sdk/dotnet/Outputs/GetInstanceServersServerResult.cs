@@ -67,6 +67,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the server.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The state of the server. Possible values are: `Started`, `Stopped` or `Standby`.
         /// </summary>
         public readonly string State;
@@ -111,6 +115,8 @@ namespace Pulumiverse.Scaleway.Outputs
 
             string securityGroupId,
 
+            string srn,
+
             string state,
 
             ImmutableArray<string> tags,
@@ -132,6 +138,7 @@ namespace Pulumiverse.Scaleway.Outputs
             ProjectId = projectId;
             PublicIps = publicIps;
             SecurityGroupId = securityGroupId;
+            Srn = srn;
             State = state;
             Tags = tags;
             Type = type;

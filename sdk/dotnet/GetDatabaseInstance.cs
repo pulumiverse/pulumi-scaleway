@@ -118,8 +118,6 @@ namespace Pulumiverse.Scaleway
         public readonly string CloneFrom;
         public readonly bool DisableBackup;
         public readonly bool EncryptionAtRest;
-        public readonly string EndpointIp;
-        public readonly int EndpointPort;
         public readonly string Engine;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -140,6 +138,8 @@ namespace Pulumiverse.Scaleway
         public readonly ImmutableArray<Outputs.GetDatabaseInstancePrivateIpResult> PrivateIps;
         public readonly ImmutableArray<Outputs.GetDatabaseInstancePrivateNetworkResult> PrivateNetworks;
         public readonly string? ProjectId;
+        public readonly ImmutableDictionary<string, string> PublicEndpoint;
+        public readonly bool PublicExposition;
         public readonly ImmutableArray<Outputs.GetDatabaseInstanceReadReplicaResult> ReadReplicas;
         public readonly string? Region;
         public readonly ImmutableDictionary<string, string> Settings;
@@ -165,10 +165,6 @@ namespace Pulumiverse.Scaleway
             bool disableBackup,
 
             bool encryptionAtRest,
-
-            string endpointIp,
-
-            int endpointPort,
 
             string engine,
 
@@ -204,6 +200,10 @@ namespace Pulumiverse.Scaleway
 
             string? projectId,
 
+            ImmutableDictionary<string, string> publicEndpoint,
+
+            bool publicExposition,
+
             ImmutableArray<Outputs.GetDatabaseInstanceReadReplicaResult> readReplicas,
 
             string? region,
@@ -229,8 +229,6 @@ namespace Pulumiverse.Scaleway
             CloneFrom = cloneFrom;
             DisableBackup = disableBackup;
             EncryptionAtRest = encryptionAtRest;
-            EndpointIp = endpointIp;
-            EndpointPort = endpointPort;
             Engine = engine;
             Id = id;
             InitSettings = initSettings;
@@ -248,6 +246,8 @@ namespace Pulumiverse.Scaleway
             PrivateIps = privateIps;
             PrivateNetworks = privateNetworks;
             ProjectId = projectId;
+            PublicEndpoint = publicEndpoint;
+            PublicExposition = publicExposition;
             ReadReplicas = readReplicas;
             Region = region;
             Settings = settings;

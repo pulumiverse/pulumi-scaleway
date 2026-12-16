@@ -56,6 +56,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly string Region;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the route
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// List of tags to filter for. routes with these exact tags are listed.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
@@ -86,6 +90,8 @@ namespace Pulumiverse.Scaleway.Outputs
 
             string region,
 
+            string srn,
+
             ImmutableArray<string> tags,
 
             string vpcId)
@@ -100,6 +106,7 @@ namespace Pulumiverse.Scaleway.Outputs
             NexthopResourceId = nexthopResourceId;
             NexthopResourceType = nexthopResourceType;
             Region = region;
+            Srn = srn;
             Tags = tags;
             VpcId = vpcId;
         }

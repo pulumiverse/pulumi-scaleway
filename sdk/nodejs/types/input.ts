@@ -771,6 +771,10 @@ export interface EdgeServicesBackendStageFunctionBackendConfig {
 
 export interface EdgeServicesBackendStageLbBackendConfig {
     /**
+     * The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+     */
+    healthCheckMode?: pulumi.Input<string | undefined>;
+    /**
      * The Load Balancer config.
      */
     lbConfig?: pulumi.Input<inputs.EdgeServicesBackendStageLbBackendConfigLbConfig | undefined>;
@@ -1006,6 +1010,10 @@ export interface GetIpamIpsResourceArgs {
 export interface IamPolicyRule {
     /**
      * The condition of the rule.
+     */
+    condition?: pulumi.Input<string | undefined>;
+    /**
+     * Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
      *
      * **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
      *
@@ -1013,7 +1021,7 @@ export interface IamPolicyRule {
      * scw iam permission-set list
      * ```
      */
-    condition?: pulumi.Input<string | undefined>;
+    deny?: pulumi.Input<boolean | undefined>;
     /**
      * ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
      */
@@ -2878,116 +2886,6 @@ export namespace autoscaling {
          */
         scaleOutStep?: pulumi.Input<number | undefined>;
     }
-
-    export interface InstanceGroupCapacity {
-        /**
-         * Time (in seconds) after a scaling action during which requests to carry out a new scaling action will be denied.
-         */
-        cooldownDelay?: pulumi.Input<number | undefined>;
-        /**
-         * The maximum count of Instances for the Instance group.
-         */
-        maxReplicas?: pulumi.Input<number | undefined>;
-        /**
-         * The minimum count of Instances for the Instance group.
-         */
-        minReplicas?: pulumi.Input<number | undefined>;
-    }
-
-    export interface InstanceGroupLoadBalancer {
-        /**
-         * The Load Balancer backend IDs.
-         */
-        backendIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * The ID of the Load Balancer.
-         */
-        id?: pulumi.Input<string | undefined>;
-        /**
-         * The ID of the Private Network attached to the Load Balancer.
-         */
-        privateNetworkId?: pulumi.Input<string | undefined>;
-    }
-
-    export interface InstancePolicyMetric {
-        /**
-         * How the values sampled for the `metric` should be aggregated.
-         */
-        aggregate: pulumi.Input<string>;
-        /**
-         * The custom metric to use for this policy. This must be stored in Scaleway Cockpit. The metric forms the basis of the condition that will be checked to determine whether a scaling action should be triggered
-         */
-        cockpitMetricName?: pulumi.Input<string | undefined>;
-        /**
-         * The managed metric to use for this policy. These are available by default in Cockpit without any configuration or `nodeExporter`. The chosen metric forms the basis of the condition that will be checked to determine whether a scaling action should be triggered.
-         */
-        managedMetric?: pulumi.Input<string | undefined>;
-        /**
-         * Name or description of the metric policy.
-         */
-        name: pulumi.Input<string>;
-        /**
-         * Operator used when comparing the threshold value of the chosen `metric` to the actual sampled and aggregated value.
-         */
-        operator: pulumi.Input<string>;
-        /**
-         * The Interval of time, in minutes, during which metric is sampled.
-         */
-        samplingRangeMin?: pulumi.Input<number | undefined>;
-        /**
-         * The threshold value to measure the aggregated sampled `metric` value against. Combined with the `operator` field, determines whether a scaling action should be triggered.
-         */
-        threshold?: pulumi.Input<number | undefined>;
-    }
-
-    export interface InstanceTemplateVolume {
-        /**
-         * Force the Instance to boot on this volume.
-         */
-        boot?: pulumi.Input<boolean | undefined>;
-        /**
-         * Volume instance template from empty
-         */
-        fromEmpty?: pulumi.Input<inputs.autoscaling.InstanceTemplateVolumeFromEmpty | undefined>;
-        /**
-         * Volume instance template from snapshot
-         */
-        fromSnapshot?: pulumi.Input<inputs.autoscaling.InstanceTemplateVolumeFromSnapshot | undefined>;
-        /**
-         * The name of the volume.
-         */
-        name: pulumi.Input<string>;
-        /**
-         * The maximum IO/s expected, according to the different options available in stock (`5000 | 15000`).
-         */
-        perfIops?: pulumi.Input<number | undefined>;
-        /**
-         * The list of tags assigned to the volume.
-         */
-        tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * The type of the volume.
-         */
-        volumeType: pulumi.Input<string>;
-    }
-
-    export interface InstanceTemplateVolumeFromEmpty {
-        /**
-         * Size in GB of the new empty volume
-         */
-        size: pulumi.Input<number>;
-    }
-
-    export interface InstanceTemplateVolumeFromSnapshot {
-        /**
-         * Override size (in GB) of the cloned volume
-         */
-        size?: pulumi.Input<number | undefined>;
-        /**
-         * ID of the snapshot to clone
-         */
-        snapshotId: pulumi.Input<string>;
-    }
 }
 
 export namespace billing {
@@ -4303,6 +4201,10 @@ export namespace edgeservices {
 
     export interface BackendStageLbBackendConfig {
         /**
+         * The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+         */
+        healthCheckMode?: pulumi.Input<string | undefined>;
+        /**
          * The Load Balancer config.
          */
         lbConfig?: pulumi.Input<inputs.edgeservices.BackendStageLbBackendConfigLbConfig | undefined>;
@@ -4664,6 +4566,10 @@ export namespace iam {
     export interface PolicyRule {
         /**
          * The condition of the rule.
+         */
+        condition?: pulumi.Input<string | undefined>;
+        /**
+         * Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
          *
          * **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
          *
@@ -4671,7 +4577,7 @@ export namespace iam {
          * scw iam permission-set list
          * ```
          */
-        condition?: pulumi.Input<string | undefined>;
+        deny?: pulumi.Input<boolean | undefined>;
         /**
          * ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
          */

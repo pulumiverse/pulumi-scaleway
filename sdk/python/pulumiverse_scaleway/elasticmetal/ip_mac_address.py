@@ -96,6 +96,7 @@ class _IpMacAddressState:
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  flexible_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  flexible_ip_ids_to_duplicates: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -108,6 +109,7 @@ class _IpMacAddressState:
         :param pulumi.Input[_builtins.str] flexible_ip_id: The ID of the flexible IP for which to generate a virtual MAC.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] flexible_ip_ids_to_duplicates: The IDs of the flexible IPs on which to duplicate the virtual MAC.
                > **Important:** The flexible IPs need to be attached to the same server for the operation to work.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the flexible IP.
         :param pulumi.Input[_builtins.str] status: The Virtual MAC status.
         :param pulumi.Input[_builtins.str] type: The type of the virtual MAC.
         :param pulumi.Input[_builtins.str] updated_at: The date at which the Virtual Mac Address was last updated (RFC 3339 format).
@@ -121,6 +123,8 @@ class _IpMacAddressState:
             pulumi.set(__self__, "flexible_ip_id", flexible_ip_id)
         if flexible_ip_ids_to_duplicates is not None:
             pulumi.set(__self__, "flexible_ip_ids_to_duplicates", flexible_ip_ids_to_duplicates)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if type is not None:
@@ -178,6 +182,18 @@ class _IpMacAddressState:
     @flexible_ip_ids_to_duplicates.setter
     def flexible_ip_ids_to_duplicates(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "flexible_ip_ids_to_duplicates", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the flexible IP.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -393,6 +409,7 @@ class IpMacAddress(pulumi.CustomResource):
             __props__.__dict__["zone"] = zone
             __props__.__dict__["address"] = None
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/flexibleIpMacAddress:FlexibleIpMacAddress")])
@@ -411,6 +428,7 @@ class IpMacAddress(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             flexible_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
             flexible_ip_ids_to_duplicates: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -427,6 +445,7 @@ class IpMacAddress(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] flexible_ip_id: The ID of the flexible IP for which to generate a virtual MAC.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] flexible_ip_ids_to_duplicates: The IDs of the flexible IPs on which to duplicate the virtual MAC.
                > **Important:** The flexible IPs need to be attached to the same server for the operation to work.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the flexible IP.
         :param pulumi.Input[_builtins.str] status: The Virtual MAC status.
         :param pulumi.Input[_builtins.str] type: The type of the virtual MAC.
         :param pulumi.Input[_builtins.str] updated_at: The date at which the Virtual Mac Address was last updated (RFC 3339 format).
@@ -440,6 +459,7 @@ class IpMacAddress(pulumi.CustomResource):
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["flexible_ip_id"] = flexible_ip_id
         __props__.__dict__["flexible_ip_ids_to_duplicates"] = flexible_ip_ids_to_duplicates
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["type"] = type
         __props__.__dict__["updated_at"] = updated_at
@@ -453,6 +473,7 @@ class IpMacAddress(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             flexible_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
             flexible_ip_ids_to_duplicates: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -462,6 +483,7 @@ class IpMacAddress(pulumi.CustomResource):
         __props__["createdAt"] = created_at
         __props__["flexibleIpId"] = flexible_ip_id
         __props__["flexibleIpIdsToDuplicates"] = flexible_ip_ids_to_duplicates
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["type"] = type
         __props__["updatedAt"] = updated_at
@@ -500,6 +522,14 @@ class IpMacAddress(pulumi.CustomResource):
         > **Important:** The flexible IPs need to be attached to the same server for the operation to work.
         """
         return pulumi.get(self, "flexible_ip_ids_to_duplicates")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the flexible IP.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

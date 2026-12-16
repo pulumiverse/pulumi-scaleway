@@ -100,6 +100,8 @@ type ContainerCron struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// CRON format string (refer to the [CRON schedule reference](https://www.scaleway.com/en/docs/serverless/containers/reference-content/cron-schedules/) for more information).
 	Schedule pulumi.StringOutput `pulumi:"schedule"`
+	// The Scaleway Resource Name (SRN) of the cron trigger
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The CRON status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
@@ -154,6 +156,8 @@ type containerCronState struct {
 	Region *string `pulumi:"region"`
 	// CRON format string (refer to the [CRON schedule reference](https://www.scaleway.com/en/docs/serverless/containers/reference-content/cron-schedules/) for more information).
 	Schedule *string `pulumi:"schedule"`
+	// The Scaleway Resource Name (SRN) of the cron trigger
+	Srn *string `pulumi:"srn"`
 	// The CRON status.
 	Status *string `pulumi:"status"`
 }
@@ -170,6 +174,8 @@ type ContainerCronState struct {
 	Region pulumi.StringPtrInput
 	// CRON format string (refer to the [CRON schedule reference](https://www.scaleway.com/en/docs/serverless/containers/reference-content/cron-schedules/) for more information).
 	Schedule pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the cron trigger
+	Srn pulumi.StringPtrInput
 	// The CRON status.
 	Status pulumi.StringPtrInput
 }
@@ -324,6 +330,11 @@ func (o ContainerCronOutput) Region() pulumi.StringOutput {
 // CRON format string (refer to the [CRON schedule reference](https://www.scaleway.com/en/docs/serverless/containers/reference-content/cron-schedules/) for more information).
 func (o ContainerCronOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContainerCron) pulumi.StringOutput { return v.Schedule }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the cron trigger
+func (o ContainerCronOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *ContainerCron) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The CRON status.

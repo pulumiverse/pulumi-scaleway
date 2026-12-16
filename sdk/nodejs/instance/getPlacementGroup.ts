@@ -51,10 +51,6 @@ export interface GetPlacementGroupResult {
     readonly name?: string;
     readonly placementGroupId?: string;
     /**
-     * The [policy mode](https://developers.scaleway.com/en/products/instance/api/#placement-groups-d8f653) of the placement group.
-     */
-    readonly policyMode: string;
-    /**
      * Is true when the policy is respected.
      */
     readonly policyRespected: boolean;

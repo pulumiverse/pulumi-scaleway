@@ -156,6 +156,44 @@ import (
 //
 // ```
 //
+// ### Create a policy that denies permissions
+//
+// A policy rule can be set to remove the permissions instead of granting them.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/iam"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := iam.NewPolicy(ctx, "main", &iam.PolicyArgs{
+//				Name:        pulumi.String("my deny policy"),
+//				NoPrincipal: pulumi.Bool(true),
+//				Rules: iam.PolicyRuleArray{
+//					&iam.PolicyRuleArgs{
+//						OrganizationId: pulumi.String("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+//						PermissionSetNames: pulumi.StringArray{
+//							pulumi.String("AllProductsFullAccess"),
+//						},
+//						Deny: pulumi.Bool(true),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Policies can be imported using the `{id}`, e.g.

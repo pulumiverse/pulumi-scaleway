@@ -28,7 +28,7 @@ class GetInstanceIpResult:
     """
     A collection of values returned by getInstanceIp.
     """
-    def __init__(__self__, address=None, id=None, organization_id=None, prefix=None, project_id=None, reverse=None, server_id=None, tags=None, type=None, zone=None):
+    def __init__(__self__, address=None, id=None, organization_id=None, prefix=None, project_id=None, reverse=None, server_id=None, srn=None, tags=None, type=None, zone=None):
         if address and not isinstance(address, str):
             raise TypeError("Expected argument 'address' to be a str")
         pulumi.set(__self__, "address", address)
@@ -50,6 +50,9 @@ class GetInstanceIpResult:
         if server_id and not isinstance(server_id, str):
             raise TypeError("Expected argument 'server_id' to be a str")
         pulumi.set(__self__, "server_id", server_id)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -112,6 +115,14 @@ class GetInstanceIpResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the IP.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "tags")
 
@@ -142,6 +153,7 @@ class AwaitableGetInstanceIpResult(GetInstanceIpResult):
             project_id=self.project_id,
             reverse=self.reverse,
             server_id=self.server_id,
+            srn=self.srn,
             tags=self.tags,
             type=self.type,
             zone=self.zone)
@@ -180,6 +192,7 @@ def get_instance_ip(address: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         reverse=pulumi.get(__ret__, 'reverse'),
         server_id=pulumi.get(__ret__, 'server_id'),
+        srn=pulumi.get(__ret__, 'srn'),
         tags=pulumi.get(__ret__, 'tags'),
         type=pulumi.get(__ret__, 'type'),
         zone=pulumi.get(__ret__, 'zone'))
@@ -215,6 +228,7 @@ def get_instance_ip_output(address: pulumi.Input[Optional[Optional[_builtins.str
         project_id=pulumi.get(__response__, 'project_id'),
         reverse=pulumi.get(__response__, 'reverse'),
         server_id=pulumi.get(__response__, 'server_id'),
+        srn=pulumi.get(__response__, 'srn'),
         tags=pulumi.get(__response__, 'tags'),
         type=pulumi.get(__response__, 'type'),
         zone=pulumi.get(__response__, 'zone')))

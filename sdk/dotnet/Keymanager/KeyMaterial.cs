@@ -171,6 +171,12 @@ namespace Pulumiverse.Scaleway.Keymanager
         [Output("saltWoVersion")]
         public Output<int?> SaltWoVersion { get; private set; } = null!;
 
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the key
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a KeyMaterial resource with the given unique name, arguments, and options.
@@ -424,6 +430,12 @@ namespace Pulumiverse.Scaleway.Keymanager
         /// </summary>
         [Input("saltWoVersion")]
         public Input<int>? SaltWoVersion { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the key
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         public KeyMaterialState()
         {

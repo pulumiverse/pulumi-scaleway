@@ -20,7 +20,6 @@ __all__ = ['InstancePlacementGroupArgs', 'InstancePlacementGroup']
 class InstancePlacementGroupArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 policy_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -29,19 +28,15 @@ class InstancePlacementGroupArgs:
         The set of arguments for constructing a InstancePlacementGroup resource.
 
         :param pulumi.Input[_builtins.str] name: The name of the placement group.
-        :param pulumi.Input[_builtins.str] policy_mode: The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
         :param pulumi.Input[_builtins.str] policy_type: The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `low_latency` or `max_availability`.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the placement group is associated with.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tags to apply to the placement group.
+               
+               > **Important:** The `policy_mode` argument was removed, new types will soon be available for `policy_type` that will allow to choose if a policy is to be enforced or not.
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the placement group should be created.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if policy_mode is not None:
-            warnings.warn("""Policy mode is deprecated and will be removed with v1 of the Instance API.""", DeprecationWarning)
-            pulumi.log.warn("""policy_mode is deprecated: Policy mode is deprecated and will be removed with v1 of the Instance API.""")
-        if policy_mode is not None:
-            pulumi.set(__self__, "policy_mode", policy_mode)
         if policy_type is not None:
             pulumi.set(__self__, "policy_type", policy_type)
         if project_id is not None:
@@ -62,19 +57,6 @@ class InstancePlacementGroupArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter(name="policyMode")
-    @_utilities.deprecated("""Policy mode is deprecated and will be removed with v1 of the Instance API.""")
-    def policy_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-        """
-        return pulumi.get(self, "policy_mode")
-
-    @policy_mode.setter
-    def policy_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "policy_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="policyType")
@@ -105,6 +87,8 @@ class InstancePlacementGroupArgs:
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of tags to apply to the placement group.
+
+        > **Important:** The `policy_mode` argument was removed, new types will soon be available for `policy_type` that will allow to choose if a policy is to be enforced or not.
         """
         return pulumi.get(self, "tags")
 
@@ -129,7 +113,6 @@ class InstancePlacementGroupArgs:
 class _InstancePlacementGroupState:
     def __init__(__self__, *,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 policy_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_respected: pulumi.Input[Optional[_builtins.bool]] = None,
                  policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -140,24 +123,17 @@ class _InstancePlacementGroupState:
         Input properties used for looking up and filtering InstancePlacementGroup resources.
 
         :param pulumi.Input[_builtins.str] name: The name of the placement group.
-        :param pulumi.Input[_builtins.str] policy_mode: The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
         :param pulumi.Input[_builtins.bool] policy_respected: Is true when the policy is respected.
         :param pulumi.Input[_builtins.str] policy_type: The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `low_latency` or `max_availability`.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the placement group is associated with.
         :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the placement group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tags to apply to the placement group.
+               
+               > **Important:** The `policy_mode` argument was removed, new types will soon be available for `policy_type` that will allow to choose if a policy is to be enforced or not.
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the placement group should be created.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if policy_mode is not None:
-            warnings.warn("""Policy mode is deprecated and will be removed with v1 of the Instance API.""", DeprecationWarning)
-            pulumi.log.warn("""policy_mode is deprecated: Policy mode is deprecated and will be removed with v1 of the Instance API.""")
-        if policy_mode is not None:
-            pulumi.set(__self__, "policy_mode", policy_mode)
-        if policy_respected is not None:
-            warnings.warn("""policy_respected is deprecated and will be removed with v1 of the Instance API.""", DeprecationWarning)
-            pulumi.log.warn("""policy_respected is deprecated: policy_respected is deprecated and will be removed with v1 of the Instance API.""")
         if policy_respected is not None:
             pulumi.set(__self__, "policy_respected", policy_respected)
         if policy_type is not None:
@@ -184,21 +160,7 @@ class _InstancePlacementGroupState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
-    @pulumi.getter(name="policyMode")
-    @_utilities.deprecated("""Policy mode is deprecated and will be removed with v1 of the Instance API.""")
-    def policy_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-        """
-        return pulumi.get(self, "policy_mode")
-
-    @policy_mode.setter
-    def policy_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "policy_mode", value)
-
-    @_builtins.property
     @pulumi.getter(name="policyRespected")
-    @_utilities.deprecated("""policy_respected is deprecated and will be removed with v1 of the Instance API.""")
     def policy_respected(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Is true when the policy is respected.
@@ -250,6 +212,8 @@ class _InstancePlacementGroupState:
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of tags to apply to the placement group.
+
+        > **Important:** The `policy_mode` argument was removed, new types will soon be available for `policy_type` that will allow to choose if a policy is to be enforced or not.
         """
         return pulumi.get(self, "tags")
 
@@ -282,7 +246,6 @@ class InstancePlacementGroup(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 policy_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -312,10 +275,11 @@ class InstancePlacementGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The name of the placement group.
-        :param pulumi.Input[_builtins.str] policy_mode: The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
         :param pulumi.Input[_builtins.str] policy_type: The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `low_latency` or `max_availability`.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the placement group is associated with.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tags to apply to the placement group.
+               
+               > **Important:** The `policy_mode` argument was removed, new types will soon be available for `policy_type` that will allow to choose if a policy is to be enforced or not.
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the placement group should be created.
         """
         ...
@@ -361,7 +325,6 @@ class InstancePlacementGroup(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 policy_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -377,7 +340,6 @@ class InstancePlacementGroup(pulumi.CustomResource):
             __props__ = InstancePlacementGroupArgs.__new__(InstancePlacementGroupArgs)
 
             __props__.__dict__["name"] = name
-            __props__.__dict__["policy_mode"] = policy_mode
             __props__.__dict__["policy_type"] = policy_type
             __props__.__dict__["project_id"] = project_id
             __props__.__dict__["tags"] = tags
@@ -395,7 +357,6 @@ class InstancePlacementGroup(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            policy_mode: pulumi.Input[Optional[_builtins.str]] = None,
             policy_respected: pulumi.Input[Optional[_builtins.bool]] = None,
             policy_type: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -410,12 +371,13 @@ class InstancePlacementGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The name of the placement group.
-        :param pulumi.Input[_builtins.str] policy_mode: The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
         :param pulumi.Input[_builtins.bool] policy_respected: Is true when the policy is respected.
         :param pulumi.Input[_builtins.str] policy_type: The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `low_latency` or `max_availability`.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the placement group is associated with.
         :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the placement group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tags to apply to the placement group.
+               
+               > **Important:** The `policy_mode` argument was removed, new types will soon be available for `policy_type` that will allow to choose if a policy is to be enforced or not.
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the placement group should be created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -423,7 +385,6 @@ class InstancePlacementGroup(pulumi.CustomResource):
         __props__ = _InstancePlacementGroupState.__new__(_InstancePlacementGroupState)
 
         __props__.__dict__["name"] = name
-        __props__.__dict__["policy_mode"] = policy_mode
         __props__.__dict__["policy_respected"] = policy_respected
         __props__.__dict__["policy_type"] = policy_type
         __props__.__dict__["project_id"] = project_id
@@ -436,7 +397,6 @@ class InstancePlacementGroup(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            policy_mode: pulumi.Input[Optional[_builtins.str]] = None,
             policy_respected: pulumi.Input[Optional[_builtins.bool]] = None,
             policy_type: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -445,7 +405,6 @@ class InstancePlacementGroup(pulumi.CustomResource):
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["name"] = name
-        __props__["policyMode"] = policy_mode
         __props__["policyRespected"] = policy_respected
         __props__["policyType"] = policy_type
         __props__["projectId"] = project_id
@@ -463,17 +422,7 @@ class InstancePlacementGroup(pulumi.CustomResource):
         return pulumi.get(self, "name")
 
     @_builtins.property
-    @pulumi.getter(name="policyMode")
-    @_utilities.deprecated("""Policy mode is deprecated and will be removed with v1 of the Instance API.""")
-    def policy_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-        """
-        return pulumi.get(self, "policy_mode")
-
-    @_builtins.property
     @pulumi.getter(name="policyRespected")
-    @_utilities.deprecated("""policy_respected is deprecated and will be removed with v1 of the Instance API.""")
     def policy_respected(self) -> pulumi.Output[_builtins.bool]:
         """
         Is true when the policy is respected.
@@ -509,6 +458,8 @@ class InstancePlacementGroup(pulumi.CustomResource):
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
         A list of tags to apply to the placement group.
+
+        > **Important:** The `policy_mode` argument was removed, new types will soon be available for `policy_type` that will allow to choose if a policy is to be enforced or not.
         """
         return pulumi.get(self, "tags")
 
