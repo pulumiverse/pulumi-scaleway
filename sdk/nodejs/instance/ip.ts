@@ -88,6 +88,10 @@ export class Ip extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the IP.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The tags associated with the IP.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
@@ -119,6 +123,7 @@ export class Ip extends pulumi.CustomResource {
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["reverse"] = state?.reverse;
             resourceInputs["serverId"] = state?.serverId;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["type"] = state?.type;
             resourceInputs["zone"] = state?.zone;
@@ -133,6 +138,7 @@ export class Ip extends pulumi.CustomResource {
             resourceInputs["prefix"] = undefined /*out*/;
             resourceInputs["reverse"] = undefined /*out*/;
             resourceInputs["serverId"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "scaleway:index/instanceIp:InstanceIp" }] };
@@ -169,6 +175,10 @@ export interface IpState {
      * The server associated with this IP
      */
     serverId?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the IP.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The tags associated with the IP.
      */

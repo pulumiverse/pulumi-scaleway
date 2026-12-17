@@ -66,6 +66,10 @@ export interface GetVersionResult {
     readonly name: string;
     readonly region: string;
     /**
+     * The Scaleway Resource Name (SRN) of the version.
+     */
+    readonly srn: string;
+    /**
      * The MessageQ version string.
      */
     readonly version: string;

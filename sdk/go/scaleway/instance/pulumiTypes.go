@@ -3568,6 +3568,8 @@ type GetServersServer struct {
 	PublicIps []GetServersServerPublicIp `pulumi:"publicIps"`
 	// The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
 	SecurityGroupId string `pulumi:"securityGroupId"`
+	// The Scaleway Resource Name (SRN) of the server.
+	Srn string `pulumi:"srn"`
 	// The state of the server. Possible values are: `started`, `stopped` or `standby`.
 	State string `pulumi:"state"`
 	// List of tags used as filter. Servers with these exact tags are listed.
@@ -3618,6 +3620,8 @@ type GetServersServerArgs struct {
 	PublicIps GetServersServerPublicIpArrayInput `pulumi:"publicIps"`
 	// The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
+	// The Scaleway Resource Name (SRN) of the server.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The state of the server. Possible values are: `started`, `stopped` or `standby`.
 	State pulumi.StringInput `pulumi:"state"`
 	// List of tags used as filter. Servers with these exact tags are listed.
@@ -3744,6 +3748,11 @@ func (o GetServersServerOutput) PublicIps() GetServersServerPublicIpArrayOutput 
 // The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
 func (o GetServersServerOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServersServer) string { return v.SecurityGroupId }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the server.
+func (o GetServersServerOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServersServer) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The state of the server. Possible values are: `started`, `stopped` or `standby`.

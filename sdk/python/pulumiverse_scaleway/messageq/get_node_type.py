@@ -27,7 +27,7 @@ class GetNodeTypeResult:
     """
     A collection of values returned by getNodeType.
     """
-    def __init__(__self__, available_volume_types=None, beta=None, description=None, disabled=None, id=None, instance_range=None, memory_size_in_gb=None, name=None, region=None, stock_status=None, vcpus=None):
+    def __init__(__self__, available_volume_types=None, beta=None, description=None, disabled=None, id=None, instance_range=None, memory_size_in_gb=None, name=None, region=None, srn=None, stock_status=None, vcpus=None):
         if available_volume_types and not isinstance(available_volume_types, list):
             raise TypeError("Expected argument 'available_volume_types' to be a list")
         pulumi.set(__self__, "available_volume_types", available_volume_types)
@@ -55,6 +55,9 @@ class GetNodeTypeResult:
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if stock_status and not isinstance(stock_status, str):
             raise TypeError("Expected argument 'stock_status' to be a str")
         pulumi.set(__self__, "stock_status", stock_status)
@@ -129,6 +132,14 @@ class GetNodeTypeResult:
         return pulumi.get(self, "region")
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the node type.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
     @pulumi.getter(name="stockStatus")
     def stock_status(self) -> _builtins.str:
         """
@@ -160,6 +171,7 @@ class AwaitableGetNodeTypeResult(GetNodeTypeResult):
             memory_size_in_gb=self.memory_size_in_gb,
             name=self.name,
             region=self.region,
+            srn=self.srn,
             stock_status=self.stock_status,
             vcpus=self.vcpus)
 
@@ -199,6 +211,7 @@ def get_node_type(name: Optional[_builtins.str] = None,
         memory_size_in_gb=pulumi.get(__ret__, 'memory_size_in_gb'),
         name=pulumi.get(__ret__, 'name'),
         region=pulumi.get(__ret__, 'region'),
+        srn=pulumi.get(__ret__, 'srn'),
         stock_status=pulumi.get(__ret__, 'stock_status'),
         vcpus=pulumi.get(__ret__, 'vcpus'))
 def get_node_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -235,5 +248,6 @@ def get_node_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
         memory_size_in_gb=pulumi.get(__response__, 'memory_size_in_gb'),
         name=pulumi.get(__response__, 'name'),
         region=pulumi.get(__response__, 'region'),
+        srn=pulumi.get(__response__, 'srn'),
         stock_status=pulumi.get(__response__, 'stock_status'),
         vcpus=pulumi.get(__response__, 'vcpus')))

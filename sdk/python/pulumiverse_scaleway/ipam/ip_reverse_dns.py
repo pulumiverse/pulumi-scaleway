@@ -92,7 +92,8 @@ class _IpReverseDnsState:
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  ipam_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 region: pulumi.Input[Optional[_builtins.str]] = None):
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering IpReverseDns resources.
 
@@ -100,6 +101,7 @@ class _IpReverseDnsState:
         :param pulumi.Input[_builtins.str] hostname: The reverse domain name.
         :param pulumi.Input[_builtins.str] ipam_ip_id: The IPAM IP ID.
         :param pulumi.Input[_builtins.str] region: `region`) The region of the IP reverse DNS.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IP
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -109,6 +111,8 @@ class _IpReverseDnsState:
             pulumi.set(__self__, "ipam_ip_id", ipam_ip_id)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
 
     @_builtins.property
     @pulumi.getter
@@ -157,6 +161,18 @@ class _IpReverseDnsState:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the IP
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
 
 @pulumi.type_token("scaleway:ipam/ipReverseDns:IpReverseDns")
@@ -319,6 +335,7 @@ class IpReverseDns(pulumi.CustomResource):
                 raise TypeError("Missing required property 'ipam_ip_id'")
             __props__.__dict__["ipam_ip_id"] = ipam_ip_id
             __props__.__dict__["region"] = region
+            __props__.__dict__["srn"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/ipamIpReverseDns:IpamIpReverseDns")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(IpReverseDns, __self__).__init__(
@@ -334,7 +351,8 @@ class IpReverseDns(pulumi.CustomResource):
             address: pulumi.Input[Optional[_builtins.str]] = None,
             hostname: pulumi.Input[Optional[_builtins.str]] = None,
             ipam_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
-            region: pulumi.Input[Optional[_builtins.str]] = None) -> 'IpReverseDns':
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None) -> 'IpReverseDns':
         """
         Get an existing IpReverseDns resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -346,6 +364,7 @@ class IpReverseDns(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] hostname: The reverse domain name.
         :param pulumi.Input[_builtins.str] ipam_ip_id: The IPAM IP ID.
         :param pulumi.Input[_builtins.str] region: `region`) The region of the IP reverse DNS.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IP
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -355,6 +374,7 @@ class IpReverseDns(pulumi.CustomResource):
         __props__.__dict__["hostname"] = hostname
         __props__.__dict__["ipam_ip_id"] = ipam_ip_id
         __props__.__dict__["region"] = region
+        __props__.__dict__["srn"] = srn
         return IpReverseDns(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -363,12 +383,14 @@ class IpReverseDns(pulumi.CustomResource):
             address: pulumi.Input[Optional[_builtins.str]] = None,
             hostname: pulumi.Input[Optional[_builtins.str]] = None,
             ipam_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
-            region: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["address"] = address
         __props__["hostname"] = hostname
         __props__["ipamIpId"] = ipam_ip_id
         __props__["region"] = region
+        __props__["srn"] = srn
         return pulumi.runtime.exists_resource(None, 'scaleway:ipam/ipReverseDns:IpReverseDns', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -402,4 +424,12 @@ class IpReverseDns(pulumi.CustomResource):
         `region`) The region of the IP reverse DNS.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the IP
+        """
+        return pulumi.get(self, "srn")
 

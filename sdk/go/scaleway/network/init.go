@@ -29,6 +29,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GatewayNetwork{}
 	case "scaleway:network/ingressRule:IngressRule":
 		r = &IngressRule{}
+	case "scaleway:network/objectStoragePrivateAccess:ObjectStoragePrivateAccess":
+		r = &ObjectStoragePrivateAccess{}
 	case "scaleway:network/privateNetwork:PrivateNetwork":
 		r = &PrivateNetwork{}
 	case "scaleway:network/publicGateway:PublicGateway":
@@ -78,6 +80,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"scaleway",
 		"network/ingressRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"scaleway",
+		"network/objectStoragePrivateAccess",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

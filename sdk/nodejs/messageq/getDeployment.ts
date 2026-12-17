@@ -100,6 +100,10 @@ export interface GetDeploymentResult {
     readonly projectId: string;
     readonly region: string;
     /**
+     * The Scaleway Resource Name (SRN) of the deployment.
+     */
+    readonly srn: string;
+    /**
      * Status of the deployment.
      */
     readonly status: string;

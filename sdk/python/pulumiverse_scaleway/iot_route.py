@@ -337,8 +337,8 @@ class IotRoute(pulumi.CustomResource):
         \\t($PAYLOAD::jsonb->'humidity'):decimal:
         );
         \"\"\",
-                "host": iot.endpoint_ip,
-                "port": iot.endpoint_port,
+                "host": iot.public_endpoint["ip"],
+                "port": iot.public_endpoint["port"].apply(lambda x: int(x)),
                 "dbname": "rdb",
                 "username": iot.user_name,
                 "password": iot.password,
@@ -460,8 +460,8 @@ class IotRoute(pulumi.CustomResource):
         \\t($PAYLOAD::jsonb->'humidity'):decimal:
         );
         \"\"\",
-                "host": iot.endpoint_ip,
-                "port": iot.endpoint_port,
+                "host": iot.public_endpoint["ip"],
+                "port": iot.public_endpoint["port"].apply(lambda x: int(x)),
                 "dbname": "rdb",
                 "username": iot.user_name,
                 "password": iot.password,

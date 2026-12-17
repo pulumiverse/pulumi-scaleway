@@ -148,6 +148,10 @@ export class KeyMaterial extends pulumi.CustomResource {
      * Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `saltWo`.
      */
     declare public readonly saltWoVersion: pulumi.Output<number | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the key
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
 
     /**
      * Create a KeyMaterial resource with the given unique name, arguments, and options.
@@ -172,6 +176,7 @@ export class KeyMaterial extends pulumi.CustomResource {
             resourceInputs["salt"] = state?.salt;
             resourceInputs["saltWo"] = state?.saltWo;
             resourceInputs["saltWoVersion"] = state?.saltWoVersion;
+            resourceInputs["srn"] = state?.srn;
         } else {
             const args = argsOrState as KeyMaterialArgs | undefined;
             if (args?.keyId === undefined && !opts.urn) {
@@ -187,6 +192,7 @@ export class KeyMaterial extends pulumi.CustomResource {
             resourceInputs["saltWoVersion"] = args?.saltWoVersion;
             resourceInputs["keyState"] = undefined /*out*/;
             resourceInputs["origin"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["keyMaterial", "keyMaterialWo", "salt", "saltWo"] };
@@ -241,6 +247,10 @@ export interface KeyMaterialState {
      * Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using `saltWo`.
      */
     saltWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the key
+     */
+    srn?: pulumi.Input<string | undefined>;
 }
 
 /**

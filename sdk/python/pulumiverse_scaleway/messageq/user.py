@@ -130,7 +130,8 @@ class _UserState:
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
-                 region: pulumi.Input[Optional[_builtins.str]] = None):
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering User resources.
 
@@ -141,6 +142,7 @@ class _UserState:
                The user password in write-only mode. Only one of `password` or `password_wo` should be specified. To rotate the password, update both `password_wo` and `password_wo_version`.
         :param pulumi.Input[_builtins.int] password_wo_version: Version of the write-only password. Required with `password_wo`.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the user should be created.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the user.
         """
         if deployment_id is not None:
             pulumi.set(__self__, "deployment_id", deployment_id)
@@ -154,6 +156,8 @@ class _UserState:
             pulumi.set(__self__, "password_wo_version", password_wo_version)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
 
     @_builtins.property
     @pulumi.getter(name="deploymentId")
@@ -227,6 +231,18 @@ class _UserState:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the user.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
 
 @pulumi.type_token("scaleway:messageq/user:User")
@@ -368,6 +384,7 @@ class User(pulumi.CustomResource):
             __props__.__dict__["password_wo"] = None if password_wo is None else pulumi.Output.secret(password_wo)
             __props__.__dict__["password_wo_version"] = password_wo_version
             __props__.__dict__["region"] = region
+            __props__.__dict__["srn"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "passwordWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(User, __self__).__init__(
@@ -385,7 +402,8 @@ class User(pulumi.CustomResource):
             password: pulumi.Input[Optional[_builtins.str]] = None,
             password_wo: pulumi.Input[Optional[_builtins.str]] = None,
             password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
-            region: pulumi.Input[Optional[_builtins.str]] = None) -> 'User':
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None) -> 'User':
         """
         Get an existing User resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -400,6 +418,7 @@ class User(pulumi.CustomResource):
                The user password in write-only mode. Only one of `password` or `password_wo` should be specified. To rotate the password, update both `password_wo` and `password_wo_version`.
         :param pulumi.Input[_builtins.int] password_wo_version: Version of the write-only password. Required with `password_wo`.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the user should be created.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the user.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -411,6 +430,7 @@ class User(pulumi.CustomResource):
         __props__.__dict__["password_wo"] = password_wo
         __props__.__dict__["password_wo_version"] = password_wo_version
         __props__.__dict__["region"] = region
+        __props__.__dict__["srn"] = srn
         return User(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -421,7 +441,8 @@ class User(pulumi.CustomResource):
             password: pulumi.Input[Optional[_builtins.str]] = None,
             password_wo: pulumi.Input[Optional[_builtins.str]] = None,
             password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
-            region: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["deploymentId"] = deployment_id
         __props__["name"] = name
@@ -429,6 +450,7 @@ class User(pulumi.CustomResource):
         __props__["passwordWo"] = password_wo
         __props__["passwordWoVersion"] = password_wo_version
         __props__["region"] = region
+        __props__["srn"] = srn
         return pulumi.runtime.exists_resource(None, 'scaleway:messageq/user:User', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -479,4 +501,12 @@ class User(pulumi.CustomResource):
         `region`) The region in which the user should be created.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the user.
+        """
+        return pulumi.get(self, "srn")
 

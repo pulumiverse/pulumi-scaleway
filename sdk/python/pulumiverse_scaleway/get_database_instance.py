@@ -29,7 +29,7 @@ class GetDatabaseInstanceResult:
     """
     A collection of values returned by getDatabaseInstance.
     """
-    def __init__(__self__, backup_same_region=None, backup_schedule_frequency=None, backup_schedule_retention=None, certificate=None, clone_from=None, disable_backup=None, encryption_at_rest=None, endpoint_ip=None, endpoint_port=None, engine=None, id=None, init_settings=None, instance_id=None, is_ha_cluster=None, load_balancers=None, logs_policies=None, maintenances=None, name=None, node_type=None, organization_id=None, password=None, password_wo=None, password_wo_version=None, private_ips=None, private_networks=None, project_id=None, read_replicas=None, region=None, settings=None, snapshot_id=None, tags=None, upgradable_versions=None, user_name=None, volume_size_in_gb=None, volume_type=None):
+    def __init__(__self__, backup_same_region=None, backup_schedule_frequency=None, backup_schedule_retention=None, certificate=None, clone_from=None, disable_backup=None, encryption_at_rest=None, engine=None, id=None, init_settings=None, instance_id=None, is_ha_cluster=None, load_balancers=None, logs_policies=None, maintenances=None, name=None, node_type=None, organization_id=None, password=None, password_wo=None, password_wo_version=None, private_ips=None, private_networks=None, project_id=None, public_endpoint=None, public_exposition=None, read_replicas=None, region=None, settings=None, snapshot_id=None, tags=None, upgradable_versions=None, user_name=None, volume_size_in_gb=None, volume_type=None):
         if backup_same_region and not isinstance(backup_same_region, bool):
             raise TypeError("Expected argument 'backup_same_region' to be a bool")
         pulumi.set(__self__, "backup_same_region", backup_same_region)
@@ -51,12 +51,6 @@ class GetDatabaseInstanceResult:
         if encryption_at_rest and not isinstance(encryption_at_rest, bool):
             raise TypeError("Expected argument 'encryption_at_rest' to be a bool")
         pulumi.set(__self__, "encryption_at_rest", encryption_at_rest)
-        if endpoint_ip and not isinstance(endpoint_ip, str):
-            raise TypeError("Expected argument 'endpoint_ip' to be a str")
-        pulumi.set(__self__, "endpoint_ip", endpoint_ip)
-        if endpoint_port and not isinstance(endpoint_port, int):
-            raise TypeError("Expected argument 'endpoint_port' to be a int")
-        pulumi.set(__self__, "endpoint_port", endpoint_port)
         if engine and not isinstance(engine, str):
             raise TypeError("Expected argument 'engine' to be a str")
         pulumi.set(__self__, "engine", engine)
@@ -108,6 +102,12 @@ class GetDatabaseInstanceResult:
         if project_id and not isinstance(project_id, str):
             raise TypeError("Expected argument 'project_id' to be a str")
         pulumi.set(__self__, "project_id", project_id)
+        if public_endpoint and not isinstance(public_endpoint, dict):
+            raise TypeError("Expected argument 'public_endpoint' to be a dict")
+        pulumi.set(__self__, "public_endpoint", public_endpoint)
+        if public_exposition and not isinstance(public_exposition, bool):
+            raise TypeError("Expected argument 'public_exposition' to be a bool")
+        pulumi.set(__self__, "public_exposition", public_exposition)
         if read_replicas and not isinstance(read_replicas, list):
             raise TypeError("Expected argument 'read_replicas' to be a list")
         pulumi.set(__self__, "read_replicas", read_replicas)
@@ -170,16 +170,6 @@ class GetDatabaseInstanceResult:
     @pulumi.getter(name="encryptionAtRest")
     def encryption_at_rest(self) -> _builtins.bool:
         return pulumi.get(self, "encryption_at_rest")
-
-    @_builtins.property
-    @pulumi.getter(name="endpointIp")
-    def endpoint_ip(self) -> _builtins.str:
-        return pulumi.get(self, "endpoint_ip")
-
-    @_builtins.property
-    @pulumi.getter(name="endpointPort")
-    def endpoint_port(self) -> _builtins.int:
-        return pulumi.get(self, "endpoint_port")
 
     @_builtins.property
     @pulumi.getter
@@ -270,6 +260,16 @@ class GetDatabaseInstanceResult:
         return pulumi.get(self, "project_id")
 
     @_builtins.property
+    @pulumi.getter(name="publicEndpoint")
+    def public_endpoint(self) -> Mapping[str, _builtins.str]:
+        return pulumi.get(self, "public_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="publicExposition")
+    def public_exposition(self) -> _builtins.bool:
+        return pulumi.get(self, "public_exposition")
+
+    @_builtins.property
     @pulumi.getter(name="readReplicas")
     def read_replicas(self) -> Sequence['outputs.GetDatabaseInstanceReadReplicaResult']:
         return pulumi.get(self, "read_replicas")
@@ -328,8 +328,6 @@ class AwaitableGetDatabaseInstanceResult(GetDatabaseInstanceResult):
             clone_from=self.clone_from,
             disable_backup=self.disable_backup,
             encryption_at_rest=self.encryption_at_rest,
-            endpoint_ip=self.endpoint_ip,
-            endpoint_port=self.endpoint_port,
             engine=self.engine,
             id=self.id,
             init_settings=self.init_settings,
@@ -347,6 +345,8 @@ class AwaitableGetDatabaseInstanceResult(GetDatabaseInstanceResult):
             private_ips=self.private_ips,
             private_networks=self.private_networks,
             project_id=self.project_id,
+            public_endpoint=self.public_endpoint,
+            public_exposition=self.public_exposition,
             read_replicas=self.read_replicas,
             region=self.region,
             settings=self.settings,
@@ -393,8 +393,6 @@ def get_database_instance(instance_id: Optional[_builtins.str] = None,
         clone_from=pulumi.get(__ret__, 'clone_from'),
         disable_backup=pulumi.get(__ret__, 'disable_backup'),
         encryption_at_rest=pulumi.get(__ret__, 'encryption_at_rest'),
-        endpoint_ip=pulumi.get(__ret__, 'endpoint_ip'),
-        endpoint_port=pulumi.get(__ret__, 'endpoint_port'),
         engine=pulumi.get(__ret__, 'engine'),
         id=pulumi.get(__ret__, 'id'),
         init_settings=pulumi.get(__ret__, 'init_settings'),
@@ -412,6 +410,8 @@ def get_database_instance(instance_id: Optional[_builtins.str] = None,
         private_ips=pulumi.get(__ret__, 'private_ips'),
         private_networks=pulumi.get(__ret__, 'private_networks'),
         project_id=pulumi.get(__ret__, 'project_id'),
+        public_endpoint=pulumi.get(__ret__, 'public_endpoint'),
+        public_exposition=pulumi.get(__ret__, 'public_exposition'),
         read_replicas=pulumi.get(__ret__, 'read_replicas'),
         region=pulumi.get(__ret__, 'region'),
         settings=pulumi.get(__ret__, 'settings'),
@@ -455,8 +455,6 @@ def get_database_instance_output(instance_id: pulumi.Input[Optional[Optional[_bu
         clone_from=pulumi.get(__response__, 'clone_from'),
         disable_backup=pulumi.get(__response__, 'disable_backup'),
         encryption_at_rest=pulumi.get(__response__, 'encryption_at_rest'),
-        endpoint_ip=pulumi.get(__response__, 'endpoint_ip'),
-        endpoint_port=pulumi.get(__response__, 'endpoint_port'),
         engine=pulumi.get(__response__, 'engine'),
         id=pulumi.get(__response__, 'id'),
         init_settings=pulumi.get(__response__, 'init_settings'),
@@ -474,6 +472,8 @@ def get_database_instance_output(instance_id: pulumi.Input[Optional[Optional[_bu
         private_ips=pulumi.get(__response__, 'private_ips'),
         private_networks=pulumi.get(__response__, 'private_networks'),
         project_id=pulumi.get(__response__, 'project_id'),
+        public_endpoint=pulumi.get(__response__, 'public_endpoint'),
+        public_exposition=pulumi.get(__response__, 'public_exposition'),
         read_replicas=pulumi.get(__response__, 'read_replicas'),
         region=pulumi.get(__response__, 'region'),
         settings=pulumi.get(__response__, 'settings'),

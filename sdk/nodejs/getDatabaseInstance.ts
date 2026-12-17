@@ -59,8 +59,6 @@ export interface GetDatabaseInstanceResult {
     readonly cloneFrom: string;
     readonly disableBackup: boolean;
     readonly encryptionAtRest: boolean;
-    readonly endpointIp: string;
-    readonly endpointPort: number;
     readonly engine: string;
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -81,6 +79,8 @@ export interface GetDatabaseInstanceResult {
     readonly privateIps: outputs.GetDatabaseInstancePrivateIp[];
     readonly privateNetworks: outputs.GetDatabaseInstancePrivateNetwork[];
     readonly projectId?: string;
+    readonly publicEndpoint: {[key: string]: string};
+    readonly publicExposition: boolean;
     readonly readReplicas: outputs.GetDatabaseInstanceReadReplica[];
     readonly region?: string;
     readonly settings: {[key: string]: string};

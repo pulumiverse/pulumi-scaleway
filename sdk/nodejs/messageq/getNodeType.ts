@@ -77,6 +77,10 @@ export interface GetNodeTypeResult {
     readonly name: string;
     readonly region: string;
     /**
+     * The Scaleway Resource Name (SRN) of the node type.
+     */
+    readonly srn: string;
+    /**
      * Stock status of the node type.
      */
     readonly stockStatus: string;

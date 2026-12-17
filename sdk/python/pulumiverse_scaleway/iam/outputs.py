@@ -47,11 +47,13 @@ class PolicyRule(dict):
     def __init__(__self__, *,
                  permission_set_names: Sequence[_builtins.str],
                  condition: Optional[_builtins.str] = None,
+                 deny: Optional[_builtins.bool] = None,
                  organization_id: Optional[_builtins.str] = None,
                  project_ids: Optional[Sequence[_builtins.str]] = None):
         """
         :param Sequence[_builtins.str] permission_set_names: Names of permission sets bind to the rule.
         :param _builtins.str condition: The condition of the rule.
+        :param _builtins.bool deny: Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
                
                **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
                
@@ -66,6 +68,8 @@ class PolicyRule(dict):
         pulumi.set(__self__, "permission_set_names", permission_set_names)
         if condition is not None:
             pulumi.set(__self__, "condition", condition)
+        if deny is not None:
+            pulumi.set(__self__, "deny", deny)
         if organization_id is not None:
             pulumi.set(__self__, "organization_id", organization_id)
         if project_ids is not None:
@@ -84,6 +88,14 @@ class PolicyRule(dict):
     def condition(self) -> Optional[_builtins.str]:
         """
         The condition of the rule.
+        """
+        return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter
+    def deny(self) -> Optional[_builtins.bool]:
+        """
+        Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
 
         **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
 
@@ -91,7 +103,7 @@ class PolicyRule(dict):
         scw iam permission-set list
         ```
         """
-        return pulumi.get(self, "condition")
+        return pulumi.get(self, "deny")
 
     @_builtins.property
     @pulumi.getter(name="organizationId")
@@ -164,16 +176,19 @@ class SamlServiceProvider(dict):
 class GetPolicyRuleResult(dict):
     def __init__(__self__, *,
                  condition: _builtins.str,
+                 deny: _builtins.bool,
                  organization_id: _builtins.str,
                  permission_set_names: Sequence[_builtins.str],
                  project_ids: Sequence[_builtins.str]):
         """
         :param _builtins.str condition: The condition of the rule.
+        :param _builtins.bool deny: Select whether the rule should remove the permissions instead of granting them.
         :param _builtins.str organization_id: ID of organization scoped to the rule.
         :param Sequence[_builtins.str] permission_set_names: Names of permission sets bound to the rule.
         :param Sequence[_builtins.str] project_ids: List of project IDs scoped to the rule.
         """
         pulumi.set(__self__, "condition", condition)
+        pulumi.set(__self__, "deny", deny)
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "permission_set_names", permission_set_names)
         pulumi.set(__self__, "project_ids", project_ids)
@@ -185,6 +200,14 @@ class GetPolicyRuleResult(dict):
         The condition of the rule.
         """
         return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter
+    def deny(self) -> _builtins.bool:
+        """
+        Select whether the rule should remove the permissions instead of granting them.
+        """
+        return pulumi.get(self, "deny")
 
     @_builtins.property
     @pulumi.getter(name="organizationId")

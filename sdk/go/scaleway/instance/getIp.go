@@ -48,9 +48,11 @@ type LookupIpResult struct {
 	Prefix    string  `pulumi:"prefix"`
 	ProjectId *string `pulumi:"projectId"`
 	// The reverse dns attached to this IP
-	Reverse  string   `pulumi:"reverse"`
-	ServerId string   `pulumi:"serverId"`
-	Tags     []string `pulumi:"tags"`
+	Reverse  string `pulumi:"reverse"`
+	ServerId string `pulumi:"serverId"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn  string   `pulumi:"srn"`
+	Tags []string `pulumi:"tags"`
 	// The type of the IP
 	Type string  `pulumi:"type"`
 	Zone *string `pulumi:"zone"`
@@ -125,6 +127,11 @@ func (o LookupIpResultOutput) Reverse() pulumi.StringOutput {
 
 func (o LookupIpResultOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupIpResult) string { return v.ServerId }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IP.
+func (o LookupIpResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIpResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupIpResultOutput) Tags() pulumi.StringArrayOutput {

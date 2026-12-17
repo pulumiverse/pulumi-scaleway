@@ -26,7 +26,7 @@ class GetVersionResult:
     """
     A collection of values returned by getVersion.
     """
-    def __init__(__self__, beta=None, disabled=None, end_of_life=None, id=None, name=None, region=None, version=None):
+    def __init__(__self__, beta=None, disabled=None, end_of_life=None, id=None, name=None, region=None, srn=None, version=None):
         if beta and not isinstance(beta, bool):
             raise TypeError("Expected argument 'beta' to be a bool")
         pulumi.set(__self__, "beta", beta)
@@ -45,6 +45,9 @@ class GetVersionResult:
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if version and not isinstance(version, str):
             raise TypeError("Expected argument 'version' to be a str")
         pulumi.set(__self__, "version", version)
@@ -93,6 +96,14 @@ class GetVersionResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the version.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def version(self) -> _builtins.str:
         """
         The MessageQ version string.
@@ -112,6 +123,7 @@ class AwaitableGetVersionResult(GetVersionResult):
             id=self.id,
             name=self.name,
             region=self.region,
+            srn=self.srn,
             version=self.version)
 
 
@@ -148,6 +160,7 @@ def get_version(name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         region=pulumi.get(__ret__, 'region'),
+        srn=pulumi.get(__ret__, 'srn'),
         version=pulumi.get(__ret__, 'version'))
 def get_version_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -181,4 +194,5 @@ def get_version_output(name: pulumi.Input[Optional[_builtins.str]] = None,
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         region=pulumi.get(__response__, 'region'),
+        srn=pulumi.get(__response__, 'srn'),
         version=pulumi.get(__response__, 'version')))

@@ -140,6 +140,8 @@ type Definition struct {
 	RetryPolicy DefinitionRetryPolicyPtrOutput `pulumi:"retryPolicy"`
 	// A reference to a secret stored in Secret Manager.
 	SecretReferences DefinitionSecretReferenceArrayOutput `pulumi:"secretReferences"`
+	// The Scaleway Resource Name (SRN) of the job definition
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.
 	StartupCommands pulumi.StringArrayOutput `pulumi:"startupCommands"`
 	// The job run timeout, in Go Time format (ex: `2h30m25s`)
@@ -224,6 +226,8 @@ type definitionState struct {
 	RetryPolicy *DefinitionRetryPolicy `pulumi:"retryPolicy"`
 	// A reference to a secret stored in Secret Manager.
 	SecretReferences []DefinitionSecretReference `pulumi:"secretReferences"`
+	// The Scaleway Resource Name (SRN) of the job definition
+	Srn *string `pulumi:"srn"`
 	// The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.
 	StartupCommands []string `pulumi:"startupCommands"`
 	// The job run timeout, in Go Time format (ex: `2h30m25s`)
@@ -261,6 +265,8 @@ type DefinitionState struct {
 	RetryPolicy DefinitionRetryPolicyPtrInput
 	// A reference to a secret stored in Secret Manager.
 	SecretReferences DefinitionSecretReferenceArrayInput
+	// The Scaleway Resource Name (SRN) of the job definition
+	Srn pulumi.StringPtrInput
 	// The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.
 	StartupCommands pulumi.StringArrayInput
 	// The job run timeout, in Go Time format (ex: `2h30m25s`)
@@ -509,6 +515,11 @@ func (o DefinitionOutput) RetryPolicy() DefinitionRetryPolicyPtrOutput {
 // A reference to a secret stored in Secret Manager.
 func (o DefinitionOutput) SecretReferences() DefinitionSecretReferenceArrayOutput {
 	return o.ApplyT(func(v *Definition) DefinitionSecretReferenceArrayOutput { return v.SecretReferences }).(DefinitionSecretReferenceArrayOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the job definition
+func (o DefinitionOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Definition) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.

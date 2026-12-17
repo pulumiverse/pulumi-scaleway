@@ -774,6 +774,8 @@ type GetIpsIp struct {
 	ProjectId string `pulumi:"projectId"`
 	// The reverse domain associated with this IP.
 	Reverse string `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the flexible IP
+	Srn string `pulumi:"srn"`
 	// The status of virtual MAC.
 	Status string `pulumi:"status"`
 	// List of tags used as filter. IPs with these exact tags are listed.
@@ -812,6 +814,8 @@ type GetIpsIpArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// The reverse domain associated with this IP.
 	Reverse pulumi.StringInput `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the flexible IP
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The status of virtual MAC.
 	Status pulumi.StringInput `pulumi:"status"`
 	// List of tags used as filter. IPs with these exact tags are listed.
@@ -911,6 +915,11 @@ func (o GetIpsIpOutput) ProjectId() pulumi.StringOutput {
 // The reverse domain associated with this IP.
 func (o GetIpsIpOutput) Reverse() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsIp) string { return v.Reverse }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the flexible IP
+func (o GetIpsIpOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIpsIp) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The status of virtual MAC.

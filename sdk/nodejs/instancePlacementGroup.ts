@@ -71,15 +71,7 @@ export class InstancePlacementGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-     *
-     * @deprecated Policy mode is deprecated and will be removed with v1 of the Instance API.
-     */
-    declare public readonly policyMode: pulumi.Output<string | undefined>;
-    /**
      * Is true when the policy is respected.
-     *
-     * @deprecated policy_respected is deprecated and will be removed with v1 of the Instance API.
      */
     declare public /*out*/ readonly policyRespected: pulumi.Output<boolean>;
     /**
@@ -96,6 +88,8 @@ export class InstancePlacementGroup extends pulumi.CustomResource {
     declare public /*out*/ readonly srn: pulumi.Output<string>;
     /**
      * A list of tags to apply to the placement group.
+     *
+     * > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     /**
@@ -120,7 +114,6 @@ export class InstancePlacementGroup extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as InstancePlacementGroupState | undefined;
             resourceInputs["name"] = state?.name;
-            resourceInputs["policyMode"] = state?.policyMode;
             resourceInputs["policyRespected"] = state?.policyRespected;
             resourceInputs["policyType"] = state?.policyType;
             resourceInputs["projectId"] = state?.projectId;
@@ -130,7 +123,6 @@ export class InstancePlacementGroup extends pulumi.CustomResource {
         } else {
             const args = argsOrState as InstancePlacementGroupArgs | undefined;
             resourceInputs["name"] = args?.name;
-            resourceInputs["policyMode"] = args?.policyMode;
             resourceInputs["policyType"] = args?.policyType;
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["tags"] = args?.tags;
@@ -152,15 +144,7 @@ export interface InstancePlacementGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-     *
-     * @deprecated Policy mode is deprecated and will be removed with v1 of the Instance API.
-     */
-    policyMode?: pulumi.Input<string | undefined>;
-    /**
      * Is true when the policy is respected.
-     *
-     * @deprecated policy_respected is deprecated and will be removed with v1 of the Instance API.
      */
     policyRespected?: pulumi.Input<boolean | undefined>;
     /**
@@ -177,6 +161,8 @@ export interface InstancePlacementGroupState {
     srn?: pulumi.Input<string | undefined>;
     /**
      * A list of tags to apply to the placement group.
+     *
+     * > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -194,12 +180,6 @@ export interface InstancePlacementGroupArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-     *
-     * @deprecated Policy mode is deprecated and will be removed with v1 of the Instance API.
-     */
-    policyMode?: pulumi.Input<string | undefined>;
-    /**
      * The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `lowLatency` or `maxAvailability`.
      */
     policyType?: pulumi.Input<string | undefined>;
@@ -209,6 +189,8 @@ export interface InstancePlacementGroupArgs {
     projectId?: pulumi.Input<string | undefined>;
     /**
      * A list of tags to apply to the placement group.
+     *
+     * > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

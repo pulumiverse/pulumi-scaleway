@@ -51,13 +51,7 @@ type InstancePlacementGroup struct {
 
 	// The name of the placement group.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-	//
-	// Deprecated: Policy mode is deprecated and will be removed with v1 of the Instance API.
-	PolicyMode pulumi.StringPtrOutput `pulumi:"policyMode"`
 	// Is true when the policy is respected.
-	//
-	// Deprecated: policy_respected is deprecated and will be removed with v1 of the Instance API.
 	PolicyRespected pulumi.BoolOutput `pulumi:"policyRespected"`
 	// The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `lowLatency` or `maxAvailability`.
 	PolicyType pulumi.StringPtrOutput `pulumi:"policyType"`
@@ -66,6 +60,8 @@ type InstancePlacementGroup struct {
 	// The Scaleway Resource Name (SRN) of the placement group.
 	Srn pulumi.StringOutput `pulumi:"srn"`
 	// A list of tags to apply to the placement group.
+	//
+	// > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// `zone`) The zone in which the placement group should be created.
 	Zone pulumi.StringOutput `pulumi:"zone"`
@@ -103,13 +99,7 @@ func GetInstancePlacementGroup(ctx *pulumi.Context,
 type instancePlacementGroupState struct {
 	// The name of the placement group.
 	Name *string `pulumi:"name"`
-	// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-	//
-	// Deprecated: Policy mode is deprecated and will be removed with v1 of the Instance API.
-	PolicyMode *string `pulumi:"policyMode"`
 	// Is true when the policy is respected.
-	//
-	// Deprecated: policy_respected is deprecated and will be removed with v1 of the Instance API.
 	PolicyRespected *bool `pulumi:"policyRespected"`
 	// The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `lowLatency` or `maxAvailability`.
 	PolicyType *string `pulumi:"policyType"`
@@ -118,6 +108,8 @@ type instancePlacementGroupState struct {
 	// The Scaleway Resource Name (SRN) of the placement group.
 	Srn *string `pulumi:"srn"`
 	// A list of tags to apply to the placement group.
+	//
+	// > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
 	Tags []string `pulumi:"tags"`
 	// `zone`) The zone in which the placement group should be created.
 	Zone *string `pulumi:"zone"`
@@ -126,13 +118,7 @@ type instancePlacementGroupState struct {
 type InstancePlacementGroupState struct {
 	// The name of the placement group.
 	Name pulumi.StringPtrInput
-	// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-	//
-	// Deprecated: Policy mode is deprecated and will be removed with v1 of the Instance API.
-	PolicyMode pulumi.StringPtrInput
 	// Is true when the policy is respected.
-	//
-	// Deprecated: policy_respected is deprecated and will be removed with v1 of the Instance API.
 	PolicyRespected pulumi.BoolPtrInput
 	// The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `lowLatency` or `maxAvailability`.
 	PolicyType pulumi.StringPtrInput
@@ -141,6 +127,8 @@ type InstancePlacementGroupState struct {
 	// The Scaleway Resource Name (SRN) of the placement group.
 	Srn pulumi.StringPtrInput
 	// A list of tags to apply to the placement group.
+	//
+	// > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
 	Tags pulumi.StringArrayInput
 	// `zone`) The zone in which the placement group should be created.
 	Zone pulumi.StringPtrInput
@@ -159,15 +147,13 @@ func InstancePlacementGroupExists(ctx *pulumi.Context,
 type instancePlacementGroupArgs struct {
 	// The name of the placement group.
 	Name *string `pulumi:"name"`
-	// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-	//
-	// Deprecated: Policy mode is deprecated and will be removed with v1 of the Instance API.
-	PolicyMode *string `pulumi:"policyMode"`
 	// The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `lowLatency` or `maxAvailability`.
 	PolicyType *string `pulumi:"policyType"`
 	// `projectId`) The ID of the project the placement group is associated with.
 	ProjectId *string `pulumi:"projectId"`
 	// A list of tags to apply to the placement group.
+	//
+	// > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
 	Tags []string `pulumi:"tags"`
 	// `zone`) The zone in which the placement group should be created.
 	Zone *string `pulumi:"zone"`
@@ -177,15 +163,13 @@ type instancePlacementGroupArgs struct {
 type InstancePlacementGroupArgs struct {
 	// The name of the placement group.
 	Name pulumi.StringPtrInput
-	// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-	//
-	// Deprecated: Policy mode is deprecated and will be removed with v1 of the Instance API.
-	PolicyMode pulumi.StringPtrInput
 	// The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `lowLatency` or `maxAvailability`.
 	PolicyType pulumi.StringPtrInput
 	// `projectId`) The ID of the project the placement group is associated with.
 	ProjectId pulumi.StringPtrInput
 	// A list of tags to apply to the placement group.
+	//
+	// > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
 	Tags pulumi.StringArrayInput
 	// `zone`) The zone in which the placement group should be created.
 	Zone pulumi.StringPtrInput
@@ -283,16 +267,7 @@ func (o InstancePlacementGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstancePlacementGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `optional` or `enforced`.
-//
-// Deprecated: Policy mode is deprecated and will be removed with v1 of the Instance API.
-func (o InstancePlacementGroupOutput) PolicyMode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *InstancePlacementGroup) pulumi.StringPtrOutput { return v.PolicyMode }).(pulumi.StringPtrOutput)
-}
-
 // Is true when the policy is respected.
-//
-// Deprecated: policy_respected is deprecated and will be removed with v1 of the Instance API.
 func (o InstancePlacementGroupOutput) PolicyRespected() pulumi.BoolOutput {
 	return o.ApplyT(func(v *InstancePlacementGroup) pulumi.BoolOutput { return v.PolicyRespected }).(pulumi.BoolOutput)
 }
@@ -313,6 +288,8 @@ func (o InstancePlacementGroupOutput) Srn() pulumi.StringOutput {
 }
 
 // A list of tags to apply to the placement group.
+//
+// > **Important:** The `policyMode` argument was removed, new types will soon be available for `policyType` that will allow to choose if a policy is to be enforced or not.
 func (o InstancePlacementGroupOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *InstancePlacementGroup) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }

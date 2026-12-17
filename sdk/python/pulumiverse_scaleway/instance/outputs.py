@@ -1894,6 +1894,7 @@ class GetServersServerResult(dict):
                  project_id: _builtins.str,
                  public_ips: Sequence['outputs.GetServersServerPublicIpResult'],
                  security_group_id: _builtins.str,
+                 srn: _builtins.str,
                  state: _builtins.str,
                  tags: Sequence[_builtins.str],
                  type: _builtins.str,
@@ -1912,6 +1913,7 @@ class GetServersServerResult(dict):
         :param _builtins.str project_id: The ID of the project the server is associated with.
         :param Sequence['GetServersServerPublicIpArgs'] public_ips: The list of public IPs of the server
         :param _builtins.str security_group_id: The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the server.
         :param _builtins.str state: The state of the server. Possible values are: `started`, `stopped` or `standby`.
         :param Sequence[_builtins.str] tags: List of tags used as filter. Servers with these exact tags are listed.
         :param _builtins.str type: The commercial type of the server.
@@ -1930,6 +1932,7 @@ class GetServersServerResult(dict):
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "public_ips", public_ips)
         pulumi.set(__self__, "security_group_id", security_group_id)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "type", type)
@@ -2039,6 +2042,14 @@ class GetServersServerResult(dict):
         The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
         """
         return pulumi.get(self, "security_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the server.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

@@ -74,8 +74,12 @@ import (
 // );
 // `),
 //
-//					Host:     iot2.EndpointIp,
-//					Port:     iot2.EndpointPort,
+//					Host: iot2.PublicEndpoint.ApplyT(func(publicEndpoint map[string]string) (string, error) {
+//						return publicEndpoint["ip"], nil
+//					}).(pulumi.StringOutput),
+//					Port: pulumi.Int(iot2.PublicEndpoint.ApplyT(func(publicEndpoint map[string]string) (string, error) {
+//						return publicEndpoint["port"], nil
+//					}).(pulumi.StringOutput)),
 //					Dbname:   pulumi.String("rdb"),
 //					Username: iot2.UserName,
 //					Password: iot2.Password,

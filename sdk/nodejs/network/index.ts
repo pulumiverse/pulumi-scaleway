@@ -95,6 +95,11 @@ export type IngressRule = import("./ingressRule").IngressRule;
 export const IngressRule: typeof import("./ingressRule").IngressRule = null as any;
 utilities.lazyLoad(exports, ["IngressRule"], () => require("./ingressRule"));
 
+export { ObjectStoragePrivateAccessArgs, ObjectStoragePrivateAccessState } from "./objectStoragePrivateAccess";
+export type ObjectStoragePrivateAccess = import("./objectStoragePrivateAccess").ObjectStoragePrivateAccess;
+export const ObjectStoragePrivateAccess: typeof import("./objectStoragePrivateAccess").ObjectStoragePrivateAccess = null as any;
+utilities.lazyLoad(exports, ["ObjectStoragePrivateAccess"], () => require("./objectStoragePrivateAccess"));
+
 export { PrivateNetworkArgs, PrivateNetworkState } from "./privateNetwork";
 export type PrivateNetwork = import("./privateNetwork").PrivateNetwork;
 export const PrivateNetwork: typeof import("./privateNetwork").PrivateNetwork = null as any;
@@ -153,6 +158,8 @@ const _module = {
                 return new GatewayNetwork(name, <any>undefined, { urn })
             case "scaleway:network/ingressRule:IngressRule":
                 return new IngressRule(name, <any>undefined, { urn })
+            case "scaleway:network/objectStoragePrivateAccess:ObjectStoragePrivateAccess":
+                return new ObjectStoragePrivateAccess(name, <any>undefined, { urn })
             case "scaleway:network/privateNetwork:PrivateNetwork":
                 return new PrivateNetwork(name, <any>undefined, { urn })
             case "scaleway:network/publicGateway:PublicGateway":
@@ -180,6 +187,7 @@ pulumi.runtime.registerResourceModule("scaleway", "network/acl", _module)
 pulumi.runtime.registerResourceModule("scaleway", "network/connector", _module)
 pulumi.runtime.registerResourceModule("scaleway", "network/gatewayNetwork", _module)
 pulumi.runtime.registerResourceModule("scaleway", "network/ingressRule", _module)
+pulumi.runtime.registerResourceModule("scaleway", "network/objectStoragePrivateAccess", _module)
 pulumi.runtime.registerResourceModule("scaleway", "network/privateNetwork", _module)
 pulumi.runtime.registerResourceModule("scaleway", "network/publicGateway", _module)
 pulumi.runtime.registerResourceModule("scaleway", "network/publicGatewayDhcp", _module)

@@ -78,11 +78,11 @@ import (
 //				return err
 //			}
 //			_, err = databases.NewInstance(ctx, "clone", &databases.InstanceArgs{
-//				Name:         pulumi.String("test-rdb-clone"),
-//				NodeType:     pulumi.String("DB-DEV-M"),
-//				CloneFrom:    source.ID(),
-//				VolumeType:   pulumi.String("lssd"),
-//				LoadBalancer: &databases.InstanceLoadBalancerArgs{},
+//				Name:             pulumi.String("test-rdb-clone"),
+//				NodeType:         pulumi.String("DB-DEV-M"),
+//				CloneFrom:        source.ID(),
+//				VolumeType:       pulumi.String("lssd"),
+//				PublicExposition: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -219,26 +219,18 @@ type Instance struct {
 	//
 	// > **Note** `CloneInstance` only accepts `name` and optional `nodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 	//
-	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`loadBalancer` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
+	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`publicExposition` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
 	//
 	// > **Note** Not applied during clone Create: `volumeType` (schema default `lssd` — set it to match a non-`lssd` source), `volumeSizeInGb`, and `projectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 	//
 	// > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 	//
-	// > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `loadBalancer {}` block, or omit the block to remove it (same behaviour as `snapshotId`).
+	// > **Note** Clone and snapshot restore initially provision a public endpoint. `publicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
 	CloneFrom pulumi.StringPtrOutput `pulumi:"cloneFrom"`
 	// Disable automated backup for the database instance
 	DisableBackup pulumi.BoolOutput `pulumi:"disableBackup"`
 	// Enable or disable encryption at rest for the Database Instance.
 	EncryptionAtRest pulumi.BoolPtrOutput `pulumi:"encryptionAtRest"`
-	// (Deprecated) The IP of the Database Instance. Please use the privateNetwork or the loadBalancer attribute.
-	//
-	// Deprecated: Please use the privateNetwork or the loadBalancer attribute
-	EndpointIp pulumi.StringOutput `pulumi:"endpointIp"`
-	// (Deprecated) The port of the Database Instance. Please use the privateNetwork or the loadBalancer attribute.
-	//
-	// Deprecated: Please use the privateNetwork or the loadBalancer attribute
-	EndpointPort pulumi.IntOutput `pulumi:"endpointPort"`
 	// Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
 	//
 	// > **Warning** Provider versions prior to `2.61.0` did not support engine upgrades. Changing the `engine` value in these versions would recreate the Database Instance **empty**, resulting in **data loss**. Ensure you are using provider version `>= 2.61.0` before upgrading your Database Instance engine version.
@@ -256,6 +248,8 @@ type Instance struct {
 	// > **Important** Updates to `isHaCluster` will recreate the Database Instance.
 	IsHaCluster pulumi.BoolOutput `pulumi:"isHaCluster"`
 	// List of Load Balancer endpoints of the Database Instance.
+	//
+	// Deprecated: Use the publicExposition argument to enable the public endpoint and the publicEndpoint attribute to read it
 	LoadBalancer InstanceLoadBalancerOutput `pulumi:"loadBalancer"`
 	// Logs policy configuration for remote logs retention on the Database Instance
 	LogsPolicy InstanceLogsPolicyOutput `pulumi:"logsPolicy"`
@@ -286,6 +280,10 @@ type Instance struct {
 	// `projectId`) The ID of the project the Database
 	// Instance is associated with.
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
+	// Map describing the public endpoint of the Database Instance. Empty when `publicExposition` is `false`.
+	PublicEndpoint pulumi.StringMapOutput `pulumi:"publicEndpoint"`
+	// Whether to expose the instance publicly. Defaults to false when a privateNetwork block is configured and true otherwise, or when a loadBalancer block is configured.
+	PublicExposition pulumi.BoolOutput `pulumi:"publicExposition"`
 	// List of read replicas of the Database Instance.
 	ReadReplicas InstanceReadReplicaArrayOutput `pulumi:"readReplicas"`
 	// `region`) The region
@@ -375,26 +373,18 @@ type instanceState struct {
 	//
 	// > **Note** `CloneInstance` only accepts `name` and optional `nodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 	//
-	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`loadBalancer` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
+	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`publicExposition` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
 	//
 	// > **Note** Not applied during clone Create: `volumeType` (schema default `lssd` — set it to match a non-`lssd` source), `volumeSizeInGb`, and `projectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 	//
 	// > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 	//
-	// > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `loadBalancer {}` block, or omit the block to remove it (same behaviour as `snapshotId`).
+	// > **Note** Clone and snapshot restore initially provision a public endpoint. `publicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
 	CloneFrom *string `pulumi:"cloneFrom"`
 	// Disable automated backup for the database instance
 	DisableBackup *bool `pulumi:"disableBackup"`
 	// Enable or disable encryption at rest for the Database Instance.
 	EncryptionAtRest *bool `pulumi:"encryptionAtRest"`
-	// (Deprecated) The IP of the Database Instance. Please use the privateNetwork or the loadBalancer attribute.
-	//
-	// Deprecated: Please use the privateNetwork or the loadBalancer attribute
-	EndpointIp *string `pulumi:"endpointIp"`
-	// (Deprecated) The port of the Database Instance. Please use the privateNetwork or the loadBalancer attribute.
-	//
-	// Deprecated: Please use the privateNetwork or the loadBalancer attribute
-	EndpointPort *int `pulumi:"endpointPort"`
 	// Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
 	//
 	// > **Warning** Provider versions prior to `2.61.0` did not support engine upgrades. Changing the `engine` value in these versions would recreate the Database Instance **empty**, resulting in **data loss**. Ensure you are using provider version `>= 2.61.0` before upgrading your Database Instance engine version.
@@ -412,6 +402,8 @@ type instanceState struct {
 	// > **Important** Updates to `isHaCluster` will recreate the Database Instance.
 	IsHaCluster *bool `pulumi:"isHaCluster"`
 	// List of Load Balancer endpoints of the Database Instance.
+	//
+	// Deprecated: Use the publicExposition argument to enable the public endpoint and the publicEndpoint attribute to read it
 	LoadBalancer *InstanceLoadBalancer `pulumi:"loadBalancer"`
 	// Logs policy configuration for remote logs retention on the Database Instance
 	LogsPolicy *InstanceLogsPolicy `pulumi:"logsPolicy"`
@@ -442,6 +434,10 @@ type instanceState struct {
 	// `projectId`) The ID of the project the Database
 	// Instance is associated with.
 	ProjectId *string `pulumi:"projectId"`
+	// Map describing the public endpoint of the Database Instance. Empty when `publicExposition` is `false`.
+	PublicEndpoint map[string]string `pulumi:"publicEndpoint"`
+	// Whether to expose the instance publicly. Defaults to false when a privateNetwork block is configured and true otherwise, or when a loadBalancer block is configured.
+	PublicExposition *bool `pulumi:"publicExposition"`
 	// List of read replicas of the Database Instance.
 	ReadReplicas []InstanceReadReplica `pulumi:"readReplicas"`
 	// `region`) The region
@@ -482,26 +478,18 @@ type InstanceState struct {
 	//
 	// > **Note** `CloneInstance` only accepts `name` and optional `nodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 	//
-	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`loadBalancer` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
+	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`publicExposition` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
 	//
 	// > **Note** Not applied during clone Create: `volumeType` (schema default `lssd` — set it to match a non-`lssd` source), `volumeSizeInGb`, and `projectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 	//
 	// > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 	//
-	// > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `loadBalancer {}` block, or omit the block to remove it (same behaviour as `snapshotId`).
+	// > **Note** Clone and snapshot restore initially provision a public endpoint. `publicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
 	CloneFrom pulumi.StringPtrInput
 	// Disable automated backup for the database instance
 	DisableBackup pulumi.BoolPtrInput
 	// Enable or disable encryption at rest for the Database Instance.
 	EncryptionAtRest pulumi.BoolPtrInput
-	// (Deprecated) The IP of the Database Instance. Please use the privateNetwork or the loadBalancer attribute.
-	//
-	// Deprecated: Please use the privateNetwork or the loadBalancer attribute
-	EndpointIp pulumi.StringPtrInput
-	// (Deprecated) The port of the Database Instance. Please use the privateNetwork or the loadBalancer attribute.
-	//
-	// Deprecated: Please use the privateNetwork or the loadBalancer attribute
-	EndpointPort pulumi.IntPtrInput
 	// Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
 	//
 	// > **Warning** Provider versions prior to `2.61.0` did not support engine upgrades. Changing the `engine` value in these versions would recreate the Database Instance **empty**, resulting in **data loss**. Ensure you are using provider version `>= 2.61.0` before upgrading your Database Instance engine version.
@@ -519,6 +507,8 @@ type InstanceState struct {
 	// > **Important** Updates to `isHaCluster` will recreate the Database Instance.
 	IsHaCluster pulumi.BoolPtrInput
 	// List of Load Balancer endpoints of the Database Instance.
+	//
+	// Deprecated: Use the publicExposition argument to enable the public endpoint and the publicEndpoint attribute to read it
 	LoadBalancer InstanceLoadBalancerPtrInput
 	// Logs policy configuration for remote logs retention on the Database Instance
 	LogsPolicy InstanceLogsPolicyPtrInput
@@ -549,6 +539,10 @@ type InstanceState struct {
 	// `projectId`) The ID of the project the Database
 	// Instance is associated with.
 	ProjectId pulumi.StringPtrInput
+	// Map describing the public endpoint of the Database Instance. Empty when `publicExposition` is `false`.
+	PublicEndpoint pulumi.StringMapInput
+	// Whether to expose the instance publicly. Defaults to false when a privateNetwork block is configured and true otherwise, or when a loadBalancer block is configured.
+	PublicExposition pulumi.BoolPtrInput
 	// List of read replicas of the Database Instance.
 	ReadReplicas InstanceReadReplicaArrayInput
 	// `region`) The region
@@ -597,13 +591,13 @@ type instanceArgs struct {
 	//
 	// > **Note** `CloneInstance` only accepts `name` and optional `nodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 	//
-	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`loadBalancer` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
+	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`publicExposition` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
 	//
 	// > **Note** Not applied during clone Create: `volumeType` (schema default `lssd` — set it to match a non-`lssd` source), `volumeSizeInGb`, and `projectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 	//
 	// > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 	//
-	// > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `loadBalancer {}` block, or omit the block to remove it (same behaviour as `snapshotId`).
+	// > **Note** Clone and snapshot restore initially provision a public endpoint. `publicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
 	CloneFrom *string `pulumi:"cloneFrom"`
 	// Disable automated backup for the database instance
 	DisableBackup *bool `pulumi:"disableBackup"`
@@ -626,6 +620,8 @@ type instanceArgs struct {
 	// > **Important** Updates to `isHaCluster` will recreate the Database Instance.
 	IsHaCluster *bool `pulumi:"isHaCluster"`
 	// List of Load Balancer endpoints of the Database Instance.
+	//
+	// Deprecated: Use the publicExposition argument to enable the public endpoint and the publicEndpoint attribute to read it
 	LoadBalancer *InstanceLoadBalancer `pulumi:"loadBalancer"`
 	// Logs policy configuration for remote logs retention on the Database Instance
 	LogsPolicy *InstanceLogsPolicy `pulumi:"logsPolicy"`
@@ -652,6 +648,8 @@ type instanceArgs struct {
 	// `projectId`) The ID of the project the Database
 	// Instance is associated with.
 	ProjectId *string `pulumi:"projectId"`
+	// Whether to expose the instance publicly. Defaults to false when a privateNetwork block is configured and true otherwise, or when a loadBalancer block is configured.
+	PublicExposition *bool `pulumi:"publicExposition"`
 	// `region`) The region
 	// in which the Database Instance should be created.
 	Region *string `pulumi:"region"`
@@ -687,13 +685,13 @@ type InstanceArgs struct {
 	//
 	// > **Note** `CloneInstance` only accepts `name` and optional `nodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 	//
-	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`loadBalancer` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
+	// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`publicExposition` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
 	//
 	// > **Note** Not applied during clone Create: `volumeType` (schema default `lssd` — set it to match a non-`lssd` source), `volumeSizeInGb`, and `projectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 	//
 	// > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 	//
-	// > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `loadBalancer {}` block, or omit the block to remove it (same behaviour as `snapshotId`).
+	// > **Note** Clone and snapshot restore initially provision a public endpoint. `publicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
 	CloneFrom pulumi.StringPtrInput
 	// Disable automated backup for the database instance
 	DisableBackup pulumi.BoolPtrInput
@@ -716,6 +714,8 @@ type InstanceArgs struct {
 	// > **Important** Updates to `isHaCluster` will recreate the Database Instance.
 	IsHaCluster pulumi.BoolPtrInput
 	// List of Load Balancer endpoints of the Database Instance.
+	//
+	// Deprecated: Use the publicExposition argument to enable the public endpoint and the publicEndpoint attribute to read it
 	LoadBalancer InstanceLoadBalancerPtrInput
 	// Logs policy configuration for remote logs retention on the Database Instance
 	LogsPolicy InstanceLogsPolicyPtrInput
@@ -742,6 +742,8 @@ type InstanceArgs struct {
 	// `projectId`) The ID of the project the Database
 	// Instance is associated with.
 	ProjectId pulumi.StringPtrInput
+	// Whether to expose the instance publicly. Defaults to false when a privateNetwork block is configured and true otherwise, or when a loadBalancer block is configured.
+	PublicExposition pulumi.BoolPtrInput
 	// `region`) The region
 	// in which the Database Instance should be created.
 	Region pulumi.StringPtrInput
@@ -876,13 +878,13 @@ func (o InstanceOutput) Certificate() pulumi.StringOutput {
 //
 // > **Note** `CloneInstance` only accepts `name` and optional `nodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
 //
-// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`loadBalancer` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
+// > **Note** Same-apply overrides after clone: set `isHaCluster` or `disableBackup` explicitly to change HA/backups; `tags`, `settings`, `logsPolicy`, and endpoints (`publicExposition` / `privateNetwork`) are also applied during Create. If you omit `isHaCluster` / `disableBackup`, the source values are kept.
 //
 // > **Note** Not applied during clone Create: `volumeType` (schema default `lssd` — set it to match a non-`lssd` source), `volumeSizeInGb`, and `projectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
 //
 // > **Note** When cloning from Local Storage (`lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
 //
-// > **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `loadBalancer {}` block, or omit the block to remove it (same behaviour as `snapshotId`).
+// > **Note** Clone and snapshot restore initially provision a public endpoint. `publicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
 func (o InstanceOutput) CloneFrom() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.CloneFrom }).(pulumi.StringPtrOutput)
 }
@@ -895,20 +897,6 @@ func (o InstanceOutput) DisableBackup() pulumi.BoolOutput {
 // Enable or disable encryption at rest for the Database Instance.
 func (o InstanceOutput) EncryptionAtRest() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.EncryptionAtRest }).(pulumi.BoolPtrOutput)
-}
-
-// (Deprecated) The IP of the Database Instance. Please use the privateNetwork or the loadBalancer attribute.
-//
-// Deprecated: Please use the privateNetwork or the loadBalancer attribute
-func (o InstanceOutput) EndpointIp() pulumi.StringOutput {
-	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.EndpointIp }).(pulumi.StringOutput)
-}
-
-// (Deprecated) The port of the Database Instance. Please use the privateNetwork or the loadBalancer attribute.
-//
-// Deprecated: Please use the privateNetwork or the loadBalancer attribute
-func (o InstanceOutput) EndpointPort() pulumi.IntOutput {
-	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.EndpointPort }).(pulumi.IntOutput)
 }
 
 // Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
@@ -937,6 +925,8 @@ func (o InstanceOutput) IsHaCluster() pulumi.BoolOutput {
 }
 
 // List of Load Balancer endpoints of the Database Instance.
+//
+// Deprecated: Use the publicExposition argument to enable the public endpoint and the publicEndpoint attribute to read it
 func (o InstanceOutput) LoadBalancer() InstanceLoadBalancerOutput {
 	return o.ApplyT(func(v *Instance) InstanceLoadBalancerOutput { return v.LoadBalancer }).(InstanceLoadBalancerOutput)
 }
@@ -1001,6 +991,16 @@ func (o InstanceOutput) PrivateNetwork() InstancePrivateNetworkPtrOutput {
 // Instance is associated with.
 func (o InstanceOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+// Map describing the public endpoint of the Database Instance. Empty when `publicExposition` is `false`.
+func (o InstanceOutput) PublicEndpoint() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringMapOutput { return v.PublicEndpoint }).(pulumi.StringMapOutput)
+}
+
+// Whether to expose the instance publicly. Defaults to false when a privateNetwork block is configured and true otherwise, or when a loadBalancer block is configured.
+func (o InstanceOutput) PublicExposition() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.PublicExposition }).(pulumi.BoolOutput)
 }
 
 // List of read replicas of the Database Instance.

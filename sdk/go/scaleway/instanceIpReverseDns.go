@@ -75,6 +75,8 @@ type InstanceIpReverseDns struct {
 	IpId pulumi.StringOutput `pulumi:"ipId"`
 	// The reverse DNS for this IP.
 	Reverse pulumi.StringOutput `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// `zone`) The zone in which the IP should be reserved.
 	Zone pulumi.StringOutput `pulumi:"zone"`
 }
@@ -119,6 +121,8 @@ type instanceIpReverseDnsState struct {
 	IpId *string `pulumi:"ipId"`
 	// The reverse DNS for this IP.
 	Reverse *string `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn *string `pulumi:"srn"`
 	// `zone`) The zone in which the IP should be reserved.
 	Zone *string `pulumi:"zone"`
 }
@@ -128,6 +132,8 @@ type InstanceIpReverseDnsState struct {
 	IpId pulumi.StringPtrInput
 	// The reverse DNS for this IP.
 	Reverse pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn pulumi.StringPtrInput
 	// `zone`) The zone in which the IP should be reserved.
 	Zone pulumi.StringPtrInput
 }
@@ -256,6 +262,11 @@ func (o InstanceIpReverseDnsOutput) IpId() pulumi.StringOutput {
 // The reverse DNS for this IP.
 func (o InstanceIpReverseDnsOutput) Reverse() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceIpReverseDns) pulumi.StringOutput { return v.Reverse }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IP.
+func (o InstanceIpReverseDnsOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *InstanceIpReverseDns) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // `zone`) The zone in which the IP should be reserved.

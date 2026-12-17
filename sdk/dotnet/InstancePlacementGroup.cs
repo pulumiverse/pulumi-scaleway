@@ -47,12 +47,6 @@ namespace Pulumiverse.Scaleway
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `Optional` or `Enforced`.
-        /// </summary>
-        [Output("policyMode")]
-        public Output<string?> PolicyMode { get; private set; } = null!;
-
-        /// <summary>
         /// Is true when the policy is respected.
         /// </summary>
         [Output("policyRespected")]
@@ -78,6 +72,8 @@ namespace Pulumiverse.Scaleway
 
         /// <summary>
         /// A list of tags to apply to the placement group.
+        /// 
+        /// &gt; **Important:** The `PolicyMode` argument was removed, new types will soon be available for `PolicyType` that will allow to choose if a policy is to be enforced or not.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
@@ -142,12 +138,6 @@ namespace Pulumiverse.Scaleway
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `Optional` or `Enforced`.
-        /// </summary>
-        [Input("policyMode")]
-        public Input<string>? PolicyMode { get; set; }
-
-        /// <summary>
         /// The [policy type](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-grou) of the placement group. Possible values are: `LowLatency` or `MaxAvailability`.
         /// </summary>
         [Input("policyType")]
@@ -164,6 +154,8 @@ namespace Pulumiverse.Scaleway
 
         /// <summary>
         /// A list of tags to apply to the placement group.
+        /// 
+        /// &gt; **Important:** The `PolicyMode` argument was removed, new types will soon be available for `PolicyType` that will allow to choose if a policy is to be enforced or not.
         /// </summary>
         public InputList<string> Tags
         {
@@ -190,12 +182,6 @@ namespace Pulumiverse.Scaleway
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
-
-        /// <summary>
-        /// The [policy mode](https://www.scaleway.com/en/developers/api/instance/#path-placement-groups-create-a-placement-group) of the placement group. Possible values are: `Optional` or `Enforced`.
-        /// </summary>
-        [Input("policyMode")]
-        public Input<string>? PolicyMode { get; set; }
 
         /// <summary>
         /// Is true when the policy is respected.
@@ -226,6 +212,8 @@ namespace Pulumiverse.Scaleway
 
         /// <summary>
         /// A list of tags to apply to the placement group.
+        /// 
+        /// &gt; **Important:** The `PolicyMode` argument was removed, new types will soon be available for `PolicyType` that will allow to choose if a policy is to be enforced or not.
         /// </summary>
         public InputList<string> Tags
         {

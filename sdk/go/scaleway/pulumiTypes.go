@@ -6682,6 +6682,8 @@ func (o EdgeServicesBackendStageFunctionBackendConfigPtrOutput) Region() pulumi.
 }
 
 type EdgeServicesBackendStageLbBackendConfig struct {
+	// The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+	HealthCheckMode *string `pulumi:"healthCheckMode"`
 	// The Load Balancer config.
 	LbConfig *EdgeServicesBackendStageLbBackendConfigLbConfig `pulumi:"lbConfig"`
 }
@@ -6698,6 +6700,8 @@ type EdgeServicesBackendStageLbBackendConfigInput interface {
 }
 
 type EdgeServicesBackendStageLbBackendConfigArgs struct {
+	// The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+	HealthCheckMode pulumi.StringPtrInput `pulumi:"healthCheckMode"`
 	// The Load Balancer config.
 	LbConfig EdgeServicesBackendStageLbBackendConfigLbConfigPtrInput `pulumi:"lbConfig"`
 }
@@ -6751,6 +6755,11 @@ func (o EdgeServicesBackendStageLbBackendConfigOutput) ToEdgeServicesBackendStag
 
 func (o EdgeServicesBackendStageLbBackendConfigOutput) ToEdgeServicesBackendStageLbBackendConfigOutputWithContext(ctx context.Context) EdgeServicesBackendStageLbBackendConfigOutput {
 	return o
+}
+
+// The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+func (o EdgeServicesBackendStageLbBackendConfigOutput) HealthCheckMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EdgeServicesBackendStageLbBackendConfig) *string { return v.HealthCheckMode }).(pulumi.StringPtrOutput)
 }
 
 // The Load Balancer config.
@@ -8509,9 +8518,11 @@ func (o FunctionTriggerSqsPtrOutput) Region() pulumi.StringPtrOutput {
 
 type IamPolicyRule struct {
 	// The condition of the rule.
+	Condition *string `pulumi:"condition"`
+	// Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
 	//
 	// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
-	Condition *string `pulumi:"condition"`
+	Deny *bool `pulumi:"deny"`
 	// ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
 	OrganizationId *string `pulumi:"organizationId"`
 	// Names of permission sets bind to the rule.
@@ -8535,9 +8546,11 @@ type IamPolicyRuleInput interface {
 
 type IamPolicyRuleArgs struct {
 	// The condition of the rule.
+	Condition pulumi.StringPtrInput `pulumi:"condition"`
+	// Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
 	//
 	// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
-	Condition pulumi.StringPtrInput `pulumi:"condition"`
+	Deny pulumi.BoolPtrInput `pulumi:"deny"`
 	// ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
 	OrganizationId pulumi.StringPtrInput `pulumi:"organizationId"`
 	// Names of permission sets bind to the rule.
@@ -8600,10 +8613,15 @@ func (o IamPolicyRuleOutput) ToIamPolicyRuleOutputWithContext(ctx context.Contex
 }
 
 // The condition of the rule.
-//
-// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
 func (o IamPolicyRuleOutput) Condition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IamPolicyRule) *string { return v.Condition }).(pulumi.StringPtrOutput)
+}
+
+// Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
+//
+// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
+func (o IamPolicyRuleOutput) Deny() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IamPolicyRule) *bool { return v.Deny }).(pulumi.BoolPtrOutput)
 }
 
 // ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
@@ -26346,6 +26364,8 @@ type GetFlexibleIpsIp struct {
 	ProjectId string `pulumi:"projectId"`
 	// The reverse domain associated with this IP.
 	Reverse string `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the flexible IP
+	Srn string `pulumi:"srn"`
 	// The status of virtual MAC.
 	Status string `pulumi:"status"`
 	// List of tags used as filter. IPs with these exact tags are listed.
@@ -26384,6 +26404,8 @@ type GetFlexibleIpsIpArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// The reverse domain associated with this IP.
 	Reverse pulumi.StringInput `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the flexible IP
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The status of virtual MAC.
 	Status pulumi.StringInput `pulumi:"status"`
 	// List of tags used as filter. IPs with these exact tags are listed.
@@ -26483,6 +26505,11 @@ func (o GetFlexibleIpsIpOutput) ProjectId() pulumi.StringOutput {
 // The reverse domain associated with this IP.
 func (o GetFlexibleIpsIpOutput) Reverse() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlexibleIpsIp) string { return v.Reverse }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the flexible IP
+func (o GetFlexibleIpsIpOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFlexibleIpsIp) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The status of virtual MAC.
@@ -27772,6 +27799,8 @@ type GetInstanceServersServer struct {
 	PublicIps []GetInstanceServersServerPublicIp `pulumi:"publicIps"`
 	// The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
 	SecurityGroupId string `pulumi:"securityGroupId"`
+	// The Scaleway Resource Name (SRN) of the server.
+	Srn string `pulumi:"srn"`
 	// The state of the server. Possible values are: `started`, `stopped` or `standby`.
 	State string `pulumi:"state"`
 	// List of tags used as filter. Servers with these exact tags are listed.
@@ -27822,6 +27851,8 @@ type GetInstanceServersServerArgs struct {
 	PublicIps GetInstanceServersServerPublicIpArrayInput `pulumi:"publicIps"`
 	// The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
+	// The Scaleway Resource Name (SRN) of the server.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The state of the server. Possible values are: `started`, `stopped` or `standby`.
 	State pulumi.StringInput `pulumi:"state"`
 	// List of tags used as filter. Servers with these exact tags are listed.
@@ -27948,6 +27979,11 @@ func (o GetInstanceServersServerOutput) PublicIps() GetInstanceServersServerPubl
 // The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
 func (o GetInstanceServersServerOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceServersServer) string { return v.SecurityGroupId }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the server.
+func (o GetInstanceServersServerOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceServersServer) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The state of the server. Possible values are: `started`, `stopped` or `standby`.
@@ -28965,6 +29001,8 @@ type GetIpamIpsIp struct {
 	Region string `pulumi:"region"`
 	// Filter for a resource attached to the IP, using resource ID, type or name.
 	Resources []GetIpamIpsIpResource `pulumi:"resources"`
+	// The Scaleway Resource Name (SRN) of the IP
+	Srn string `pulumi:"srn"`
 	// The IP tags to filter for.
 	Tags []string `pulumi:"tags"`
 	// The date and time of the last update of the IP.
@@ -28997,6 +29035,8 @@ type GetIpamIpsIpArgs struct {
 	Region pulumi.StringInput `pulumi:"region"`
 	// Filter for a resource attached to the IP, using resource ID, type or name.
 	Resources GetIpamIpsIpResourceArrayInput `pulumi:"resources"`
+	// The Scaleway Resource Name (SRN) of the IP
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The IP tags to filter for.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The date and time of the last update of the IP.
@@ -29084,6 +29124,11 @@ func (o GetIpamIpsIpOutput) Region() pulumi.StringOutput {
 // Filter for a resource attached to the IP, using resource ID, type or name.
 func (o GetIpamIpsIpOutput) Resources() GetIpamIpsIpResourceArrayOutput {
 	return o.ApplyT(func(v GetIpamIpsIp) []GetIpamIpsIpResource { return v.Resources }).(GetIpamIpsIpResourceArrayOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IP
+func (o GetIpamIpsIpOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIpamIpsIp) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The IP tags to filter for.
@@ -36824,6 +36869,8 @@ type GetVpcRoutesRoute struct {
 	NexthopResourceType string `pulumi:"nexthopResourceType"`
 	// `region`). The region in which the routes exist.
 	Region string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the route
+	Srn string `pulumi:"srn"`
 	// List of tags to filter for. routes with these exact tags are listed.
 	Tags []string `pulumi:"tags"`
 	// The VPC ID to filter for. routes with a similar VPC ID are listed.
@@ -36863,6 +36910,8 @@ type GetVpcRoutesRouteArgs struct {
 	NexthopResourceType pulumi.StringInput `pulumi:"nexthopResourceType"`
 	// `region`). The region in which the routes exist.
 	Region pulumi.StringInput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the route
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// List of tags to filter for. routes with these exact tags are listed.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The VPC ID to filter for. routes with a similar VPC ID are listed.
@@ -36969,6 +37018,11 @@ func (o GetVpcRoutesRouteOutput) NexthopResourceType() pulumi.StringOutput {
 // `region`). The region in which the routes exist.
 func (o GetVpcRoutesRouteOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcRoutesRoute) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the route
+func (o GetVpcRoutesRouteOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcRoutesRoute) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // List of tags to filter for. routes with these exact tags are listed.

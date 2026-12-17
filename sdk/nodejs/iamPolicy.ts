@@ -110,6 +110,25 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### Create a policy that denies permissions
+ *
+ * A policy rule can be set to remove the permissions instead of granting them.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as scaleway from "@pulumiverse/scaleway";
+ *
+ * const main = new scaleway.iam.Policy("main", {
+ *     name: "my deny policy",
+ *     noPrincipal: true,
+ *     rules: [{
+ *         organizationId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+ *         permissionSetNames: ["AllProductsFullAccess"],
+ *         deny: true,
+ *     }],
+ * });
+ * ```
+ *
  * ## Import
  *
  * Policies can be imported using the `{id}`, e.g.

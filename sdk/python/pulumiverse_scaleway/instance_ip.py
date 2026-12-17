@@ -98,6 +98,7 @@ class _InstanceIpState:
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  reverse: pulumi.Input[Optional[_builtins.str]] = None,
                  server_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None):
@@ -110,6 +111,7 @@ class _InstanceIpState:
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the IP is associated with.
         :param pulumi.Input[_builtins.str] reverse: The reverse dns attached to this IP
         :param pulumi.Input[_builtins.str] server_id: The server associated with this IP
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IP.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with the IP.
         :param pulumi.Input[_builtins.str] type: The type of the IP (`routed_ipv4`, `routed_ipv6`), more information in [the documentation](https://www.scaleway.com/en/docs/compute/instances/api-cli/using-routed-ips/)
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the IP should be reserved.
@@ -126,6 +128,8 @@ class _InstanceIpState:
             pulumi.set(__self__, "reverse", reverse)
         if server_id is not None:
             pulumi.set(__self__, "server_id", server_id)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if type is not None:
@@ -204,6 +208,18 @@ class _InstanceIpState:
     @server_id.setter
     def server_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "server_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the IP.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -351,6 +367,7 @@ class InstanceIp(pulumi.CustomResource):
             __props__.__dict__["prefix"] = None
             __props__.__dict__["reverse"] = None
             __props__.__dict__["server_id"] = None
+            __props__.__dict__["srn"] = None
         super(InstanceIp, __self__).__init__(
             'scaleway:index/instanceIp:InstanceIp',
             resource_name,
@@ -367,6 +384,7 @@ class InstanceIp(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             reverse: pulumi.Input[Optional[_builtins.str]] = None,
             server_id: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> 'InstanceIp':
@@ -383,6 +401,7 @@ class InstanceIp(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the IP is associated with.
         :param pulumi.Input[_builtins.str] reverse: The reverse dns attached to this IP
         :param pulumi.Input[_builtins.str] server_id: The server associated with this IP
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IP.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with the IP.
         :param pulumi.Input[_builtins.str] type: The type of the IP (`routed_ipv4`, `routed_ipv6`), more information in [the documentation](https://www.scaleway.com/en/docs/compute/instances/api-cli/using-routed-ips/)
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the IP should be reserved.
@@ -397,6 +416,7 @@ class InstanceIp(pulumi.CustomResource):
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["reverse"] = reverse
         __props__.__dict__["server_id"] = server_id
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["tags"] = tags
         __props__.__dict__["type"] = type
         __props__.__dict__["zone"] = zone
@@ -411,6 +431,7 @@ class InstanceIp(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             reverse: pulumi.Input[Optional[_builtins.str]] = None,
             server_id: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -421,6 +442,7 @@ class InstanceIp(pulumi.CustomResource):
         __props__["projectId"] = project_id
         __props__["reverse"] = reverse
         __props__["serverId"] = server_id
+        __props__["srn"] = srn
         __props__["tags"] = tags
         __props__["type"] = type
         __props__["zone"] = zone
@@ -473,6 +495,14 @@ class InstanceIp(pulumi.CustomResource):
         The server associated with this IP
         """
         return pulumi.get(self, "server_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the IP.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

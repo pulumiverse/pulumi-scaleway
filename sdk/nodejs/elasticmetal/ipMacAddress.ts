@@ -115,6 +115,10 @@ export class IpMacAddress extends pulumi.CustomResource {
      */
     declare public readonly flexibleIpIdsToDuplicates: pulumi.Output<string[] | undefined>;
     /**
+     * The Scaleway Resource Name (SRN) of the flexible IP.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The Virtual MAC status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -148,6 +152,7 @@ export class IpMacAddress extends pulumi.CustomResource {
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["flexibleIpId"] = state?.flexibleIpId;
             resourceInputs["flexibleIpIdsToDuplicates"] = state?.flexibleIpIdsToDuplicates;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
             resourceInputs["type"] = state?.type;
             resourceInputs["updatedAt"] = state?.updatedAt;
@@ -166,6 +171,7 @@ export class IpMacAddress extends pulumi.CustomResource {
             resourceInputs["zone"] = args?.zone;
             resourceInputs["address"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
@@ -197,6 +203,10 @@ export interface IpMacAddressState {
      * > **Important:** The flexible IPs need to be attached to the same server for the operation to work.
      */
     flexibleIpIdsToDuplicates?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the flexible IP.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The Virtual MAC status.
      */

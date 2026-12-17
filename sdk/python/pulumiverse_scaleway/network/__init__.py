@@ -24,6 +24,7 @@ from .get_routes import *
 from .get_vpc import *
 from .get_vpcs import *
 from .ingress_rule import *
+from .object_storage_private_access import *
 from .private_network import *
 from .public_gateway import *
 from .public_gateway_dhcp import *

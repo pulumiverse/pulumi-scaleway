@@ -326,6 +326,8 @@ func (o BackendStageFunctionBackendConfigPtrOutput) Region() pulumi.StringPtrOut
 }
 
 type BackendStageLbBackendConfig struct {
+	// The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+	HealthCheckMode *string `pulumi:"healthCheckMode"`
 	// The Load Balancer config.
 	LbConfig *BackendStageLbBackendConfigLbConfig `pulumi:"lbConfig"`
 }
@@ -342,6 +344,8 @@ type BackendStageLbBackendConfigInput interface {
 }
 
 type BackendStageLbBackendConfigArgs struct {
+	// The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+	HealthCheckMode pulumi.StringPtrInput `pulumi:"healthCheckMode"`
 	// The Load Balancer config.
 	LbConfig BackendStageLbBackendConfigLbConfigPtrInput `pulumi:"lbConfig"`
 }
@@ -395,6 +399,11 @@ func (o BackendStageLbBackendConfigOutput) ToBackendStageLbBackendConfigOutput()
 
 func (o BackendStageLbBackendConfigOutput) ToBackendStageLbBackendConfigOutputWithContext(ctx context.Context) BackendStageLbBackendConfigOutput {
 	return o
+}
+
+// The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+func (o BackendStageLbBackendConfigOutput) HealthCheckMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackendStageLbBackendConfig) *string { return v.HealthCheckMode }).(pulumi.StringPtrOutput)
 }
 
 // The Load Balancer config.
@@ -1962,6 +1971,8 @@ func (o GetBackendStageFunctionBackendConfigArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetBackendStageLbBackendConfig struct {
+	// Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`)
+	HealthCheckMode string `pulumi:"healthCheckMode"`
 	// The Load Balancer configuration
 	LbConfigs []GetBackendStageLbBackendConfigLbConfig `pulumi:"lbConfigs"`
 }
@@ -1978,6 +1989,8 @@ type GetBackendStageLbBackendConfigInput interface {
 }
 
 type GetBackendStageLbBackendConfigArgs struct {
+	// Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`)
+	HealthCheckMode pulumi.StringInput `pulumi:"healthCheckMode"`
 	// The Load Balancer configuration
 	LbConfigs GetBackendStageLbBackendConfigLbConfigArrayInput `pulumi:"lbConfigs"`
 }
@@ -2031,6 +2044,11 @@ func (o GetBackendStageLbBackendConfigOutput) ToGetBackendStageLbBackendConfigOu
 
 func (o GetBackendStageLbBackendConfigOutput) ToGetBackendStageLbBackendConfigOutputWithContext(ctx context.Context) GetBackendStageLbBackendConfigOutput {
 	return o
+}
+
+// Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`)
+func (o GetBackendStageLbBackendConfigOutput) HealthCheckMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBackendStageLbBackendConfig) string { return v.HealthCheckMode }).(pulumi.StringOutput)
 }
 
 // The Load Balancer configuration

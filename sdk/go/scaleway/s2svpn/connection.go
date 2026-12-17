@@ -156,7 +156,7 @@ type Connection struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The ID of the customer gateway to attach to the connection.
 	CustomerGatewayId pulumi.StringOutput `pulumi:"customerGatewayId"`
-	// Defines whether route propagation is enabled or not.
+	// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
 	EnableRoutePropagation pulumi.BoolOutput `pulumi:"enableRoutePropagation"`
 	// ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
 	EspCiphers ConnectionEspCipherArrayOutput `pulumi:"espCiphers"`
@@ -174,7 +174,7 @@ type Connection struct {
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
 	// `region`) The region in which the connection should be created.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// Whether route propagation is enabled.
+	// Current route propagation state as reported by the API (read-only mirror of `enableRoutePropagation`).
 	RoutePropagationEnabled pulumi.BoolOutput `pulumi:"routePropagationEnabled"`
 	// The ID of a Secret Manager secret containing the pre-shared key (PSK). **Prefer creating a `secrets.Secret` and `secrets.Version` yourself and passing the ID here**, so Terraform manages the secret's lifecycle.
 	SecretId pulumi.StringOutput `pulumi:"secretId"`
@@ -240,7 +240,7 @@ type connectionState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// The ID of the customer gateway to attach to the connection.
 	CustomerGatewayId *string `pulumi:"customerGatewayId"`
-	// Defines whether route propagation is enabled or not.
+	// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
 	EnableRoutePropagation *bool `pulumi:"enableRoutePropagation"`
 	// ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
 	EspCiphers []ConnectionEspCipher `pulumi:"espCiphers"`
@@ -258,7 +258,7 @@ type connectionState struct {
 	ProjectId *string `pulumi:"projectId"`
 	// `region`) The region in which the connection should be created.
 	Region *string `pulumi:"region"`
-	// Whether route propagation is enabled.
+	// Current route propagation state as reported by the API (read-only mirror of `enableRoutePropagation`).
 	RoutePropagationEnabled *bool `pulumi:"routePropagationEnabled"`
 	// The ID of a Secret Manager secret containing the pre-shared key (PSK). **Prefer creating a `secrets.Secret` and `secrets.Version` yourself and passing the ID here**, so Terraform manages the secret's lifecycle.
 	SecretId *string `pulumi:"secretId"`
@@ -295,7 +295,7 @@ type ConnectionState struct {
 	CreatedAt pulumi.StringPtrInput
 	// The ID of the customer gateway to attach to the connection.
 	CustomerGatewayId pulumi.StringPtrInput
-	// Defines whether route propagation is enabled or not.
+	// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
 	EnableRoutePropagation pulumi.BoolPtrInput
 	// ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
 	EspCiphers ConnectionEspCipherArrayInput
@@ -313,7 +313,7 @@ type ConnectionState struct {
 	ProjectId pulumi.StringPtrInput
 	// `region`) The region in which the connection should be created.
 	Region pulumi.StringPtrInput
-	// Whether route propagation is enabled.
+	// Current route propagation state as reported by the API (read-only mirror of `enableRoutePropagation`).
 	RoutePropagationEnabled pulumi.BoolPtrInput
 	// The ID of a Secret Manager secret containing the pre-shared key (PSK). **Prefer creating a `secrets.Secret` and `secrets.Version` yourself and passing the ID here**, so Terraform manages the secret's lifecycle.
 	SecretId pulumi.StringPtrInput
@@ -350,7 +350,7 @@ type connectionArgs struct {
 	BgpConfigIpv6s []ConnectionBgpConfigIpv6 `pulumi:"bgpConfigIpv6s"`
 	// The ID of the customer gateway to attach to the connection.
 	CustomerGatewayId *string `pulumi:"customerGatewayId"`
-	// Defines whether route propagation is enabled or not.
+	// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
 	EnableRoutePropagation *bool `pulumi:"enableRoutePropagation"`
 	// ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
 	EspCiphers []ConnectionEspCipher `pulumi:"espCiphers"`
@@ -384,7 +384,7 @@ type ConnectionArgs struct {
 	BgpConfigIpv6s ConnectionBgpConfigIpv6ArrayInput
 	// The ID of the customer gateway to attach to the connection.
 	CustomerGatewayId pulumi.StringPtrInput
-	// Defines whether route propagation is enabled or not.
+	// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
 	EnableRoutePropagation pulumi.BoolPtrInput
 	// ESP cipher configuration for Phase 2 (data encryption). See Cipher Config below.
 	EspCiphers ConnectionEspCipherArrayInput
@@ -537,7 +537,7 @@ func (o ConnectionOutput) CustomerGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.CustomerGatewayId }).(pulumi.StringOutput)
 }
 
-// Defines whether route propagation is enabled or not.
+// Defines whether route propagation is enabled or not. Do not set this attribute when managing route propagation with the `scalewayS2sVpnConnectionEnableRoutePropagation` / `scalewayS2sVpnConnectionDisableRoutePropagation` actions, or add it to `lifecycle.ignore_changes`.
 func (o ConnectionOutput) EnableRoutePropagation() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Connection) pulumi.BoolOutput { return v.EnableRoutePropagation }).(pulumi.BoolOutput)
 }
@@ -582,7 +582,7 @@ func (o ConnectionOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// Whether route propagation is enabled.
+// Current route propagation state as reported by the API (read-only mirror of `enableRoutePropagation`).
 func (o ConnectionOutput) RoutePropagationEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Connection) pulumi.BoolOutput { return v.RoutePropagationEnabled }).(pulumi.BoolOutput)
 }

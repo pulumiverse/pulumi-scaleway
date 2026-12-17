@@ -26,7 +26,7 @@ class GetPlacementGroupResult:
     """
     A collection of values returned by getPlacementGroup.
     """
-    def __init__(__self__, id=None, name=None, placement_group_id=None, policy_mode=None, policy_respected=None, policy_type=None, project_id=None, srn=None, tags=None, zone=None):
+    def __init__(__self__, id=None, name=None, placement_group_id=None, policy_respected=None, policy_type=None, project_id=None, srn=None, tags=None, zone=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -36,9 +36,6 @@ class GetPlacementGroupResult:
         if placement_group_id and not isinstance(placement_group_id, str):
             raise TypeError("Expected argument 'placement_group_id' to be a str")
         pulumi.set(__self__, "placement_group_id", placement_group_id)
-        if policy_mode and not isinstance(policy_mode, str):
-            raise TypeError("Expected argument 'policy_mode' to be a str")
-        pulumi.set(__self__, "policy_mode", policy_mode)
         if policy_respected and not isinstance(policy_respected, bool):
             raise TypeError("Expected argument 'policy_respected' to be a bool")
         pulumi.set(__self__, "policy_respected", policy_respected)
@@ -75,14 +72,6 @@ class GetPlacementGroupResult:
     @pulumi.getter(name="placementGroupId")
     def placement_group_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "placement_group_id")
-
-    @_builtins.property
-    @pulumi.getter(name="policyMode")
-    def policy_mode(self) -> _builtins.str:
-        """
-        The [policy mode](https://developers.scaleway.com/en/products/instance/api/#placement-groups-d8f653) of the placement group.
-        """
-        return pulumi.get(self, "policy_mode")
 
     @_builtins.property
     @pulumi.getter(name="policyRespected")
@@ -136,7 +125,6 @@ class AwaitableGetPlacementGroupResult(GetPlacementGroupResult):
             id=self.id,
             name=self.name,
             placement_group_id=self.placement_group_id,
-            policy_mode=self.policy_mode,
             policy_respected=self.policy_respected,
             policy_type=self.policy_type,
             project_id=self.project_id,
@@ -171,7 +159,6 @@ def get_placement_group(name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         placement_group_id=pulumi.get(__ret__, 'placement_group_id'),
-        policy_mode=pulumi.get(__ret__, 'policy_mode'),
         policy_respected=pulumi.get(__ret__, 'policy_respected'),
         policy_type=pulumi.get(__ret__, 'policy_type'),
         project_id=pulumi.get(__ret__, 'project_id'),
@@ -203,7 +190,6 @@ def get_placement_group_output(name: pulumi.Input[Optional[Optional[_builtins.st
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         placement_group_id=pulumi.get(__response__, 'placement_group_id'),
-        policy_mode=pulumi.get(__response__, 'policy_mode'),
         policy_respected=pulumi.get(__response__, 'policy_respected'),
         policy_type=pulumi.get(__response__, 'policy_type'),
         project_id=pulumi.get(__response__, 'project_id'),

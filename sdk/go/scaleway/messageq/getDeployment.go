@@ -90,6 +90,8 @@ type LookupDeploymentResult struct {
 	// Project ID the deployment belongs to.
 	ProjectId string `pulumi:"projectId"`
 	Region    string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the deployment.
+	Srn string `pulumi:"srn"`
 	// Status of the deployment.
 	Status string `pulumi:"status"`
 	// Tags of the deployment.
@@ -179,6 +181,11 @@ func (o LookupDeploymentResultOutput) ProjectId() pulumi.StringOutput {
 
 func (o LookupDeploymentResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDeploymentResult) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the deployment.
+func (o LookupDeploymentResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDeploymentResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Status of the deployment.

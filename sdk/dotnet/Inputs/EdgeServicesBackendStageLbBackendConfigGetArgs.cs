@@ -14,6 +14,12 @@ namespace Pulumiverse.Scaleway.Inputs
     public sealed class EdgeServicesBackendStageLbBackendConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `Tcp` (default, establishes a TCP connection) and `Http` (sends an HTTP request).
+        /// </summary>
+        [Input("healthCheckMode")]
+        public Input<string>? HealthCheckMode { get; set; }
+
+        /// <summary>
         /// The Load Balancer config.
         /// </summary>
         [Input("lbConfig")]

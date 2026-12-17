@@ -655,6 +655,8 @@ type GetIpsIp struct {
 	Region string `pulumi:"region"`
 	// Filter for a resource attached to the IP, using resource ID, type or name.
 	Resources []GetIpsIpResource `pulumi:"resources"`
+	// The Scaleway Resource Name (SRN) of the IP
+	Srn string `pulumi:"srn"`
 	// The IP tags to filter for.
 	Tags []string `pulumi:"tags"`
 	// The date and time of the last update of the IP.
@@ -687,6 +689,8 @@ type GetIpsIpArgs struct {
 	Region pulumi.StringInput `pulumi:"region"`
 	// Filter for a resource attached to the IP, using resource ID, type or name.
 	Resources GetIpsIpResourceArrayInput `pulumi:"resources"`
+	// The Scaleway Resource Name (SRN) of the IP
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The IP tags to filter for.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The date and time of the last update of the IP.
@@ -774,6 +778,11 @@ func (o GetIpsIpOutput) Region() pulumi.StringOutput {
 // Filter for a resource attached to the IP, using resource ID, type or name.
 func (o GetIpsIpOutput) Resources() GetIpsIpResourceArrayOutput {
 	return o.ApplyT(func(v GetIpsIp) []GetIpsIpResource { return v.Resources }).(GetIpsIpResourceArrayOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IP
+func (o GetIpsIpOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIpsIp) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The IP tags to filter for.

@@ -69,7 +69,7 @@ namespace Pulumiverse.Scaleway.Databases
     ///         NodeType = "DB-DEV-M",
     ///         CloneFrom = source.Id,
     ///         VolumeType = "lssd",
-    ///         LoadBalancer = new() { },
+    ///         PublicExposition = true,
     ///     });
     /// 
     /// });
@@ -207,13 +207,13 @@ namespace Pulumiverse.Scaleway.Databases
         /// 
         /// &gt; **Note** `CloneInstance` only accepts `Name` and optional `NodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
         /// 
-        /// &gt; **Note** Same-apply overrides after clone: set `IsHaCluster` or `DisableBackup` explicitly to change HA/backups; `Tags`, `Settings`, `LogsPolicy`, and endpoints (`LoadBalancer` / `PrivateNetwork`) are also applied during Create. If you omit `IsHaCluster` / `DisableBackup`, the source values are kept.
+        /// &gt; **Note** Same-apply overrides after clone: set `IsHaCluster` or `DisableBackup` explicitly to change HA/backups; `Tags`, `Settings`, `LogsPolicy`, and endpoints (`PublicExposition` / `PrivateNetwork`) are also applied during Create. If you omit `IsHaCluster` / `DisableBackup`, the source values are kept.
         /// 
         /// &gt; **Note** Not applied during clone Create: `VolumeType` (schema default `Lssd` — set it to match a non-`Lssd` source), `VolumeSizeInGb`, and `ProjectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
         /// 
         /// &gt; **Note** When cloning from Local Storage (`Lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
         /// 
-        /// &gt; **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `LoadBalancer {}` block, or omit the block to remove it (same behaviour as `SnapshotId`).
+        /// &gt; **Note** Clone and snapshot restore initially provision a public endpoint. `PublicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         /// </summary>
         [Output("cloneFrom")]
         public Output<string?> CloneFrom { get; private set; } = null!;
@@ -229,18 +229,6 @@ namespace Pulumiverse.Scaleway.Databases
         /// </summary>
         [Output("encryptionAtRest")]
         public Output<bool?> EncryptionAtRest { get; private set; } = null!;
-
-        /// <summary>
-        /// (Deprecated) The IP of the Database Instance. Please use the PrivateNetwork or the LoadBalancer attribute.
-        /// </summary>
-        [Output("endpointIp")]
-        public Output<string> EndpointIp { get; private set; } = null!;
-
-        /// <summary>
-        /// (Deprecated) The port of the Database Instance. Please use the PrivateNetwork or the LoadBalancer attribute.
-        /// </summary>
-        [Output("endpointPort")]
-        public Output<int> EndpointPort { get; private set; } = null!;
 
         /// <summary>
         /// Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
@@ -348,6 +336,18 @@ namespace Pulumiverse.Scaleway.Databases
         /// </summary>
         [Output("projectId")]
         public Output<string> ProjectId { get; private set; } = null!;
+
+        /// <summary>
+        /// Map describing the public endpoint of the Database Instance. Empty when `PublicExposition` is `False`.
+        /// </summary>
+        [Output("publicEndpoint")]
+        public Output<ImmutableDictionary<string, string>> PublicEndpoint { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to expose the instance publicly. Defaults to false when a PrivateNetwork block is configured and true otherwise, or when a LoadBalancer block is configured.
+        /// </summary>
+        [Output("publicExposition")]
+        public Output<bool> PublicExposition { get; private set; } = null!;
 
         /// <summary>
         /// List of read replicas of the Database Instance.
@@ -489,13 +489,13 @@ namespace Pulumiverse.Scaleway.Databases
         /// 
         /// &gt; **Note** `CloneInstance` only accepts `Name` and optional `NodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
         /// 
-        /// &gt; **Note** Same-apply overrides after clone: set `IsHaCluster` or `DisableBackup` explicitly to change HA/backups; `Tags`, `Settings`, `LogsPolicy`, and endpoints (`LoadBalancer` / `PrivateNetwork`) are also applied during Create. If you omit `IsHaCluster` / `DisableBackup`, the source values are kept.
+        /// &gt; **Note** Same-apply overrides after clone: set `IsHaCluster` or `DisableBackup` explicitly to change HA/backups; `Tags`, `Settings`, `LogsPolicy`, and endpoints (`PublicExposition` / `PrivateNetwork`) are also applied during Create. If you omit `IsHaCluster` / `DisableBackup`, the source values are kept.
         /// 
         /// &gt; **Note** Not applied during clone Create: `VolumeType` (schema default `Lssd` — set it to match a non-`Lssd` source), `VolumeSizeInGb`, and `ProjectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
         /// 
         /// &gt; **Note** When cloning from Local Storage (`Lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
         /// 
-        /// &gt; **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `LoadBalancer {}` block, or omit the block to remove it (same behaviour as `SnapshotId`).
+        /// &gt; **Note** Clone and snapshot restore initially provision a public endpoint. `PublicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         /// </summary>
         [Input("cloneFrom")]
         public Input<string>? CloneFrom { get; set; }
@@ -640,6 +640,12 @@ namespace Pulumiverse.Scaleway.Databases
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
+        /// Whether to expose the instance publicly. Defaults to false when a PrivateNetwork block is configured and true otherwise, or when a LoadBalancer block is configured.
+        /// </summary>
+        [Input("publicExposition")]
+        public Input<bool>? PublicExposition { get; set; }
+
+        /// <summary>
         /// `Region`) The region
         /// in which the Database Instance should be created.
         /// </summary>
@@ -737,13 +743,13 @@ namespace Pulumiverse.Scaleway.Databases
         /// 
         /// &gt; **Note** `CloneInstance` only accepts `Name` and optional `NodeType`. Everything else is inherited from the source. We do not `ConflictsWith` inherited attributes so you can still override some of them in the same apply.
         /// 
-        /// &gt; **Note** Same-apply overrides after clone: set `IsHaCluster` or `DisableBackup` explicitly to change HA/backups; `Tags`, `Settings`, `LogsPolicy`, and endpoints (`LoadBalancer` / `PrivateNetwork`) are also applied during Create. If you omit `IsHaCluster` / `DisableBackup`, the source values are kept.
+        /// &gt; **Note** Same-apply overrides after clone: set `IsHaCluster` or `DisableBackup` explicitly to change HA/backups; `Tags`, `Settings`, `LogsPolicy`, and endpoints (`PublicExposition` / `PrivateNetwork`) are also applied during Create. If you omit `IsHaCluster` / `DisableBackup`, the source values are kept.
         /// 
         /// &gt; **Note** Not applied during clone Create: `VolumeType` (schema default `Lssd` — set it to match a non-`Lssd` source), `VolumeSizeInGb`, and `ProjectId` (clone stays in the source project). Align these with the source or expect a follow-up plan/Update.
         /// 
         /// &gt; **Note** When cloning from Local Storage (`Lssd`) to a Block Storage node type, change the volume type on the source first. See [How to clone a Database Instance](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/clone-a-database-instance/).
         /// 
-        /// &gt; **Note** `CloneInstance` always provisions a public load-balancer endpoint. Keep it with an empty `LoadBalancer {}` block, or omit the block to remove it (same behaviour as `SnapshotId`).
+        /// &gt; **Note** Clone and snapshot restore initially provision a public endpoint. `PublicExposition` controls whether it is kept; its default depends on the configured endpoints as described below.
         /// </summary>
         [Input("cloneFrom")]
         public Input<string>? CloneFrom { get; set; }
@@ -759,18 +765,6 @@ namespace Pulumiverse.Scaleway.Databases
         /// </summary>
         [Input("encryptionAtRest")]
         public Input<bool>? EncryptionAtRest { get; set; }
-
-        /// <summary>
-        /// (Deprecated) The IP of the Database Instance. Please use the PrivateNetwork or the LoadBalancer attribute.
-        /// </summary>
-        [Input("endpointIp")]
-        public Input<string>? EndpointIp { get; set; }
-
-        /// <summary>
-        /// (Deprecated) The port of the Database Instance. Please use the PrivateNetwork or the LoadBalancer attribute.
-        /// </summary>
-        [Input("endpointPort")]
-        public Input<int>? EndpointPort { get; set; }
 
         /// <summary>
         /// Database Instance's engine version name (e.g. `PostgreSQL-16`, `MySQL-8`).
@@ -916,6 +910,24 @@ namespace Pulumiverse.Scaleway.Databases
         /// </summary>
         [Input("projectId")]
         public Input<string>? ProjectId { get; set; }
+
+        [Input("publicEndpoint")]
+        private InputMap<string>? _publicEndpoint;
+
+        /// <summary>
+        /// Map describing the public endpoint of the Database Instance. Empty when `PublicExposition` is `False`.
+        /// </summary>
+        public InputMap<string> PublicEndpoint
+        {
+            get => _publicEndpoint ?? (_publicEndpoint = new InputMap<string>());
+            set => _publicEndpoint = value;
+        }
+
+        /// <summary>
+        /// Whether to expose the instance publicly. Defaults to false when a PrivateNetwork block is configured and true otherwise, or when a LoadBalancer block is configured.
+        /// </summary>
+        [Input("publicExposition")]
+        public Input<bool>? PublicExposition { get; set; }
 
         [Input("readReplicas")]
         private InputList<Inputs.InstanceReadReplicaGetArgs>? _readReplicas;

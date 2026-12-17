@@ -300,6 +300,7 @@ class _DefinitionState:
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  retry_policy: pulumi.Input[Optional['DefinitionRetryPolicyArgs']] = None,
                  secret_references: pulumi.Input[Optional[Sequence[pulumi.Input['DefinitionSecretReferenceArgs']]]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  startup_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  timeout: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -319,6 +320,7 @@ class _DefinitionState:
         :param pulumi.Input[_builtins.str] region: `region`) The region of the Job.
         :param pulumi.Input['DefinitionRetryPolicyArgs'] retry_policy: Defines a retry policy for the job.
         :param pulumi.Input[Sequence[pulumi.Input['DefinitionSecretReferenceArgs']]] secret_references: A reference to a secret stored in Secret Manager.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the job definition
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] startup_commands: The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.
         :param pulumi.Input[_builtins.str] timeout: The job run timeout, in Go Time format (ex: `2h30m25s`)
         """
@@ -353,6 +355,8 @@ class _DefinitionState:
             pulumi.set(__self__, "retry_policy", retry_policy)
         if secret_references is not None:
             pulumi.set(__self__, "secret_references", secret_references)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if startup_commands is not None:
             pulumi.set(__self__, "startup_commands", startup_commands)
         if timeout is not None:
@@ -526,6 +530,18 @@ class _DefinitionState:
     @secret_references.setter
     def secret_references(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DefinitionSecretReferenceArgs']]]]):
         pulumi.set(self, "secret_references", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the job definition
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter(name="startupCommands")
@@ -796,6 +812,7 @@ class Definition(pulumi.CustomResource):
             __props__.__dict__["secret_references"] = secret_references
             __props__.__dict__["startup_commands"] = startup_commands
             __props__.__dict__["timeout"] = timeout
+            __props__.__dict__["srn"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/jobDefinition:JobDefinition")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(Definition, __self__).__init__(
@@ -822,6 +839,7 @@ class Definition(pulumi.CustomResource):
             region: pulumi.Input[Optional[_builtins.str]] = None,
             retry_policy: pulumi.Input[Optional[Union['DefinitionRetryPolicyArgs', 'DefinitionRetryPolicyArgsDict', 'outputs.DefinitionRetryPolicy']]] = None,
             secret_references: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DefinitionSecretReferenceArgs', 'DefinitionSecretReferenceArgsDict', 'outputs.DefinitionSecretReference']]]]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             startup_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             timeout: pulumi.Input[Optional[_builtins.str]] = None) -> 'Definition':
         """
@@ -845,6 +863,7 @@ class Definition(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: `region`) The region of the Job.
         :param pulumi.Input[Union['DefinitionRetryPolicyArgs', 'DefinitionRetryPolicyArgsDict', 'outputs.DefinitionRetryPolicy']] retry_policy: Defines a retry policy for the job.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DefinitionSecretReferenceArgs', 'DefinitionSecretReferenceArgsDict', 'outputs.DefinitionSecretReference']]]] secret_references: A reference to a secret stored in Secret Manager.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the job definition
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] startup_commands: The command (main executable or entrypoint script) that will be run in the container (in list of string format). Overrides the default command defined in the job image.
         :param pulumi.Input[_builtins.str] timeout: The job run timeout, in Go Time format (ex: `2h30m25s`)
         """
@@ -866,6 +885,7 @@ class Definition(pulumi.CustomResource):
         __props__.__dict__["region"] = region
         __props__.__dict__["retry_policy"] = retry_policy
         __props__.__dict__["secret_references"] = secret_references
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["startup_commands"] = startup_commands
         __props__.__dict__["timeout"] = timeout
         return Definition(resource_name, opts=opts, __props__=__props__)
@@ -887,6 +907,7 @@ class Definition(pulumi.CustomResource):
             region: pulumi.Input[Optional[_builtins.str]] = None,
             retry_policy: pulumi.Input[Optional[Union['DefinitionRetryPolicyArgs', 'DefinitionRetryPolicyArgsDict', 'outputs.DefinitionRetryPolicy']]] = None,
             secret_references: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DefinitionSecretReferenceArgs', 'DefinitionSecretReferenceArgsDict', 'outputs.DefinitionSecretReference']]]]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             startup_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             timeout: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -904,6 +925,7 @@ class Definition(pulumi.CustomResource):
         __props__["region"] = region
         __props__["retryPolicy"] = retry_policy
         __props__["secretReferences"] = secret_references
+        __props__["srn"] = srn
         __props__["startupCommands"] = startup_commands
         __props__["timeout"] = timeout
         return pulumi.runtime.exists_resource(None, 'scaleway:job/definition:Definition', id, __props__, opts or pulumi.ResourceOptions())
@@ -1020,6 +1042,14 @@ class Definition(pulumi.CustomResource):
         A reference to a secret stored in Secret Manager.
         """
         return pulumi.get(self, "secret_references")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the job definition
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="startupCommands")

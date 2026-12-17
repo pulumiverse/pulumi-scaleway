@@ -76,18 +76,22 @@ class _PublicGatewayIpReverseDnsState:
     def __init__(__self__, *,
                  gateway_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  reverse: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering PublicGatewayIpReverseDns resources.
 
         :param pulumi.Input[_builtins.str] gateway_ip_id: The Public Gateway IP ID
         :param pulumi.Input[_builtins.str] reverse: The reverse domain name for this IP address
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IP
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the IP should be reserved.
         """
         if gateway_ip_id is not None:
             pulumi.set(__self__, "gateway_ip_id", gateway_ip_id)
         if reverse is not None:
             pulumi.set(__self__, "reverse", reverse)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if zone is not None:
             pulumi.set(__self__, "zone", zone)
 
@@ -114,6 +118,18 @@ class _PublicGatewayIpReverseDnsState:
     @reverse.setter
     def reverse(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "reverse", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the IP
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -248,6 +264,7 @@ class PublicGatewayIpReverseDns(pulumi.CustomResource):
                 raise TypeError("Missing required property 'reverse'")
             __props__.__dict__["reverse"] = reverse
             __props__.__dict__["zone"] = zone
+            __props__.__dict__["srn"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/vpcPublicGatewayIpReverseDns:VpcPublicGatewayIpReverseDns")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(PublicGatewayIpReverseDns, __self__).__init__(
@@ -262,6 +279,7 @@ class PublicGatewayIpReverseDns(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             gateway_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
             reverse: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> 'PublicGatewayIpReverseDns':
         """
         Get an existing PublicGatewayIpReverseDns resource's state with the given name, id, and optional extra
@@ -272,6 +290,7 @@ class PublicGatewayIpReverseDns(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] gateway_ip_id: The Public Gateway IP ID
         :param pulumi.Input[_builtins.str] reverse: The reverse domain name for this IP address
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IP
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the IP should be reserved.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -280,6 +299,7 @@ class PublicGatewayIpReverseDns(pulumi.CustomResource):
 
         __props__.__dict__["gateway_ip_id"] = gateway_ip_id
         __props__.__dict__["reverse"] = reverse
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["zone"] = zone
         return PublicGatewayIpReverseDns(resource_name, opts=opts, __props__=__props__)
 
@@ -288,10 +308,12 @@ class PublicGatewayIpReverseDns(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             gateway_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
             reverse: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["gatewayIpId"] = gateway_ip_id
         __props__["reverse"] = reverse
+        __props__["srn"] = srn
         __props__["zone"] = zone
         return pulumi.runtime.exists_resource(None, 'scaleway:network/publicGatewayIpReverseDns:PublicGatewayIpReverseDns', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -310,6 +332,14 @@ class PublicGatewayIpReverseDns(pulumi.CustomResource):
         The reverse domain name for this IP address
         """
         return pulumi.get(self, "reverse")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the IP
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

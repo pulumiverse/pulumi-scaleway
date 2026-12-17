@@ -97,6 +97,12 @@ namespace Pulumiverse.Scaleway.Messageq
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
 
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the user.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a User resource with the given unique name, arguments, and options.
@@ -270,6 +276,12 @@ namespace Pulumiverse.Scaleway.Messageq
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the user.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         public UserState()
         {

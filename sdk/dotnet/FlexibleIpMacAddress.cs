@@ -126,6 +126,12 @@ namespace Pulumiverse.Scaleway
         public Output<ImmutableArray<string>> FlexibleIpIdsToDuplicates { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the flexible IP.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The Virtual MAC status.
         /// </summary>
         [Output("status")]
@@ -265,6 +271,12 @@ namespace Pulumiverse.Scaleway
             get => _flexibleIpIdsToDuplicates ?? (_flexibleIpIdsToDuplicates = new InputList<string>());
             set => _flexibleIpIdsToDuplicates = value;
         }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the flexible IP.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The Virtual MAC status.

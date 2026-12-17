@@ -127,6 +127,10 @@ namespace Pulumiverse.Scaleway
         /// </summary>
         public readonly string Reverse;
         public readonly string ServerId;
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IP.
+        /// </summary>
+        public readonly string Srn;
         public readonly ImmutableArray<string> Tags;
         /// <summary>
         /// The type of the IP
@@ -150,6 +154,8 @@ namespace Pulumiverse.Scaleway
 
             string serverId,
 
+            string srn,
+
             ImmutableArray<string> tags,
 
             string type,
@@ -163,6 +169,7 @@ namespace Pulumiverse.Scaleway
             ProjectId = projectId;
             Reverse = reverse;
             ServerId = serverId;
+            Srn = srn;
             Tags = tags;
             Type = type;
             Zone = zone;

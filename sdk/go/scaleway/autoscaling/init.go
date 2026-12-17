@@ -23,12 +23,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "scaleway:autoscaling/group:Group":
 		r = &Group{}
-	case "scaleway:autoscaling/instanceGroup:InstanceGroup":
-		r = &InstanceGroup{}
-	case "scaleway:autoscaling/instancePolicy:InstancePolicy":
-		r = &InstancePolicy{}
-	case "scaleway:autoscaling/instanceTemplate:InstanceTemplate":
-		r = &InstanceTemplate{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -45,21 +39,6 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"scaleway",
 		"autoscaling/group",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"scaleway",
-		"autoscaling/instanceGroup",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"scaleway",
-		"autoscaling/instancePolicy",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"scaleway",
-		"autoscaling/instanceTemplate",
 		&module{version},
 	)
 }

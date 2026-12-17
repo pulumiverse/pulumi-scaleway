@@ -132,6 +132,8 @@ type FlexibleIpMacAddress struct {
 	// The IDs of the flexible IPs on which to duplicate the virtual MAC.
 	// > **Important:** The flexible IPs need to be attached to the same server for the operation to work.
 	FlexibleIpIdsToDuplicates pulumi.StringArrayOutput `pulumi:"flexibleIpIdsToDuplicates"`
+	// The Scaleway Resource Name (SRN) of the flexible IP.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The Virtual MAC status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The type of the virtual MAC.
@@ -187,6 +189,8 @@ type flexibleIpMacAddressState struct {
 	// The IDs of the flexible IPs on which to duplicate the virtual MAC.
 	// > **Important:** The flexible IPs need to be attached to the same server for the operation to work.
 	FlexibleIpIdsToDuplicates []string `pulumi:"flexibleIpIdsToDuplicates"`
+	// The Scaleway Resource Name (SRN) of the flexible IP.
+	Srn *string `pulumi:"srn"`
 	// The Virtual MAC status.
 	Status *string `pulumi:"status"`
 	// The type of the virtual MAC.
@@ -207,6 +211,8 @@ type FlexibleIpMacAddressState struct {
 	// The IDs of the flexible IPs on which to duplicate the virtual MAC.
 	// > **Important:** The flexible IPs need to be attached to the same server for the operation to work.
 	FlexibleIpIdsToDuplicates pulumi.StringArrayInput
+	// The Scaleway Resource Name (SRN) of the flexible IP.
+	Srn pulumi.StringPtrInput
 	// The Virtual MAC status.
 	Status pulumi.StringPtrInput
 	// The type of the virtual MAC.
@@ -358,6 +364,11 @@ func (o FlexibleIpMacAddressOutput) FlexibleIpId() pulumi.StringOutput {
 // > **Important:** The flexible IPs need to be attached to the same server for the operation to work.
 func (o FlexibleIpMacAddressOutput) FlexibleIpIdsToDuplicates() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FlexibleIpMacAddress) pulumi.StringArrayOutput { return v.FlexibleIpIdsToDuplicates }).(pulumi.StringArrayOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the flexible IP.
+func (o FlexibleIpMacAddressOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *FlexibleIpMacAddress) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The Virtual MAC status.

@@ -164,6 +164,10 @@ namespace Pulumiverse.Scaleway.Messageq
         public readonly string Name;
         public readonly string Region;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the version.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The MessageQ version string.
         /// </summary>
         public readonly string Version;
@@ -182,6 +186,8 @@ namespace Pulumiverse.Scaleway.Messageq
 
             string region,
 
+            string srn,
+
             string version)
         {
             Beta = beta;
@@ -190,6 +196,7 @@ namespace Pulumiverse.Scaleway.Messageq
             Id = id;
             Name = name;
             Region = region;
+            Srn = srn;
             Version = version;
         }
     }

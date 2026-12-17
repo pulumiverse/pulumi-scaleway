@@ -16,6 +16,10 @@ namespace Pulumiverse.Scaleway.Iam.Outputs
     {
         /// <summary>
         /// The condition of the rule.
+        /// </summary>
+        public readonly string? Condition;
+        /// <summary>
+        /// Select whether the rule should remove the permissions instead of granting them. Defaults to `False`.
         /// 
         /// **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
         /// 
@@ -23,7 +27,7 @@ namespace Pulumiverse.Scaleway.Iam.Outputs
         /// scw iam permission-set list
         /// ```
         /// </summary>
-        public readonly string? Condition;
+        public readonly bool? Deny;
         /// <summary>
         /// ID of organization scoped to the rule, this can be used to create a rule for all projects in an organization.
         /// </summary>
@@ -43,6 +47,8 @@ namespace Pulumiverse.Scaleway.Iam.Outputs
         private PolicyRule(
             string? condition,
 
+            bool? deny,
+
             string? organizationId,
 
             ImmutableArray<string> permissionSetNames,
@@ -50,6 +56,7 @@ namespace Pulumiverse.Scaleway.Iam.Outputs
             ImmutableArray<string> projectIds)
         {
             Condition = condition;
+            Deny = deny;
             OrganizationId = organizationId;
             PermissionSetNames = permissionSetNames;
             ProjectIds = projectIds;

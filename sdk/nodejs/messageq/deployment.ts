@@ -185,6 +185,10 @@ export class Deployment extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the deployment.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The status of the deployment (e.g., "ready", "creating", "upgrading").
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -233,6 +237,7 @@ export class Deployment extends pulumi.CustomResource {
             resourceInputs["privateNetwork"] = state?.privateNetwork;
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["region"] = state?.region;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["updatedAt"] = state?.updatedAt;
@@ -265,6 +270,7 @@ export class Deployment extends pulumi.CustomResource {
             resourceInputs["volume"] = args?.volume;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["endpoints"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
@@ -328,6 +334,10 @@ export interface DeploymentState {
      * `region`) The region in which the deployment should be created. Currently only `fr-par` is supported.
      */
     region?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the deployment.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The status of the deployment (e.g., "ready", "creating", "upgrading").
      */

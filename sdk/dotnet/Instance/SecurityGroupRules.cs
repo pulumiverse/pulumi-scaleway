@@ -182,6 +182,12 @@ namespace Pulumiverse.Scaleway.Instance
         [Output("securityGroupId")]
         public Output<string> SecurityGroupId { get; private set; } = null!;
 
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the security group.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a SecurityGroupRules resource with the given unique name, arguments, and options.
@@ -300,6 +306,12 @@ namespace Pulumiverse.Scaleway.Instance
         /// </summary>
         [Input("securityGroupId")]
         public Input<string>? SecurityGroupId { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the security group.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         public SecurityGroupRulesState()
         {

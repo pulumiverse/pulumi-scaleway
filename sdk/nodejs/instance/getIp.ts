@@ -68,6 +68,10 @@ export interface GetIpResult {
      */
     readonly reverse: string;
     readonly serverId: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the IP.
+     */
+    readonly srn: string;
     readonly tags: string[];
     /**
      * The type of the IP

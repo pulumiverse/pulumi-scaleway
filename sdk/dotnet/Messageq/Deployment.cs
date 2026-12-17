@@ -207,6 +207,12 @@ namespace Pulumiverse.Scaleway.Messageq
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the deployment.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The status of the deployment (e.g., "ready", "creating", "upgrading").
         /// </summary>
         [Output("status")]
@@ -507,6 +513,12 @@ namespace Pulumiverse.Scaleway.Messageq
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the deployment.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The status of the deployment (e.g., "ready", "creating", "upgrading").

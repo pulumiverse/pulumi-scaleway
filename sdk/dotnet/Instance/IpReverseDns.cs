@@ -70,6 +70,12 @@ namespace Pulumiverse.Scaleway.Instance
         public Output<string> Reverse { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IP.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// `Zone`) The zone in which the IP should be reserved.
         /// </summary>
         [Output("zone")]
@@ -163,6 +169,12 @@ namespace Pulumiverse.Scaleway.Instance
         /// </summary>
         [Input("reverse")]
         public Input<string>? Reverse { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IP.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// `Zone`) The zone in which the IP should be reserved.

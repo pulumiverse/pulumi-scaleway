@@ -230,6 +230,10 @@ namespace Pulumiverse.Scaleway.Messageq
         public readonly string ProjectId;
         public readonly string Region;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the deployment.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// Status of the deployment.
         /// </summary>
         public readonly string Status;
@@ -270,6 +274,8 @@ namespace Pulumiverse.Scaleway.Messageq
 
             string region,
 
+            string srn,
+
             string status,
 
             ImmutableArray<string> tags,
@@ -289,6 +295,7 @@ namespace Pulumiverse.Scaleway.Messageq
             NodeType = nodeType;
             ProjectId = projectId;
             Region = region;
+            Srn = srn;
             Status = status;
             Tags = tags;
             UpdatedAt = updatedAt;

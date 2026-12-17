@@ -33,7 +33,6 @@ namespace Pulumiverse.Scaleway.Kubernetes
     ///     {
     ///         Name = "pool-placement-group",
     ///         PolicyType = "max_availability",
-    ///         PolicyMode = "optional",
     ///         Zone = "nl-ams-1",
     ///     });
     /// 

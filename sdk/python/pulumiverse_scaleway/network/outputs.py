@@ -867,6 +867,7 @@ class GetRoutesRouteResult(dict):
                  nexthop_resource_id: _builtins.str,
                  nexthop_resource_type: _builtins.str,
                  region: _builtins.str,
+                 srn: _builtins.str,
                  tags: Sequence[_builtins.str],
                  vpc_id: _builtins.str):
         """
@@ -881,6 +882,7 @@ class GetRoutesRouteResult(dict):
         :param _builtins.str nexthop_resource_id: The next hop resource ID to filter for. routes with a similar next hop resource ID are listed.
         :param _builtins.str nexthop_resource_type: The next hop resource type to filter for. routes with a similar next hop resource type are listed.
         :param _builtins.str region: `region`). The region in which the routes exist.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the route
         :param Sequence[_builtins.str] tags: List of tags to filter for. routes with these exact tags are listed.
         :param _builtins.str vpc_id: The VPC ID to filter for. routes with a similar VPC ID are listed.
         """
@@ -894,6 +896,7 @@ class GetRoutesRouteResult(dict):
         pulumi.set(__self__, "nexthop_resource_id", nexthop_resource_id)
         pulumi.set(__self__, "nexthop_resource_type", nexthop_resource_type)
         pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "vpc_id", vpc_id)
 
@@ -977,6 +980,14 @@ class GetRoutesRouteResult(dict):
         `region`). The region in which the routes exist.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the route
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

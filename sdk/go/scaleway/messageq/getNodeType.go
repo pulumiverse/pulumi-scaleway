@@ -74,6 +74,8 @@ type GetNodeTypeResult struct {
 	MemorySizeInGb int    `pulumi:"memorySizeInGb"`
 	Name           string `pulumi:"name"`
 	Region         string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the node type.
+	Srn string `pulumi:"srn"`
 	// Stock status of the node type.
 	StockStatus string `pulumi:"stockStatus"`
 	// Number of vCPUs available.
@@ -153,6 +155,11 @@ func (o GetNodeTypeResultOutput) Name() pulumi.StringOutput {
 
 func (o GetNodeTypeResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNodeTypeResult) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the node type.
+func (o GetNodeTypeResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNodeTypeResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Stock status of the node type.

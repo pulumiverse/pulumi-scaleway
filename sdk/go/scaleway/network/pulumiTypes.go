@@ -1547,6 +1547,8 @@ type GetRoutesRoute struct {
 	NexthopResourceType string `pulumi:"nexthopResourceType"`
 	// `region`). The region in which the routes exist.
 	Region string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the route
+	Srn string `pulumi:"srn"`
 	// List of tags to filter for. routes with these exact tags are listed.
 	Tags []string `pulumi:"tags"`
 	// The VPC ID to filter for. routes with a similar VPC ID are listed.
@@ -1586,6 +1588,8 @@ type GetRoutesRouteArgs struct {
 	NexthopResourceType pulumi.StringInput `pulumi:"nexthopResourceType"`
 	// `region`). The region in which the routes exist.
 	Region pulumi.StringInput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the route
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// List of tags to filter for. routes with these exact tags are listed.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The VPC ID to filter for. routes with a similar VPC ID are listed.
@@ -1692,6 +1696,11 @@ func (o GetRoutesRouteOutput) NexthopResourceType() pulumi.StringOutput {
 // `region`). The region in which the routes exist.
 func (o GetRoutesRouteOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the route
+func (o GetRoutesRouteOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRoutesRoute) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // List of tags to filter for. routes with these exact tags are listed.

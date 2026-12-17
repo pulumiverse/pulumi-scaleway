@@ -2846,7 +2846,9 @@ class EdgeServicesBackendStageLbBackendConfig(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "lbConfig":
+        if key == "healthCheckMode":
+            suggest = "health_check_mode"
+        elif key == "lbConfig":
             suggest = "lb_config"
 
         if suggest:
@@ -2861,12 +2863,24 @@ class EdgeServicesBackendStageLbBackendConfig(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 health_check_mode: Optional[_builtins.str] = None,
                  lb_config: Optional['outputs.EdgeServicesBackendStageLbBackendConfigLbConfig'] = None):
         """
+        :param _builtins.str health_check_mode: The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
         :param 'EdgeServicesBackendStageLbBackendConfigLbConfigArgs' lb_config: The Load Balancer config.
         """
+        if health_check_mode is not None:
+            pulumi.set(__self__, "health_check_mode", health_check_mode)
         if lb_config is not None:
             pulumi.set(__self__, "lb_config", lb_config)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckMode")
+    def health_check_mode(self) -> Optional[_builtins.str]:
+        """
+        The health check mode used to probe the Load Balancer to determine whether it is reachable. Possible values are `tcp` (default, establishes a TCP connection) and `http` (sends an HTTP request).
+        """
+        return pulumi.get(self, "health_check_mode")
 
     @_builtins.property
     @pulumi.getter(name="lbConfig")
@@ -3579,11 +3593,13 @@ class IamPolicyRule(dict):
     def __init__(__self__, *,
                  permission_set_names: Sequence[_builtins.str],
                  condition: Optional[_builtins.str] = None,
+                 deny: Optional[_builtins.bool] = None,
                  organization_id: Optional[_builtins.str] = None,
                  project_ids: Optional[Sequence[_builtins.str]] = None):
         """
         :param Sequence[_builtins.str] permission_set_names: Names of permission sets bind to the rule.
         :param _builtins.str condition: The condition of the rule.
+        :param _builtins.bool deny: Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
                
                **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
                
@@ -3598,6 +3614,8 @@ class IamPolicyRule(dict):
         pulumi.set(__self__, "permission_set_names", permission_set_names)
         if condition is not None:
             pulumi.set(__self__, "condition", condition)
+        if deny is not None:
+            pulumi.set(__self__, "deny", deny)
         if organization_id is not None:
             pulumi.set(__self__, "organization_id", organization_id)
         if project_ids is not None:
@@ -3616,6 +3634,14 @@ class IamPolicyRule(dict):
     def condition(self) -> Optional[_builtins.str]:
         """
         The condition of the rule.
+        """
+        return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter
+    def deny(self) -> Optional[_builtins.bool]:
+        """
+        Select whether the rule should remove the permissions instead of granting them. Defaults to `false`.
 
         **_TIP:_** You can use the Scaleway CLI to list the permissions details. e.g:
 
@@ -3623,7 +3649,7 @@ class IamPolicyRule(dict):
         scw iam permission-set list
         ```
         """
-        return pulumi.get(self, "condition")
+        return pulumi.get(self, "deny")
 
     @_builtins.property
     @pulumi.getter(name="organizationId")
@@ -11079,6 +11105,7 @@ class GetFlexibleIpsIpResult(dict):
                  organization_id: _builtins.str,
                  project_id: _builtins.str,
                  reverse: _builtins.str,
+                 srn: _builtins.str,
                  status: _builtins.str,
                  tags: Sequence[_builtins.str],
                  updated_at: _builtins.str,
@@ -11092,6 +11119,7 @@ class GetFlexibleIpsIpResult(dict):
         :param _builtins.str organization_id: (Defaults to provider `organization_id`) The ID of the organization the IP is in.
         :param _builtins.str project_id: (Defaults to provider `project_id`) The ID of the project the IP is in.
         :param _builtins.str reverse: The reverse domain associated with this IP.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the flexible IP
         :param _builtins.str status: The status of virtual MAC.
         :param Sequence[_builtins.str] tags: List of tags used as filter. IPs with these exact tags are listed.
         :param _builtins.str updated_at: The date on which the flexible IP was last updated (RFC 3339 format).
@@ -11105,6 +11133,7 @@ class GetFlexibleIpsIpResult(dict):
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "reverse", reverse)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -11173,6 +11202,14 @@ class GetFlexibleIpsIpResult(dict):
         The reverse domain associated with this IP.
         """
         return pulumi.get(self, "reverse")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the flexible IP
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter
@@ -11800,6 +11837,7 @@ class GetInstanceServersServerResult(dict):
                  project_id: _builtins.str,
                  public_ips: Sequence['outputs.GetInstanceServersServerPublicIpResult'],
                  security_group_id: _builtins.str,
+                 srn: _builtins.str,
                  state: _builtins.str,
                  tags: Sequence[_builtins.str],
                  type: _builtins.str,
@@ -11818,6 +11856,7 @@ class GetInstanceServersServerResult(dict):
         :param _builtins.str project_id: The ID of the project the server is associated with.
         :param Sequence['GetInstanceServersServerPublicIpArgs'] public_ips: The list of public IPs of the server
         :param _builtins.str security_group_id: The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the server.
         :param _builtins.str state: The state of the server. Possible values are: `started`, `stopped` or `standby`.
         :param Sequence[_builtins.str] tags: List of tags used as filter. Servers with these exact tags are listed.
         :param _builtins.str type: The commercial type of the server.
@@ -11836,6 +11875,7 @@ class GetInstanceServersServerResult(dict):
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "public_ips", public_ips)
         pulumi.set(__self__, "security_group_id", security_group_id)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "type", type)
@@ -11945,6 +11985,14 @@ class GetInstanceServersServerResult(dict):
         The [security group](https://developers.scaleway.com/en/products/instance/api/#security-groups-8d7f89) the server is attached to.
         """
         return pulumi.get(self, "security_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the server.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter
@@ -12288,6 +12336,7 @@ class GetIpamIpsIpResult(dict):
                  project_id: _builtins.str,
                  region: _builtins.str,
                  resources: Sequence['outputs.GetIpamIpsIpResourceResult'],
+                 srn: _builtins.str,
                  tags: Sequence[_builtins.str],
                  updated_at: _builtins.str,
                  zone: _builtins.str):
@@ -12298,6 +12347,7 @@ class GetIpamIpsIpResult(dict):
         :param _builtins.str project_id: The ID of the Project to filter for.
         :param _builtins.str region: The region to filter for.
         :param Sequence['GetIpamIpsIpResourceArgs'] resources: Filter for a resource attached to the IP, using resource ID, type or name.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the IP
         :param Sequence[_builtins.str] tags: The IP tags to filter for.
         :param _builtins.str updated_at: The date and time of the last update of the IP.
         :param _builtins.str zone: The zone of the IP.
@@ -12308,6 +12358,7 @@ class GetIpamIpsIpResult(dict):
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "resources", resources)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "updated_at", updated_at)
         pulumi.set(__self__, "zone", zone)
@@ -12359,6 +12410,14 @@ class GetIpamIpsIpResult(dict):
         Filter for a resource attached to the IP, using resource ID, type or name.
         """
         return pulumi.get(self, "resources")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the IP
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter
@@ -15966,6 +16025,7 @@ class GetVpcRoutesRouteResult(dict):
                  nexthop_resource_id: _builtins.str,
                  nexthop_resource_type: _builtins.str,
                  region: _builtins.str,
+                 srn: _builtins.str,
                  tags: Sequence[_builtins.str],
                  vpc_id: _builtins.str):
         """
@@ -15980,6 +16040,7 @@ class GetVpcRoutesRouteResult(dict):
         :param _builtins.str nexthop_resource_id: The next hop resource ID to filter for. routes with a similar next hop resource ID are listed.
         :param _builtins.str nexthop_resource_type: The next hop resource type to filter for. routes with a similar next hop resource type are listed.
         :param _builtins.str region: `region`). The region in which the routes exist.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the route
         :param Sequence[_builtins.str] tags: List of tags to filter for. routes with these exact tags are listed.
         :param _builtins.str vpc_id: The VPC ID to filter for. routes with a similar VPC ID are listed.
         """
@@ -15993,6 +16054,7 @@ class GetVpcRoutesRouteResult(dict):
         pulumi.set(__self__, "nexthop_resource_id", nexthop_resource_id)
         pulumi.set(__self__, "nexthop_resource_type", nexthop_resource_type)
         pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "vpc_id", vpc_id)
 
@@ -16076,6 +16138,14 @@ class GetVpcRoutesRouteResult(dict):
         `region`). The region in which the routes exist.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the route
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

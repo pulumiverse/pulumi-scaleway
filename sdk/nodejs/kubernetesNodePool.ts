@@ -24,7 +24,6 @@ import * as utilities from "./utilities";
  * const placementGroup = new scaleway.instance.PlacementGroup("placement_group", {
  *     name: "pool-placement-group",
  *     policyType: "max_availability",
- *     policyMode: "optional",
  *     zone: "nl-ams-1",
  * });
  * const cluster = new scaleway.kubernetes.Cluster("cluster", {
