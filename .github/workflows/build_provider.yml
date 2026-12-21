@@ -80,7 +80,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Restore prerequisites
-        uses: ./.github/actions/download-prerequisites
+        uses: $/.github/actions/download-prerequisites
       - name: Restore makefile progress
         # This mirrors the targets completed in the prerequisites job
         run: make --touch provider schema
