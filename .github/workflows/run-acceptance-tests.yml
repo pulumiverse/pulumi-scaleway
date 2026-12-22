@@ -31,7 +31,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ./.github/workflows/prerequisites.yml
+    uses: $/.github/workflows/prerequisites.yml
     secrets: inherit
     with:
       default_branch: ${{ github.event.pull_request.base.ref }}
@@ -39,7 +39,7 @@ jobs:
       is_automated: ${{ github.actor == 'dependabot[bot]' }}
 
   build_provider:
-    uses: ./.github/workflows/build_provider.yml
+    uses: $/.github/workflows/build_provider.yml
     needs: prerequisites
     secrets: inherit
     permissions:
@@ -59,7 +59,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     name: build_sdk
     needs: prerequisites
-    uses: ./.github/workflows/build_sdk.yml
+    uses: $/.github/workflows/build_sdk.yml
     secrets: inherit
     permissions:
       contents: write # For Renovate SDKs.
@@ -91,7 +91,7 @@ jobs:
     if: github.event_name == 'repository_dispatch' ||
       github.event.pull_request.head.repo.full_name == github.repository
     name: lint
-    uses: ./.github/workflows/lint.yml
+    uses: $/.github/workflows/lint.yml
     secrets: inherit
   sentinel:
     name: sentinel
@@ -122,7 +122,7 @@ jobs:
     # Don't run tests on PRs from forks.
     if: github.event_name == 'repository_dispatch' ||
       github.event.pull_request.head.repo.full_name == github.repository
-    uses: ./.github/workflows/test.yml
+    uses: $/.github/workflows/test.yml
     needs:
       - prerequisites
       - build_provider
@@ -135,5 +135,5 @@ jobs:
 
   license_check:
     name: License Check
-    uses: ./.github/workflows/license.yml
+    uses: $/.github/workflows/license.yml
     secrets: inherit

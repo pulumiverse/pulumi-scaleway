@@ -55,7 +55,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     - name: Download bin
-      uses: ./.github/actions/download-provider
+      uses: $/.github/actions/download-provider
     - name: Setup Go Cache
       uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
       if: matrix.language == 'go' || contains(matrix.language, 'go')
@@ -67,7 +67,7 @@ jobs:
           sdk/*.sum
           *.sum
     - name: Download SDK
-      uses: ./.github/actions/download-sdk
+      uses: $/.github/actions/download-sdk
       with:
         language: ${{ matrix.language }}
     - name: Restore makefile progress
