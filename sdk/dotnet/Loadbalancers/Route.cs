@@ -225,6 +225,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         public Output<bool?> MatchSubdomains { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer route.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The date on which the route was last updated.
         /// </summary>
         [Output("updatedAt")]
@@ -380,6 +386,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         /// </summary>
         [Input("matchSubdomains")]
         public Input<bool>? MatchSubdomains { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer route.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The date on which the route was last updated.

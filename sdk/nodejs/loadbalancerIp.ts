@@ -108,6 +108,10 @@ export class LoadbalancerIp extends pulumi.CustomResource {
      */
     declare public readonly reverse: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer IP.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The tags associated with this IP.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
@@ -139,6 +143,7 @@ export class LoadbalancerIp extends pulumi.CustomResource {
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["region"] = state?.region;
             resourceInputs["reverse"] = state?.reverse;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["zone"] = state?.zone;
         } else {
@@ -152,6 +157,7 @@ export class LoadbalancerIp extends pulumi.CustomResource {
             resourceInputs["lbId"] = undefined /*out*/;
             resourceInputs["organizationId"] = undefined /*out*/;
             resourceInputs["region"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(LoadbalancerIp.__pulumiType, name, resourceInputs, opts);
@@ -190,6 +196,10 @@ export interface LoadbalancerIpState {
      * The reverse domain associated with this IP.
      */
     reverse?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer IP.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The tags associated with this IP.
      */

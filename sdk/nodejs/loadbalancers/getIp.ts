@@ -70,6 +70,10 @@ export interface GetIpResult {
      */
     readonly reverse: string;
     /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer IP.
+     */
+    readonly srn: string;
+    /**
      * The tags associated with this IP.
      */
     readonly tags: string[];

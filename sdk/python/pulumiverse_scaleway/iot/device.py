@@ -180,6 +180,7 @@ class _DeviceState:
                  message_filters: pulumi.Input[Optional['DeviceMessageFiltersArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -202,6 +203,7 @@ class _DeviceState:
                
                > **Important:** Updates to `name` will destroy and recreate a new resource.
         :param pulumi.Input[_builtins.str] region: The region you want to attach the resource to
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IoT Device
         :param pulumi.Input[_builtins.str] status: The current status of the device.
         :param pulumi.Input[_builtins.str] updated_at: The date and time the device resource was updated.
         """
@@ -227,6 +229,8 @@ class _DeviceState:
             pulumi.set(__self__, "name", name)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if updated_at is not None:
@@ -369,6 +373,18 @@ class _DeviceState:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Device
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -538,6 +554,7 @@ class Device(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["is_connected"] = None
             __props__.__dict__["last_activity_at"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/iotDevice:IotDevice")])
@@ -563,6 +580,7 @@ class Device(pulumi.CustomResource):
             message_filters: pulumi.Input[Optional[Union['DeviceMessageFiltersArgs', 'DeviceMessageFiltersArgsDict', 'outputs.DeviceMessageFilters']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'Device':
         """
@@ -589,6 +607,7 @@ class Device(pulumi.CustomResource):
                
                > **Important:** Updates to `name` will destroy and recreate a new resource.
         :param pulumi.Input[_builtins.str] region: The region you want to attach the resource to
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IoT Device
         :param pulumi.Input[_builtins.str] status: The current status of the device.
         :param pulumi.Input[_builtins.str] updated_at: The date and time the device resource was updated.
         """
@@ -607,6 +626,7 @@ class Device(pulumi.CustomResource):
         __props__.__dict__["message_filters"] = message_filters
         __props__.__dict__["name"] = name
         __props__.__dict__["region"] = region
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         return Device(resource_name, opts=opts, __props__=__props__)
@@ -625,6 +645,7 @@ class Device(pulumi.CustomResource):
             message_filters: pulumi.Input[Optional[Union['DeviceMessageFiltersArgs', 'DeviceMessageFiltersArgsDict', 'outputs.DeviceMessageFilters']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -639,6 +660,7 @@ class Device(pulumi.CustomResource):
         __props__["messageFilters"] = message_filters
         __props__["name"] = name
         __props__["region"] = region
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'scaleway:iot/device:Device', id, __props__, opts or pulumi.ResourceOptions())
@@ -736,6 +758,14 @@ class Device(pulumi.CustomResource):
         The region you want to attach the resource to
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Device
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

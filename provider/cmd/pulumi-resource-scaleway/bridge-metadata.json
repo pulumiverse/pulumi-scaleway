@@ -73,6 +73,10 @@
                     }
                 }
             },
+            "scaleway_audit_trail_trail": {
+                "current": "scaleway:audittrail/trail:Trail",
+                "majorVersion": 1
+            },
             "scaleway_autoscaling_group": {
                 "current": "scaleway:autoscaling/group:Group",
                 "majorVersion": 1,
@@ -1731,6 +1735,9 @@
                     "ip_ids": {
                         "maxItemsOne": false
                     },
+                    "ipam_ip_ids": {
+                        "maxItemsOne": false
+                    },
                     "private_ips": {
                         "maxItemsOne": false
                     },
@@ -2968,6 +2975,10 @@
                         }
                     }
                 }
+            },
+            "scaleway_audit_trail_trail": {
+                "current": "scaleway:audittrail/getTrail:getTrail",
+                "majorVersion": 1
             },
             "scaleway_availability_zones": {
                 "current": "scaleway:account/getAvailabilityZones:getAvailabilityZones",
@@ -4516,6 +4527,9 @@
                     "ip_ids": {
                         "maxItemsOne": false
                     },
+                    "ipam_ip_ids": {
+                        "maxItemsOne": false
+                    },
                     "private_ips": {
                         "maxItemsOne": false
                     },
@@ -4820,6 +4834,9 @@
                         "elem": {
                             "fields": {
                                 "instances": {
+                                    "maxItemsOne": false
+                                },
+                                "ipam_ip_ids": {
                                     "maxItemsOne": false
                                 },
                                 "ips": {
@@ -6717,6 +6734,7 @@
             "scaleway_annotations_binding": {},
             "scaleway_annotations_key": {},
             "scaleway_annotations_value": {},
+            "scaleway_audit_trail_trail": {},
             "scaleway_autoscaling_group": {},
             "scaleway_billing_budget": {},
             "scaleway_billing_budget_alert": {},
@@ -6754,6 +6772,7 @@
             "scaleway:annotations/value:Value": 1,
             "scaleway:applesilicon/runner:Runner": 0,
             "scaleway:applesilicon/server:Server": 0,
+            "scaleway:audittrail/trail:Trail": 1,
             "scaleway:autoscaling/group:Group": 1,
             "scaleway:billing/budget:Budget": 1,
             "scaleway:billing/budgetAlert:BudgetAlert": 1,
@@ -7035,6 +7054,7 @@
             "scaleway:annotations/getValue:getValue": 1,
             "scaleway:applesilicon/getOs:getOs": 0,
             "scaleway:audittrail/getEvent:getEvent": 0,
+            "scaleway:audittrail/getTrail:getTrail": 1,
             "scaleway:billing/getBudget:getBudget": 1,
             "scaleway:billing/getBudgetAlert:getBudgetAlert": 1,
             "scaleway:billing/getBudgetAlertNotification:getBudgetAlertNotification": 1,

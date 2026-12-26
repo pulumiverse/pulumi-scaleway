@@ -378,7 +378,7 @@ import (
 type Server struct {
 	pulumi.CustomResourceState
 
-	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
 	CloudInit pulumi.StringOutput `pulumi:"cloudInit"`
 	// A description for the server.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -446,6 +446,8 @@ type Server struct {
 	ServicePasswordWoVersion pulumi.IntPtrOutput `pulumi:"servicePasswordWoVersion"`
 	// User used for the service to install.
 	ServiceUser pulumi.StringOutput `pulumi:"serviceUser"`
+	// The Scaleway Resource Name (SRN) of the server.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// List of SSH keys allowed to connect to the server.
 	SshKeyIds pulumi.StringArrayOutput `pulumi:"sshKeyIds"`
 	// The tags associated with the server.
@@ -514,7 +516,7 @@ func GetServer(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Server resources.
 type serverState struct {
-	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
 	CloudInit *string `pulumi:"cloudInit"`
 	// A description for the server.
 	Description *string `pulumi:"description"`
@@ -582,6 +584,8 @@ type serverState struct {
 	ServicePasswordWoVersion *int `pulumi:"servicePasswordWoVersion"`
 	// User used for the service to install.
 	ServiceUser *string `pulumi:"serviceUser"`
+	// The Scaleway Resource Name (SRN) of the server.
+	Srn *string `pulumi:"srn"`
 	// List of SSH keys allowed to connect to the server.
 	SshKeyIds []string `pulumi:"sshKeyIds"`
 	// The tags associated with the server.
@@ -593,7 +597,7 @@ type serverState struct {
 }
 
 type ServerState struct {
-	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
 	CloudInit pulumi.StringPtrInput
 	// A description for the server.
 	Description pulumi.StringPtrInput
@@ -661,6 +665,8 @@ type ServerState struct {
 	ServicePasswordWoVersion pulumi.IntPtrInput
 	// User used for the service to install.
 	ServiceUser pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the server.
+	Srn pulumi.StringPtrInput
 	// List of SSH keys allowed to connect to the server.
 	SshKeyIds pulumi.StringArrayInput
 	// The tags associated with the server.
@@ -682,7 +688,7 @@ func ServerExists(ctx *pulumi.Context,
 }
 
 type serverArgs struct {
-	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
 	CloudInit *string `pulumi:"cloudInit"`
 	// A description for the server.
 	Description *string `pulumi:"description"`
@@ -746,7 +752,7 @@ type serverArgs struct {
 
 // The set of arguments for constructing a Server resource.
 type ServerArgs struct {
-	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+	// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
 	CloudInit pulumi.StringPtrInput
 	// A description for the server.
 	Description pulumi.StringPtrInput
@@ -895,7 +901,7 @@ func (o ServerOutput) ToServerOutputWithContext(ctx context.Context) ServerOutpu
 	return o
 }
 
-// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
 func (o ServerOutput) CloudInit() pulumi.StringOutput {
 	return o.ApplyT(func(v *Server) pulumi.StringOutput { return v.CloudInit }).(pulumi.StringOutput)
 }
@@ -1048,6 +1054,11 @@ func (o ServerOutput) ServicePasswordWoVersion() pulumi.IntPtrOutput {
 // User used for the service to install.
 func (o ServerOutput) ServiceUser() pulumi.StringOutput {
 	return o.ApplyT(func(v *Server) pulumi.StringOutput { return v.ServiceUser }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the server.
+func (o ServerOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Server) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // List of SSH keys allowed to connect to the server.

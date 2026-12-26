@@ -109,6 +109,10 @@ export class IotNetwork extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly secret: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the IoT Network
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The prefix that will be prepended to all topics for this Network.
      */
     declare public readonly topicPrefix: pulumi.Output<string | undefined>;
@@ -139,6 +143,7 @@ export class IotNetwork extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["region"] = state?.region;
             resourceInputs["secret"] = state?.secret;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["topicPrefix"] = state?.topicPrefix;
             resourceInputs["type"] = state?.type;
         } else {
@@ -157,6 +162,7 @@ export class IotNetwork extends pulumi.CustomResource {
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["endpoint"] = undefined /*out*/;
             resourceInputs["secret"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["secret"] };
@@ -193,6 +199,10 @@ export interface IotNetworkState {
      * The endpoint key to keep secret.
      */
     secret?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the IoT Network
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The prefix that will be prepended to all topics for this Network.
      */

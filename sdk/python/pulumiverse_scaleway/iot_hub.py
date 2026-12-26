@@ -212,6 +212,7 @@ class _IotHubState:
                  product_plan: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -238,6 +239,7 @@ class _IotHubState:
                > **Important:** Updates to `product_plan` will recreate the IoT Hub Instance.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the IoT Hub Instance is associated with.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the Database Instance should be created.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IoT Hub
         :param pulumi.Input[_builtins.str] status: The current status of the Hub.
         :param pulumi.Input[_builtins.str] updated_at: The date and time the Hub resource was updated.
         """
@@ -275,6 +277,8 @@ class _IotHubState:
             pulumi.set(__self__, "project_id", project_id)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if updated_at is not None:
@@ -490,6 +494,18 @@ class _IotHubState:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Hub
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
+
+    @_builtins.property
+    @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The current status of the Hub.
@@ -666,6 +682,7 @@ class IotHub(pulumi.CustomResource):
             __props__.__dict__["mqtt_ca"] = None
             __props__.__dict__["mqtt_ca_url"] = None
             __props__.__dict__["organization_id"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         super(IotHub, __self__).__init__(
@@ -695,6 +712,7 @@ class IotHub(pulumi.CustomResource):
             product_plan: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'IotHub':
         """
@@ -725,6 +743,7 @@ class IotHub(pulumi.CustomResource):
                > **Important:** Updates to `product_plan` will recreate the IoT Hub Instance.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the IoT Hub Instance is associated with.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the Database Instance should be created.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IoT Hub
         :param pulumi.Input[_builtins.str] status: The current status of the Hub.
         :param pulumi.Input[_builtins.str] updated_at: The date and time the Hub resource was updated.
         """
@@ -749,6 +768,7 @@ class IotHub(pulumi.CustomResource):
         __props__.__dict__["product_plan"] = product_plan
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["region"] = region
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         return IotHub(resource_name, opts=opts, __props__=__props__)
@@ -773,6 +793,7 @@ class IotHub(pulumi.CustomResource):
             product_plan: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -793,6 +814,7 @@ class IotHub(pulumi.CustomResource):
         __props__["productPlan"] = product_plan
         __props__["projectId"] = project_id
         __props__["region"] = region
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'scaleway:index/iotHub:IotHub', id, __props__, opts or pulumi.ResourceOptions())
@@ -936,6 +958,14 @@ class IotHub(pulumi.CustomResource):
         `region`) The region in which the Database Instance should be created.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Hub
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

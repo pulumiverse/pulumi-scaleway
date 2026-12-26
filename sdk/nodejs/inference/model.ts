@@ -157,6 +157,10 @@ export class Model extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly sizeBytes: pulumi.Output<number>;
     /**
+     * The Scaleway Resource Name (SRN) of the model
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The current status of the model (e.g., ready, error, etc.).
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -198,6 +202,7 @@ export class Model extends pulumi.CustomResource {
             resourceInputs["secretWo"] = state?.secretWo;
             resourceInputs["secretWoVersion"] = state?.secretWoVersion;
             resourceInputs["sizeBytes"] = state?.sizeBytes;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["updatedAt"] = state?.updatedAt;
@@ -220,6 +225,7 @@ export class Model extends pulumi.CustomResource {
             resourceInputs["nodesSupports"] = undefined /*out*/;
             resourceInputs["parameterSizeBits"] = undefined /*out*/;
             resourceInputs["sizeBytes"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
@@ -284,6 +290,10 @@ export interface ModelState {
      * Total size, in bytes, of the model archive.
      */
     sizeBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the model
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The current status of the model (e.g., ready, error, etc.).
      */

@@ -2318,6 +2318,10 @@ export interface GetLbAclsAcl {
      */
     name: string;
     /**
+     * The Scaleway Resource Name (SRN) of the ACL.
+     */
+    srn: string;
+    /**
      * The date on which the ACL was last updated (RFC 3339 format).
      */
     updateAt: string;
@@ -2483,6 +2487,10 @@ export interface GetLbBackendsBackend {
      * List of backend server IP addresses.
      */
     serverIps: string[];
+    /**
+     * The Scaleway Resource Name (SRN) of the backend.
+     */
+    srn: string;
     /**
      * Enables SSL between Load Balancer and backend servers.
      */
@@ -2664,6 +2672,10 @@ export interface GetLbFrontendsFrontend {
      */
     name: string;
     /**
+     * The Scaleway Resource Name (SRN) of the frontend.
+     */
+    srn: string;
+    /**
      * Maximum inactivity time on the client side.
      */
     timeoutClient: string;
@@ -2698,6 +2710,10 @@ export interface GetLbIpsIp {
      * The reverse domain associated with this IP.
      */
     reverse: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the IP.
+     */
+    srn: string;
     /**
      * List of tags used as filter. IPs with these exact tags are listed.
      */
@@ -2738,6 +2754,10 @@ export interface GetLbRoutesRoute {
      */
     matchSubdomains: boolean;
     /**
+     * The Scaleway Resource Name (SRN) of the route.
+     */
+    srn: string;
+    /**
      * The date on which the route was last updated (RFC 3339 format).
      */
     updateAt: string;
@@ -2769,7 +2789,11 @@ export interface GetLbsLb {
      */
     instances: outputs.GetLbsLbInstance[];
     /**
-     * List of IPs attached to the Load Balancer.
+     * List of IPAM public IP IDs attached to the Load Balancer.
+     */
+    ipamIpIds: string[];
+    /**
+     * List of flexible IPs attached to the Load Balancer.
      */
     ips: outputs.GetLbsLbIp[];
     /**
@@ -2792,6 +2816,10 @@ export interface GetLbsLb {
      * Number of routes the Load balancer has.
      */
     routeCount: number;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer.
+     */
+    srn: string;
     /**
      * Determines the minimal SSL version which needs to be supported on the client side.
      */
@@ -3449,6 +3477,10 @@ export interface GetVpcsVpc {
      * `region`). The region in which the VPCs exist.
      */
     region: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the VPC
+     */
+    srn: string;
     /**
      * List of tags to filter for. VPCs with these exact tags are listed.
      */
@@ -4189,6 +4221,10 @@ export interface IpamIpSource {
      * The Private Network of the IP (if the IP is a private IP).
      */
     privateNetworkId: string;
+    /**
+     * Set to `true` to book a public regional IP.
+     */
+    regional: boolean;
     /**
      * The Private Network subnet of the IP (if the IP is a private IP).
      */
@@ -5526,6 +5562,20 @@ export namespace audittrail {
          * Type of the Scaleway resource.
          */
         type: string;
+    }
+
+    export interface GetTrailCockpit {
+        /**
+         * The ID of the target project to which Audit Trail events are forwarded.
+         */
+        targetProjectId: string;
+    }
+
+    export interface TrailCockpit {
+        /**
+         * The ID of the target project to which Audit Trail events are forwarded.
+         */
+        targetProjectId: string;
     }
 
 }
@@ -10561,6 +10611,10 @@ export namespace ipam {
          */
         privateNetworkId: string;
         /**
+         * Set to `true` to book a public regional IP.
+         */
+        regional: boolean;
+        /**
          * The Private Network subnet of the IP (if the IP is a private IP).
          */
         subnetId: string;
@@ -11498,6 +11552,10 @@ export namespace loadbalancers {
          */
         name: string;
         /**
+         * The Scaleway Resource Name (SRN) of the ACL.
+         */
+        srn: string;
+        /**
          * The date on which the ACL was last updated (RFC 3339 format).
          */
         updateAt: string;
@@ -11663,6 +11721,10 @@ export namespace loadbalancers {
          * List of backend server IP addresses.
          */
         serverIps: string[];
+        /**
+         * The Scaleway Resource Name (SRN) of the backend.
+         */
+        srn: string;
         /**
          * Enables SSL between Load Balancer and backend servers.
          */
@@ -11862,6 +11924,10 @@ export namespace loadbalancers {
          */
         name: string;
         /**
+         * The Scaleway Resource Name (SRN) of the frontend.
+         */
+        srn: string;
+        /**
          * Maximum inactivity time on the client side.
          */
         timeoutClient: string;
@@ -11896,6 +11962,10 @@ export namespace loadbalancers {
          * The reverse domain associated with this IP.
          */
         reverse: string;
+        /**
+         * The Scaleway Resource Name (SRN) of the IP.
+         */
+        srn: string;
         /**
          * List of tags used as filter. IPs with these exact tags are listed.
          */
@@ -11970,7 +12040,11 @@ export namespace loadbalancers {
          */
         instances: outputs.loadbalancers.GetLoadBalancersLbInstance[];
         /**
-         * List of IPs attached to the Load Balancer.
+         * List of IPAM public IP IDs attached to the Load Balancer.
+         */
+        ipamIpIds: string[];
+        /**
+         * List of flexible IPs attached to the Load Balancer.
          */
         ips: outputs.loadbalancers.GetLoadBalancersLbIp[];
         /**
@@ -11993,6 +12067,10 @@ export namespace loadbalancers {
          * Number of routes the Load balancer has.
          */
         routeCount: number;
+        /**
+         * The Scaleway Resource Name (SRN) of the Load Balancer.
+         */
+        srn: string;
         /**
          * Determines the minimal SSL version which needs to be supported on the client side.
          */
@@ -12110,6 +12188,10 @@ export namespace loadbalancers {
          * If true, all subdomains will match.
          */
         matchSubdomains: boolean;
+        /**
+         * The Scaleway Resource Name (SRN) of the route.
+         */
+        srn: string;
         /**
          * The date on which the route was last updated (RFC 3339 format).
          */
@@ -12760,6 +12842,10 @@ export namespace network {
          * `region`). The region in which the VPCs exist.
          */
         region: string;
+        /**
+         * The Scaleway Resource Name (SRN) of the VPC
+         */
+        srn: string;
         /**
          * List of tags to filter for. VPCs with these exact tags are listed.
          */

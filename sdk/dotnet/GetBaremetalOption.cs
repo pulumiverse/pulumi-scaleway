@@ -180,6 +180,10 @@ namespace Pulumiverse.Scaleway
         /// </summary>
         public readonly string? Name;
         public readonly string? OptionId;
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the option.
+        /// </summary>
+        public readonly string Srn;
         public readonly string Zone;
 
         [OutputConstructor]
@@ -192,12 +196,15 @@ namespace Pulumiverse.Scaleway
 
             string? optionId,
 
+            string srn,
+
             string zone)
         {
             Id = id;
             Manageable = manageable;
             Name = name;
             OptionId = optionId;
+            Srn = srn;
             Zone = zone;
         }
     }

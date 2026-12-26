@@ -98,6 +98,12 @@ namespace Pulumiverse.Scaleway
         public Output<string> Secret { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IoT Network
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The prefix that will be prepended to all topics for this Network.
         /// </summary>
         [Output("topicPrefix")]
@@ -243,6 +249,12 @@ namespace Pulumiverse.Scaleway
                 _secret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IoT Network
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The prefix that will be prepended to all topics for this Network.

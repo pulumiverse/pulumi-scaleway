@@ -96,6 +96,12 @@ namespace Pulumiverse.Scaleway.Mongodb
         public Output<int> Size { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The date and time of the last update of the MongoDB® snapshot.
         /// </summary>
         [Output("updatedAt")]
@@ -241,6 +247,12 @@ namespace Pulumiverse.Scaleway.Mongodb
         /// </summary>
         [Input("size")]
         public Input<int>? Size { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The date and time of the last update of the MongoDB® snapshot.

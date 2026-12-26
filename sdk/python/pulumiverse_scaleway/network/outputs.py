@@ -1016,6 +1016,7 @@ class GetVpcsVpcResult(dict):
                  organization_id: _builtins.str,
                  project_id: _builtins.str,
                  region: _builtins.str,
+                 srn: _builtins.str,
                  tags: Sequence[_builtins.str],
                  update_at: _builtins.str):
         """
@@ -1027,6 +1028,7 @@ class GetVpcsVpcResult(dict):
         :param _builtins.str organization_id: The Organization ID the VPC is associated with.
         :param _builtins.str project_id: The ID of the Project the VPC is associated with.
         :param _builtins.str region: `region`). The region in which the VPCs exist.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the VPC
         :param Sequence[_builtins.str] tags: List of tags to filter for. VPCs with these exact tags are listed.
         :param _builtins.str update_at: Date on which the VPC was last updated (RFC 3339 format)
         """
@@ -1037,6 +1039,7 @@ class GetVpcsVpcResult(dict):
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "update_at", update_at)
 
@@ -1096,6 +1099,14 @@ class GetVpcsVpcResult(dict):
         `region`). The region in which the VPCs exist.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the VPC
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

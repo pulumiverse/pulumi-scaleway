@@ -133,6 +133,10 @@ namespace Pulumiverse.Scaleway
         /// </summary>
         public readonly string Reverse;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The tags associated with this IP.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
@@ -158,6 +162,8 @@ namespace Pulumiverse.Scaleway
 
             string reverse,
 
+            string srn,
+
             ImmutableArray<string> tags,
 
             string? zone)
@@ -171,6 +177,7 @@ namespace Pulumiverse.Scaleway
             ProjectId = projectId;
             Region = region;
             Reverse = reverse;
+            Srn = srn;
             Tags = tags;
             Zone = zone;
         }

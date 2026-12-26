@@ -96,6 +96,8 @@ type GetVersionResult struct {
 	Name string `pulumi:"name"`
 	// The region the Kafka version is available in.
 	Region string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the version
+	Srn string `pulumi:"srn"`
 }
 
 func GetVersionOutput(ctx *pulumi.Context, args GetVersionOutputArgs, opts ...pulumi.InvokeOption) GetVersionResultOutput {
@@ -153,6 +155,11 @@ func (o GetVersionResultOutput) Name() pulumi.StringOutput {
 // The region the Kafka version is available in.
 func (o GetVersionResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVersionResult) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the version
+func (o GetVersionResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVersionResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func init() {

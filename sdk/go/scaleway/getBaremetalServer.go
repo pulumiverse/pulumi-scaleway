@@ -105,6 +105,7 @@ type LookupBaremetalServerResult struct {
 	ServicePasswordWo        string                             `pulumi:"servicePasswordWo"`
 	ServicePasswordWoVersion int                                `pulumi:"servicePasswordWoVersion"`
 	ServiceUser              string                             `pulumi:"serviceUser"`
+	Srn                      string                             `pulumi:"srn"`
 	SshKeyIds                []string                           `pulumi:"sshKeyIds"`
 	Tags                     []string                           `pulumi:"tags"`
 	User                     string                             `pulumi:"user"`
@@ -269,6 +270,10 @@ func (o LookupBaremetalServerResultOutput) ServicePasswordWoVersion() pulumi.Int
 
 func (o LookupBaremetalServerResultOutput) ServiceUser() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBaremetalServerResult) string { return v.ServiceUser }).(pulumi.StringOutput)
+}
+
+func (o LookupBaremetalServerResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupBaremetalServerResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupBaremetalServerResultOutput) SshKeyIds() pulumi.StringArrayOutput {

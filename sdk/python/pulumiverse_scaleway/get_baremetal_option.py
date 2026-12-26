@@ -28,7 +28,7 @@ class GetBaremetalOptionResult:
     """
     A collection of values returned by getBaremetalOption.
     """
-    def __init__(__self__, id=None, manageable=None, name=None, option_id=None, zone=None):
+    def __init__(__self__, id=None, manageable=None, name=None, option_id=None, srn=None, zone=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -41,6 +41,9 @@ class GetBaremetalOptionResult:
         if option_id and not isinstance(option_id, str):
             raise TypeError("Expected argument 'option_id' to be a str")
         pulumi.set(__self__, "option_id", option_id)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if zone and not isinstance(zone, str):
             raise TypeError("Expected argument 'zone' to be a str")
         pulumi.set(__self__, "zone", zone)
@@ -76,6 +79,14 @@ class GetBaremetalOptionResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the option.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def zone(self) -> _builtins.str:
         return pulumi.get(self, "zone")
 
@@ -90,6 +101,7 @@ class AwaitableGetBaremetalOptionResult(GetBaremetalOptionResult):
             manageable=self.manageable,
             name=self.name,
             option_id=self.option_id,
+            srn=self.srn,
             zone=self.zone)
 
 
@@ -131,6 +143,7 @@ def get_baremetal_option(name: Optional[_builtins.str] = None,
         manageable=pulumi.get(__ret__, 'manageable'),
         name=pulumi.get(__ret__, 'name'),
         option_id=pulumi.get(__ret__, 'option_id'),
+        srn=pulumi.get(__ret__, 'srn'),
         zone=pulumi.get(__ret__, 'zone'))
 def get_baremetal_option_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 option_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -169,4 +182,5 @@ def get_baremetal_option_output(name: pulumi.Input[Optional[Optional[_builtins.s
         manageable=pulumi.get(__response__, 'manageable'),
         name=pulumi.get(__response__, 'name'),
         option_id=pulumi.get(__response__, 'option_id'),
+        srn=pulumi.get(__response__, 'srn'),
         zone=pulumi.get(__response__, 'zone')))

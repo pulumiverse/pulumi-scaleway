@@ -143,6 +143,7 @@ class _LoadbalancerRouteState:
                  match_path_begin: pulumi.Input[Optional[_builtins.str]] = None,
                  match_sni: pulumi.Input[Optional[_builtins.str]] = None,
                  match_subdomains: pulumi.Input[Optional[_builtins.bool]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering LoadbalancerRoute resources.
@@ -161,6 +162,7 @@ class _LoadbalancerRouteState:
                
                > **Important:** This field should be set for routes on TCP Load Balancers.
         :param pulumi.Input[_builtins.bool] match_subdomains: If true, all subdomains will match.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer route.
         :param pulumi.Input[_builtins.str] updated_at: The date on which the route was last updated.
         """
         if backend_id is not None:
@@ -177,6 +179,8 @@ class _LoadbalancerRouteState:
             pulumi.set(__self__, "match_sni", match_sni)
         if match_subdomains is not None:
             pulumi.set(__self__, "match_subdomains", match_subdomains)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
 
@@ -270,6 +274,18 @@ class _LoadbalancerRouteState:
     @match_subdomains.setter
     def match_subdomains(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "match_subdomains", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer route.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
@@ -572,6 +588,7 @@ class LoadbalancerRoute(pulumi.CustomResource):
             __props__.__dict__["match_sni"] = match_sni
             __props__.__dict__["match_subdomains"] = match_subdomains
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["updated_at"] = None
         super(LoadbalancerRoute, __self__).__init__(
             'scaleway:index/loadbalancerRoute:LoadbalancerRoute',
@@ -590,6 +607,7 @@ class LoadbalancerRoute(pulumi.CustomResource):
             match_path_begin: pulumi.Input[Optional[_builtins.str]] = None,
             match_sni: pulumi.Input[Optional[_builtins.str]] = None,
             match_subdomains: pulumi.Input[Optional[_builtins.bool]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'LoadbalancerRoute':
         """
         Get an existing LoadbalancerRoute resource's state with the given name, id, and optional extra
@@ -612,6 +630,7 @@ class LoadbalancerRoute(pulumi.CustomResource):
                
                > **Important:** This field should be set for routes on TCP Load Balancers.
         :param pulumi.Input[_builtins.bool] match_subdomains: If true, all subdomains will match.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer route.
         :param pulumi.Input[_builtins.str] updated_at: The date on which the route was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -625,6 +644,7 @@ class LoadbalancerRoute(pulumi.CustomResource):
         __props__.__dict__["match_path_begin"] = match_path_begin
         __props__.__dict__["match_sni"] = match_sni
         __props__.__dict__["match_subdomains"] = match_subdomains
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["updated_at"] = updated_at
         return LoadbalancerRoute(resource_name, opts=opts, __props__=__props__)
 
@@ -638,6 +658,7 @@ class LoadbalancerRoute(pulumi.CustomResource):
             match_path_begin: pulumi.Input[Optional[_builtins.str]] = None,
             match_sni: pulumi.Input[Optional[_builtins.str]] = None,
             match_subdomains: pulumi.Input[Optional[_builtins.bool]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["backendId"] = backend_id
@@ -647,6 +668,7 @@ class LoadbalancerRoute(pulumi.CustomResource):
         __props__["matchPathBegin"] = match_path_begin
         __props__["matchSni"] = match_sni
         __props__["matchSubdomains"] = match_subdomains
+        __props__["srn"] = srn
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'scaleway:index/loadbalancerRoute:LoadbalancerRoute', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -712,6 +734,14 @@ class LoadbalancerRoute(pulumi.CustomResource):
         If true, all subdomains will match.
         """
         return pulumi.get(self, "match_subdomains")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer route.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")

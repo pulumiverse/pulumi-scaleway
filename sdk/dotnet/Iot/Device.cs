@@ -126,6 +126,12 @@ namespace Pulumiverse.Scaleway.Iot
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IoT Device
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The current status of the device.
         /// </summary>
         [Output("status")]
@@ -321,6 +327,12 @@ namespace Pulumiverse.Scaleway.Iot
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IoT Device
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The current status of the device.

@@ -230,6 +230,7 @@ namespace Pulumiverse.Scaleway
         public readonly string MatchSni;
         public readonly bool MatchSubdomains;
         public readonly string RouteId;
+        public readonly string Srn;
         public readonly string UpdatedAt;
 
         [OutputConstructor]
@@ -252,6 +253,8 @@ namespace Pulumiverse.Scaleway
 
             string routeId,
 
+            string srn,
+
             string updatedAt)
         {
             BackendId = backendId;
@@ -263,6 +266,7 @@ namespace Pulumiverse.Scaleway
             MatchSni = matchSni;
             MatchSubdomains = matchSubdomains;
             RouteId = routeId;
+            Srn = srn;
             UpdatedAt = updatedAt;
         }
     }

@@ -68,6 +68,10 @@ export interface GetHubResult {
     readonly productPlan: string;
     readonly projectId?: string;
     readonly region?: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the IoT Hub
+     */
+    readonly srn: string;
     readonly status: string;
     readonly updatedAt: string;
 }

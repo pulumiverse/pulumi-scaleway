@@ -96,6 +96,8 @@ type Instance struct {
 	SnapshotScheduleFrequencyHours pulumi.IntOutput `pulumi:"snapshotScheduleFrequencyHours"`
 	// Snapshot schedule retention in days.
 	SnapshotScheduleRetentionDays pulumi.IntOutput `pulumi:"snapshotScheduleRetentionDays"`
+	// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// List of tags attached to the MongoDB® instance.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// The PEM-encoded TLS certificate for the MongoDB® instance, if available.
@@ -204,6 +206,8 @@ type instanceState struct {
 	SnapshotScheduleFrequencyHours *int `pulumi:"snapshotScheduleFrequencyHours"`
 	// Snapshot schedule retention in days.
 	SnapshotScheduleRetentionDays *int `pulumi:"snapshotScheduleRetentionDays"`
+	// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+	Srn *string `pulumi:"srn"`
 	// List of tags attached to the MongoDB® instance.
 	Tags []string `pulumi:"tags"`
 	// The PEM-encoded TLS certificate for the MongoDB® instance, if available.
@@ -260,6 +264,8 @@ type InstanceState struct {
 	SnapshotScheduleFrequencyHours pulumi.IntPtrInput
 	// Snapshot schedule retention in days.
 	SnapshotScheduleRetentionDays pulumi.IntPtrInput
+	// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+	Srn pulumi.StringPtrInput
 	// List of tags attached to the MongoDB® instance.
 	Tags pulumi.StringArrayInput
 	// The PEM-encoded TLS certificate for the MongoDB® instance, if available.
@@ -558,6 +564,11 @@ func (o InstanceOutput) SnapshotScheduleFrequencyHours() pulumi.IntOutput {
 // Snapshot schedule retention in days.
 func (o InstanceOutput) SnapshotScheduleRetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.SnapshotScheduleRetentionDays }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+func (o InstanceOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // List of tags attached to the MongoDB® instance.

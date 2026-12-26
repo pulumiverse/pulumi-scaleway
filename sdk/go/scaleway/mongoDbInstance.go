@@ -98,6 +98,8 @@ type MongoDbInstance struct {
 	SnapshotScheduleFrequencyHours pulumi.IntOutput `pulumi:"snapshotScheduleFrequencyHours"`
 	// Snapshot schedule retention in days.
 	SnapshotScheduleRetentionDays pulumi.IntOutput `pulumi:"snapshotScheduleRetentionDays"`
+	// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// List of tags attached to the MongoDB® instance.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// The PEM-encoded TLS certificate for the MongoDB® instance, if available.
@@ -200,6 +202,8 @@ type mongoDbInstanceState struct {
 	SnapshotScheduleFrequencyHours *int `pulumi:"snapshotScheduleFrequencyHours"`
 	// Snapshot schedule retention in days.
 	SnapshotScheduleRetentionDays *int `pulumi:"snapshotScheduleRetentionDays"`
+	// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+	Srn *string `pulumi:"srn"`
 	// List of tags attached to the MongoDB® instance.
 	Tags []string `pulumi:"tags"`
 	// The PEM-encoded TLS certificate for the MongoDB® instance, if available.
@@ -256,6 +260,8 @@ type MongoDbInstanceState struct {
 	SnapshotScheduleFrequencyHours pulumi.IntPtrInput
 	// Snapshot schedule retention in days.
 	SnapshotScheduleRetentionDays pulumi.IntPtrInput
+	// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+	Srn pulumi.StringPtrInput
 	// List of tags attached to the MongoDB® instance.
 	Tags pulumi.StringArrayInput
 	// The PEM-encoded TLS certificate for the MongoDB® instance, if available.
@@ -554,6 +560,11 @@ func (o MongoDbInstanceOutput) SnapshotScheduleFrequencyHours() pulumi.IntOutput
 // Snapshot schedule retention in days.
 func (o MongoDbInstanceOutput) SnapshotScheduleRetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v *MongoDbInstance) pulumi.IntOutput { return v.SnapshotScheduleRetentionDays }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+func (o MongoDbInstanceOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *MongoDbInstance) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // List of tags attached to the MongoDB® instance.

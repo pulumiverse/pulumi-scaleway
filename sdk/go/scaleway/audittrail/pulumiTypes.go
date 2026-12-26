@@ -13,6 +13,143 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type TrailCockpit struct {
+	// The ID of the target project to which Audit Trail events are forwarded.
+	TargetProjectId string `pulumi:"targetProjectId"`
+}
+
+// TrailCockpitInput is an input type that accepts TrailCockpitArgs and TrailCockpitOutput values.
+// You can construct a concrete instance of `TrailCockpitInput` via:
+//
+//	TrailCockpitArgs{...}
+type TrailCockpitInput interface {
+	pulumi.Input
+
+	ToTrailCockpitOutput() TrailCockpitOutput
+	ToTrailCockpitOutputWithContext(context.Context) TrailCockpitOutput
+}
+
+type TrailCockpitArgs struct {
+	// The ID of the target project to which Audit Trail events are forwarded.
+	TargetProjectId pulumi.StringInput `pulumi:"targetProjectId"`
+}
+
+func (TrailCockpitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrailCockpit)(nil)).Elem()
+}
+
+func (i TrailCockpitArgs) ToTrailCockpitOutput() TrailCockpitOutput {
+	return i.ToTrailCockpitOutputWithContext(context.Background())
+}
+
+func (i TrailCockpitArgs) ToTrailCockpitOutputWithContext(ctx context.Context) TrailCockpitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrailCockpitOutput)
+}
+
+func (i TrailCockpitArgs) ToTrailCockpitPtrOutput() TrailCockpitPtrOutput {
+	return i.ToTrailCockpitPtrOutputWithContext(context.Background())
+}
+
+func (i TrailCockpitArgs) ToTrailCockpitPtrOutputWithContext(ctx context.Context) TrailCockpitPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrailCockpitOutput).ToTrailCockpitPtrOutputWithContext(ctx)
+}
+
+// TrailCockpitPtrInput is an input type that accepts TrailCockpitArgs, TrailCockpitPtr and TrailCockpitPtrOutput values.
+// You can construct a concrete instance of `TrailCockpitPtrInput` via:
+//
+//	        TrailCockpitArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrailCockpitPtrInput interface {
+	pulumi.Input
+
+	ToTrailCockpitPtrOutput() TrailCockpitPtrOutput
+	ToTrailCockpitPtrOutputWithContext(context.Context) TrailCockpitPtrOutput
+}
+
+type trailCockpitPtrType TrailCockpitArgs
+
+func TrailCockpitPtr(v *TrailCockpitArgs) TrailCockpitPtrInput {
+	return (*trailCockpitPtrType)(v)
+}
+
+func (*trailCockpitPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrailCockpit)(nil)).Elem()
+}
+
+func (i *trailCockpitPtrType) ToTrailCockpitPtrOutput() TrailCockpitPtrOutput {
+	return i.ToTrailCockpitPtrOutputWithContext(context.Background())
+}
+
+func (i *trailCockpitPtrType) ToTrailCockpitPtrOutputWithContext(ctx context.Context) TrailCockpitPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrailCockpitPtrOutput)
+}
+
+type TrailCockpitOutput struct{ *pulumi.OutputState }
+
+func (TrailCockpitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrailCockpit)(nil)).Elem()
+}
+
+func (o TrailCockpitOutput) ToTrailCockpitOutput() TrailCockpitOutput {
+	return o
+}
+
+func (o TrailCockpitOutput) ToTrailCockpitOutputWithContext(ctx context.Context) TrailCockpitOutput {
+	return o
+}
+
+func (o TrailCockpitOutput) ToTrailCockpitPtrOutput() TrailCockpitPtrOutput {
+	return o.ToTrailCockpitPtrOutputWithContext(context.Background())
+}
+
+func (o TrailCockpitOutput) ToTrailCockpitPtrOutputWithContext(ctx context.Context) TrailCockpitPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrailCockpit) *TrailCockpit {
+		return &v
+	}).(TrailCockpitPtrOutput)
+}
+
+// The ID of the target project to which Audit Trail events are forwarded.
+func (o TrailCockpitOutput) TargetProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v TrailCockpit) string { return v.TargetProjectId }).(pulumi.StringOutput)
+}
+
+type TrailCockpitPtrOutput struct{ *pulumi.OutputState }
+
+func (TrailCockpitPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrailCockpit)(nil)).Elem()
+}
+
+func (o TrailCockpitPtrOutput) ToTrailCockpitPtrOutput() TrailCockpitPtrOutput {
+	return o
+}
+
+func (o TrailCockpitPtrOutput) ToTrailCockpitPtrOutputWithContext(ctx context.Context) TrailCockpitPtrOutput {
+	return o
+}
+
+func (o TrailCockpitPtrOutput) Elem() TrailCockpitOutput {
+	return o.ApplyT(func(v *TrailCockpit) TrailCockpit {
+		if v != nil {
+			return *v
+		}
+		var ret TrailCockpit
+		return ret
+	}).(TrailCockpitOutput)
+}
+
+// The ID of the target project to which Audit Trail events are forwarded.
+func (o TrailCockpitPtrOutput) TargetProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrailCockpit) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetProjectId
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetEventEvent struct {
 	// ID of the resource attached to the event. (UUID format)
 	Id string `pulumi:"id"`
@@ -351,13 +488,71 @@ func (o GetEventEventResourceArrayOutput) Index(i pulumi.IntInput) GetEventEvent
 	}).(GetEventEventResourceOutput)
 }
 
+type GetTrailCockpit struct {
+	// The ID of the target project to which Audit Trail events are forwarded.
+	TargetProjectId string `pulumi:"targetProjectId"`
+}
+
+// GetTrailCockpitInput is an input type that accepts GetTrailCockpitArgs and GetTrailCockpitOutput values.
+// You can construct a concrete instance of `GetTrailCockpitInput` via:
+//
+//	GetTrailCockpitArgs{...}
+type GetTrailCockpitInput interface {
+	pulumi.Input
+
+	ToGetTrailCockpitOutput() GetTrailCockpitOutput
+	ToGetTrailCockpitOutputWithContext(context.Context) GetTrailCockpitOutput
+}
+
+type GetTrailCockpitArgs struct {
+	// The ID of the target project to which Audit Trail events are forwarded.
+	TargetProjectId pulumi.StringInput `pulumi:"targetProjectId"`
+}
+
+func (GetTrailCockpitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTrailCockpit)(nil)).Elem()
+}
+
+func (i GetTrailCockpitArgs) ToGetTrailCockpitOutput() GetTrailCockpitOutput {
+	return i.ToGetTrailCockpitOutputWithContext(context.Background())
+}
+
+func (i GetTrailCockpitArgs) ToGetTrailCockpitOutputWithContext(ctx context.Context) GetTrailCockpitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTrailCockpitOutput)
+}
+
+type GetTrailCockpitOutput struct{ *pulumi.OutputState }
+
+func (GetTrailCockpitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTrailCockpit)(nil)).Elem()
+}
+
+func (o GetTrailCockpitOutput) ToGetTrailCockpitOutput() GetTrailCockpitOutput {
+	return o
+}
+
+func (o GetTrailCockpitOutput) ToGetTrailCockpitOutputWithContext(ctx context.Context) GetTrailCockpitOutput {
+	return o
+}
+
+// The ID of the target project to which Audit Trail events are forwarded.
+func (o GetTrailCockpitOutput) TargetProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTrailCockpit) string { return v.TargetProjectId }).(pulumi.StringOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*TrailCockpitInput)(nil)).Elem(), TrailCockpitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrailCockpitPtrInput)(nil)).Elem(), TrailCockpitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEventEventInput)(nil)).Elem(), GetEventEventArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEventEventArrayInput)(nil)).Elem(), GetEventEventArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEventEventResourceInput)(nil)).Elem(), GetEventEventResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEventEventResourceArrayInput)(nil)).Elem(), GetEventEventResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTrailCockpitInput)(nil)).Elem(), GetTrailCockpitArgs{})
+	pulumi.RegisterOutputType(TrailCockpitOutput{})
+	pulumi.RegisterOutputType(TrailCockpitPtrOutput{})
 	pulumi.RegisterOutputType(GetEventEventOutput{})
 	pulumi.RegisterOutputType(GetEventEventArrayOutput{})
 	pulumi.RegisterOutputType(GetEventEventResourceOutput{})
 	pulumi.RegisterOutputType(GetEventEventResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetTrailCockpitOutput{})
 }

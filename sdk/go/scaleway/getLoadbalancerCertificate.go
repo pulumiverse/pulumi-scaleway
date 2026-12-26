@@ -115,6 +115,7 @@ type LookupLoadbalancerCertificateResult struct {
 	Name                    *string                                 `pulumi:"name"`
 	NotValidAfter           string                                  `pulumi:"notValidAfter"`
 	NotValidBefore          string                                  `pulumi:"notValidBefore"`
+	Srn                     string                                  `pulumi:"srn"`
 	Status                  string                                  `pulumi:"status"`
 	SubjectAlternativeNames []string                                `pulumi:"subjectAlternativeNames"`
 }
@@ -198,6 +199,10 @@ func (o LookupLoadbalancerCertificateResultOutput) NotValidAfter() pulumi.String
 
 func (o LookupLoadbalancerCertificateResultOutput) NotValidBefore() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLoadbalancerCertificateResult) string { return v.NotValidBefore }).(pulumi.StringOutput)
+}
+
+func (o LookupLoadbalancerCertificateResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupLoadbalancerCertificateResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupLoadbalancerCertificateResultOutput) Status() pulumi.StringOutput {

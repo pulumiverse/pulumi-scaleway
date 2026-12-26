@@ -19,6 +19,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly string? PrivateNetworkId;
         /// <summary>
+        /// Set to `True` to book a public regional IP.
+        /// </summary>
+        public readonly bool? Regional;
+        /// <summary>
         /// The Private Network subnet of the IP (if the IP is a private IP).
         /// </summary>
         public readonly string? SubnetId;
@@ -31,11 +35,14 @@ namespace Pulumiverse.Scaleway.Outputs
         private IpamIpSource(
             string? privateNetworkId,
 
+            bool? regional,
+
             string? subnetId,
 
             string? zonal)
         {
             PrivateNetworkId = privateNetworkId;
+            Regional = regional;
             SubnetId = subnetId;
             Zonal = zonal;
         }

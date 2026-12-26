@@ -110,6 +110,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         public Output<string> NotValidBefore { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// Certificate status
         /// </summary>
         [Output("status")]
@@ -251,6 +257,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         /// </summary>
         [Input("notValidBefore")]
         public Input<string>? NotValidBefore { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// Certificate status

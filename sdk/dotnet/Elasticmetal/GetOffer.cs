@@ -143,6 +143,10 @@ namespace Pulumiverse.Scaleway.Elasticmetal
         public readonly string? Name;
         public readonly string? OfferId;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the offer.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// Stock status for this offer. Possible values are: `Empty`, `Low` or `Available`.
         /// </summary>
         public readonly string Stock;
@@ -169,6 +173,8 @@ namespace Pulumiverse.Scaleway.Elasticmetal
 
             string? offerId,
 
+            string srn,
+
             string stock,
 
             string? subscriptionPeriod,
@@ -184,6 +190,7 @@ namespace Pulumiverse.Scaleway.Elasticmetal
             Memories = memories;
             Name = name;
             OfferId = offerId;
+            Srn = srn;
             Stock = stock;
             SubscriptionPeriod = subscriptionPeriod;
             Zone = zone;

@@ -239,6 +239,8 @@ type LoadbalancerRoute struct {
 	MatchSni pulumi.StringPtrOutput `pulumi:"matchSni"`
 	// If true, all subdomains will match.
 	MatchSubdomains pulumi.BoolPtrOutput `pulumi:"matchSubdomains"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer route.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The date on which the route was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
@@ -300,6 +302,8 @@ type loadbalancerRouteState struct {
 	MatchSni *string `pulumi:"matchSni"`
 	// If true, all subdomains will match.
 	MatchSubdomains *bool `pulumi:"matchSubdomains"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer route.
+	Srn *string `pulumi:"srn"`
 	// The date on which the route was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 }
@@ -326,6 +330,8 @@ type LoadbalancerRouteState struct {
 	MatchSni pulumi.StringPtrInput
 	// If true, all subdomains will match.
 	MatchSubdomains pulumi.BoolPtrInput
+	// The Scaleway Resource Name (SRN) of the Load Balancer route.
+	Srn pulumi.StringPtrInput
 	// The date on which the route was last updated.
 	UpdatedAt pulumi.StringPtrInput
 }
@@ -512,6 +518,11 @@ func (o LoadbalancerRouteOutput) MatchSni() pulumi.StringPtrOutput {
 // If true, all subdomains will match.
 func (o LoadbalancerRouteOutput) MatchSubdomains() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LoadbalancerRoute) pulumi.BoolPtrOutput { return v.MatchSubdomains }).(pulumi.BoolPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer route.
+func (o LoadbalancerRouteOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *LoadbalancerRoute) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The date on which the route was last updated.

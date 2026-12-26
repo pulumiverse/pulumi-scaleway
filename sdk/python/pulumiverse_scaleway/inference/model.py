@@ -155,6 +155,7 @@ class _ModelState:
                  secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  size_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -175,6 +176,7 @@ class _ModelState:
                Authentication token used to pull the model from a private or gated URL in write-only mode. `secret_wo` will not be stored in the Terraform state. Only one of `secret` or `secret_wo` should be specified. Requires `secret_wo_version` to be set.
         :param pulumi.Input[_builtins.int] secret_wo_version: The version of the write-only secret. Required when using `secret_wo`.
         :param pulumi.Input[_builtins.int] size_bytes: Total size, in bytes, of the model archive.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the model
         :param pulumi.Input[_builtins.str] status: The current status of the model (e.g., ready, error, etc.).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Tags associated with the model.
         :param pulumi.Input[_builtins.str] updated_at: The date and time of the last update of the model
@@ -204,6 +206,8 @@ class _ModelState:
             pulumi.set(__self__, "secret_wo_version", secret_wo_version)
         if size_bytes is not None:
             pulumi.set(__self__, "size_bytes", size_bytes)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -357,6 +361,18 @@ class _ModelState:
     @size_bytes.setter
     def size_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "size_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the model
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -602,6 +618,7 @@ class Model(pulumi.CustomResource):
             __props__.__dict__["nodes_supports"] = None
             __props__.__dict__["parameter_size_bits"] = None
             __props__.__dict__["size_bytes"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["tags"] = None
             __props__.__dict__["updated_at"] = None
@@ -629,6 +646,7 @@ class Model(pulumi.CustomResource):
             secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
             secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             size_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -653,6 +671,7 @@ class Model(pulumi.CustomResource):
                Authentication token used to pull the model from a private or gated URL in write-only mode. `secret_wo` will not be stored in the Terraform state. Only one of `secret` or `secret_wo` should be specified. Requires `secret_wo_version` to be set.
         :param pulumi.Input[_builtins.int] secret_wo_version: The version of the write-only secret. Required when using `secret_wo`.
         :param pulumi.Input[_builtins.int] size_bytes: Total size, in bytes, of the model archive.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the model
         :param pulumi.Input[_builtins.str] status: The current status of the model (e.g., ready, error, etc.).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Tags associated with the model.
         :param pulumi.Input[_builtins.str] updated_at: The date and time of the last update of the model
@@ -674,6 +693,7 @@ class Model(pulumi.CustomResource):
         __props__.__dict__["secret_wo"] = secret_wo
         __props__.__dict__["secret_wo_version"] = secret_wo_version
         __props__.__dict__["size_bytes"] = size_bytes
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
@@ -695,6 +715,7 @@ class Model(pulumi.CustomResource):
             secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
             secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             size_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -712,6 +733,7 @@ class Model(pulumi.CustomResource):
         __props__["secretWo"] = secret_wo
         __props__["secretWoVersion"] = secret_wo_version
         __props__["sizeBytes"] = size_bytes
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
@@ -814,6 +836,14 @@ class Model(pulumi.CustomResource):
         Total size, in bytes, of the model archive.
         """
         return pulumi.get(self, "size_bytes")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the model
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

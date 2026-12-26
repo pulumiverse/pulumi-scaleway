@@ -102,6 +102,7 @@ class _MongoDbSnapshotState:
                  node_type: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -117,6 +118,7 @@ class _MongoDbSnapshotState:
         :param pulumi.Input[_builtins.str] node_type: The type of node associated with the MongoDB® snapshot.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the MongoDB® snapshot should be created.
         :param pulumi.Input[_builtins.int] size: The size of the MongoDB® snapshot in bytes.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
         :param pulumi.Input[_builtins.str] updated_at: The date and time of the last update of the MongoDB® snapshot.
         :param pulumi.Input[_builtins.str] volume_type: The type of volume used for the MongoDB® snapshot.
         """
@@ -136,6 +138,8 @@ class _MongoDbSnapshotState:
             pulumi.set(__self__, "region", region)
         if size is not None:
             pulumi.set(__self__, "size", size)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
         if volume_type is not None:
@@ -238,6 +242,18 @@ class _MongoDbSnapshotState:
     @size.setter
     def size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "size", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
@@ -386,6 +402,7 @@ class MongoDbSnapshot(pulumi.CustomResource):
             __props__.__dict__["instance_name"] = None
             __props__.__dict__["node_type"] = None
             __props__.__dict__["size"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["volume_type"] = None
         super(MongoDbSnapshot, __self__).__init__(
@@ -406,6 +423,7 @@ class MongoDbSnapshot(pulumi.CustomResource):
             node_type: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             size: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             volume_type: pulumi.Input[Optional[_builtins.str]] = None) -> 'MongoDbSnapshot':
         """
@@ -425,6 +443,7 @@ class MongoDbSnapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] node_type: The type of node associated with the MongoDB® snapshot.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the MongoDB® snapshot should be created.
         :param pulumi.Input[_builtins.int] size: The size of the MongoDB® snapshot in bytes.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
         :param pulumi.Input[_builtins.str] updated_at: The date and time of the last update of the MongoDB® snapshot.
         :param pulumi.Input[_builtins.str] volume_type: The type of volume used for the MongoDB® snapshot.
         """
@@ -440,6 +459,7 @@ class MongoDbSnapshot(pulumi.CustomResource):
         __props__.__dict__["node_type"] = node_type
         __props__.__dict__["region"] = region
         __props__.__dict__["size"] = size
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["volume_type"] = volume_type
         return MongoDbSnapshot(resource_name, opts=opts, __props__=__props__)
@@ -455,6 +475,7 @@ class MongoDbSnapshot(pulumi.CustomResource):
             node_type: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             size: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             volume_type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -466,6 +487,7 @@ class MongoDbSnapshot(pulumi.CustomResource):
         __props__["nodeType"] = node_type
         __props__["region"] = region
         __props__["size"] = size
+        __props__["srn"] = srn
         __props__["updatedAt"] = updated_at
         __props__["volumeType"] = volume_type
         return pulumi.runtime.exists_resource(None, 'scaleway:index/mongoDbSnapshot:MongoDbSnapshot', id, __props__, opts or pulumi.ResourceOptions())
@@ -535,6 +557,14 @@ class MongoDbSnapshot(pulumi.CustomResource):
         The size of the MongoDB® snapshot in bytes.
         """
         return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")

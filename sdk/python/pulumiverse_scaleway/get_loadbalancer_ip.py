@@ -28,7 +28,7 @@ class GetLoadbalancerIpResult:
     """
     A collection of values returned by getLoadbalancerIp.
     """
-    def __init__(__self__, id=None, ip_address=None, ip_id=None, is_ipv6=None, lb_id=None, organization_id=None, project_id=None, region=None, reverse=None, tags=None, zone=None):
+    def __init__(__self__, id=None, ip_address=None, ip_id=None, is_ipv6=None, lb_id=None, organization_id=None, project_id=None, region=None, reverse=None, srn=None, tags=None, zone=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -56,6 +56,9 @@ class GetLoadbalancerIpResult:
         if reverse and not isinstance(reverse, str):
             raise TypeError("Expected argument 'reverse' to be a str")
         pulumi.set(__self__, "reverse", reverse)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -122,6 +125,14 @@ class GetLoadbalancerIpResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer IP.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
         The tags associated with this IP.
@@ -149,6 +160,7 @@ class AwaitableGetLoadbalancerIpResult(GetLoadbalancerIpResult):
             project_id=self.project_id,
             region=self.region,
             reverse=self.reverse,
+            srn=self.srn,
             tags=self.tags,
             zone=self.zone)
 
@@ -190,6 +202,7 @@ def get_loadbalancer_ip(ip_address: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         region=pulumi.get(__ret__, 'region'),
         reverse=pulumi.get(__ret__, 'reverse'),
+        srn=pulumi.get(__ret__, 'srn'),
         tags=pulumi.get(__ret__, 'tags'),
         zone=pulumi.get(__ret__, 'zone'))
 def get_loadbalancer_ip_output(ip_address: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -228,5 +241,6 @@ def get_loadbalancer_ip_output(ip_address: pulumi.Input[Optional[Optional[_built
         project_id=pulumi.get(__response__, 'project_id'),
         region=pulumi.get(__response__, 'region'),
         reverse=pulumi.get(__response__, 'reverse'),
+        srn=pulumi.get(__response__, 'srn'),
         tags=pulumi.get(__response__, 'tags'),
         zone=pulumi.get(__response__, 'zone')))

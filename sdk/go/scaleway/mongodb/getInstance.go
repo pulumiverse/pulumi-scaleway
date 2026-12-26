@@ -66,6 +66,8 @@ type LookupInstanceResult struct {
 	SnapshotId                     string                     `pulumi:"snapshotId"`
 	SnapshotScheduleFrequencyHours int                        `pulumi:"snapshotScheduleFrequencyHours"`
 	SnapshotScheduleRetentionDays  int                        `pulumi:"snapshotScheduleRetentionDays"`
+	// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+	Srn string `pulumi:"srn"`
 	// A list of tags attached to the MongoDB® instance.
 	Tags           []string `pulumi:"tags"`
 	TlsCertificate string   `pulumi:"tlsCertificate"`
@@ -198,6 +200,11 @@ func (o LookupInstanceResultOutput) SnapshotScheduleFrequencyHours() pulumi.IntO
 
 func (o LookupInstanceResultOutput) SnapshotScheduleRetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupInstanceResult) int { return v.SnapshotScheduleRetentionDays }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+func (o LookupInstanceResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupInstanceResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // A list of tags attached to the MongoDB® instance.

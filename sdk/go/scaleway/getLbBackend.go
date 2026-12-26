@@ -115,6 +115,7 @@ type GetLbBackendResult struct {
 	RedispatchAttemptCount   int      `pulumi:"redispatchAttemptCount"`
 	SendProxyV2              bool     `pulumi:"sendProxyV2"`
 	ServerIps                []string `pulumi:"serverIps"`
+	Srn                      string   `pulumi:"srn"`
 	SslBridging              bool     `pulumi:"sslBridging"`
 	StickySessions           string   `pulumi:"stickySessions"`
 	StickySessionsCookieName string   `pulumi:"stickySessionsCookieName"`
@@ -263,6 +264,10 @@ func (o GetLbBackendResultOutput) SendProxyV2() pulumi.BoolOutput {
 
 func (o GetLbBackendResultOutput) ServerIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLbBackendResult) []string { return v.ServerIps }).(pulumi.StringArrayOutput)
+}
+
+func (o GetLbBackendResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbBackendResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o GetLbBackendResultOutput) SslBridging() pulumi.BoolOutput {

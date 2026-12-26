@@ -95,6 +95,8 @@ type IotHub struct {
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
 	// `region`) The region in which the Database Instance should be created.
 	Region pulumi.StringOutput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the IoT Hub
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The current status of the Hub.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The date and time the Hub resource was updated.
@@ -172,6 +174,8 @@ type iotHubState struct {
 	ProjectId *string `pulumi:"projectId"`
 	// `region`) The region in which the Database Instance should be created.
 	Region *string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the IoT Hub
+	Srn *string `pulumi:"srn"`
 	// The current status of the Hub.
 	Status *string `pulumi:"status"`
 	// The date and time the Hub resource was updated.
@@ -217,6 +221,8 @@ type IotHubState struct {
 	ProjectId pulumi.StringPtrInput
 	// `region`) The region in which the Database Instance should be created.
 	Region pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the IoT Hub
+	Srn pulumi.StringPtrInput
 	// The current status of the Hub.
 	Status pulumi.StringPtrInput
 	// The date and time the Hub resource was updated.
@@ -462,6 +468,11 @@ func (o IotHubOutput) ProjectId() pulumi.StringOutput {
 // `region`) The region in which the Database Instance should be created.
 func (o IotHubOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *IotHub) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IoT Hub
+func (o IotHubOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *IotHub) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The current status of the Hub.

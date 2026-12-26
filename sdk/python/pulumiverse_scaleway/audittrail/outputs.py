@@ -16,9 +16,46 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'TrailCockpit',
     'GetEventEventResult',
     'GetEventEventResourceResult',
+    'GetTrailCockpitResult',
 ]
+
+@pulumi.output_type
+class TrailCockpit(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "targetProjectId":
+            suggest = "target_project_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TrailCockpit. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TrailCockpit.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TrailCockpit.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target_project_id: _builtins.str):
+        """
+        :param _builtins.str target_project_id: The ID of the target project to which Audit Trail events are forwarded.
+        """
+        pulumi.set(__self__, "target_project_id", target_project_id)
+
+    @_builtins.property
+    @pulumi.getter(name="targetProjectId")
+    def target_project_id(self) -> _builtins.str:
+        """
+        The ID of the target project to which Audit Trail events are forwarded.
+        """
+        return pulumi.get(self, "target_project_id")
+
 
 @pulumi.output_type
 class GetEventEventResult(dict):
@@ -230,5 +267,23 @@ class GetEventEventResourceResult(dict):
         Type of the Scaleway resource.
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetTrailCockpitResult(dict):
+    def __init__(__self__, *,
+                 target_project_id: _builtins.str):
+        """
+        :param _builtins.str target_project_id: The ID of the target project to which Audit Trail events are forwarded.
+        """
+        pulumi.set(__self__, "target_project_id", target_project_id)
+
+    @_builtins.property
+    @pulumi.getter(name="targetProjectId")
+    def target_project_id(self) -> _builtins.str:
+        """
+        The ID of the target project to which Audit Trail events are forwarded.
+        """
+        return pulumi.get(self, "target_project_id")
 
 

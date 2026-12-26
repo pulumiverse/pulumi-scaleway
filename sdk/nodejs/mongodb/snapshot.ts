@@ -103,6 +103,10 @@ export class Snapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly size: pulumi.Output<number>;
     /**
+     * The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The date and time of the last update of the MongoDB® snapshot.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
@@ -132,6 +136,7 @@ export class Snapshot extends pulumi.CustomResource {
             resourceInputs["nodeType"] = state?.nodeType;
             resourceInputs["region"] = state?.region;
             resourceInputs["size"] = state?.size;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["updatedAt"] = state?.updatedAt;
             resourceInputs["volumeType"] = state?.volumeType;
         } else {
@@ -150,6 +155,7 @@ export class Snapshot extends pulumi.CustomResource {
             resourceInputs["instanceName"] = undefined /*out*/;
             resourceInputs["nodeType"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
             resourceInputs["volumeType"] = undefined /*out*/;
         }
@@ -198,6 +204,10 @@ export interface SnapshotState {
      * The size of the MongoDB® snapshot in bytes.
      */
     size?: pulumi.Input<number | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The date and time of the last update of the MongoDB® snapshot.
      */

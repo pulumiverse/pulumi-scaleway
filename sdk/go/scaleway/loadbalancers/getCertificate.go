@@ -113,6 +113,7 @@ type LookupCertificateResult struct {
 	Name                    *string                     `pulumi:"name"`
 	NotValidAfter           string                      `pulumi:"notValidAfter"`
 	NotValidBefore          string                      `pulumi:"notValidBefore"`
+	Srn                     string                      `pulumi:"srn"`
 	Status                  string                      `pulumi:"status"`
 	SubjectAlternativeNames []string                    `pulumi:"subjectAlternativeNames"`
 }
@@ -192,6 +193,10 @@ func (o LookupCertificateResultOutput) NotValidAfter() pulumi.StringOutput {
 
 func (o LookupCertificateResultOutput) NotValidBefore() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCertificateResult) string { return v.NotValidBefore }).(pulumi.StringOutput)
+}
+
+func (o LookupCertificateResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCertificateResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupCertificateResultOutput) Status() pulumi.StringOutput {

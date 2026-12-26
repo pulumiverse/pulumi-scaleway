@@ -144,6 +144,8 @@ type LoadbalancerBackend struct {
 	SendProxyV2 pulumi.BoolOutput `pulumi:"sendProxyV2"`
 	// Backend server IP addresses list (IPv4 or IPv6)
 	ServerIps pulumi.StringArrayOutput `pulumi:"serverIps"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer backend.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// Enables SSL between load balancer and backend servers
 	SslBridging pulumi.BoolPtrOutput `pulumi:"sslBridging"`
 	// The type of sticky sessions
@@ -252,6 +254,8 @@ type loadbalancerBackendState struct {
 	SendProxyV2 *bool `pulumi:"sendProxyV2"`
 	// Backend server IP addresses list (IPv4 or IPv6)
 	ServerIps []string `pulumi:"serverIps"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer backend.
+	Srn *string `pulumi:"srn"`
 	// Enables SSL between load balancer and backend servers
 	SslBridging *bool `pulumi:"sslBridging"`
 	// The type of sticky sessions
@@ -322,6 +326,8 @@ type LoadbalancerBackendState struct {
 	SendProxyV2 pulumi.BoolPtrInput
 	// Backend server IP addresses list (IPv4 or IPv6)
 	ServerIps pulumi.StringArrayInput
+	// The Scaleway Resource Name (SRN) of the Load Balancer backend.
+	Srn pulumi.StringPtrInput
 	// Enables SSL between load balancer and backend servers
 	SslBridging pulumi.BoolPtrInput
 	// The type of sticky sessions
@@ -699,6 +705,11 @@ func (o LoadbalancerBackendOutput) SendProxyV2() pulumi.BoolOutput {
 // Backend server IP addresses list (IPv4 or IPv6)
 func (o LoadbalancerBackendOutput) ServerIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *LoadbalancerBackend) pulumi.StringArrayOutput { return v.ServerIps }).(pulumi.StringArrayOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer backend.
+func (o LoadbalancerBackendOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *LoadbalancerBackend) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Enables SSL between load balancer and backend servers

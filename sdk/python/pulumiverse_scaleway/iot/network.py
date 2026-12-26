@@ -112,6 +112,7 @@ class _NetworkState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  topic_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -123,6 +124,7 @@ class _NetworkState:
         :param pulumi.Input[_builtins.str] name: The name of the IoT Network you want to create (e.g. `my-net`).
         :param pulumi.Input[_builtins.str] region: (Optional, Computed, Defaults to provider `region`) The region in which the Network is attached to.
         :param pulumi.Input[_builtins.str] secret: The endpoint key to keep secret.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IoT Network
         :param pulumi.Input[_builtins.str] topic_prefix: The prefix that will be prepended to all topics for this Network.
         :param pulumi.Input[_builtins.str] type: The network type to create (e.g. `sigfox`).
         """
@@ -138,6 +140,8 @@ class _NetworkState:
             pulumi.set(__self__, "region", region)
         if secret is not None:
             pulumi.set(__self__, "secret", secret)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if topic_prefix is not None:
             pulumi.set(__self__, "topic_prefix", topic_prefix)
         if type is not None:
@@ -214,6 +218,18 @@ class _NetworkState:
     @secret.setter
     def secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Network
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter(name="topicPrefix")
@@ -381,6 +397,7 @@ class Network(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["endpoint"] = None
             __props__.__dict__["secret"] = None
+            __props__.__dict__["srn"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/iotNetwork:IotNetwork")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["secret"])
@@ -401,6 +418,7 @@ class Network(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             secret: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             topic_prefix: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None) -> 'Network':
         """
@@ -416,6 +434,7 @@ class Network(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the IoT Network you want to create (e.g. `my-net`).
         :param pulumi.Input[_builtins.str] region: (Optional, Computed, Defaults to provider `region`) The region in which the Network is attached to.
         :param pulumi.Input[_builtins.str] secret: The endpoint key to keep secret.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IoT Network
         :param pulumi.Input[_builtins.str] topic_prefix: The prefix that will be prepended to all topics for this Network.
         :param pulumi.Input[_builtins.str] type: The network type to create (e.g. `sigfox`).
         """
@@ -429,6 +448,7 @@ class Network(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["region"] = region
         __props__.__dict__["secret"] = secret
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["topic_prefix"] = topic_prefix
         __props__.__dict__["type"] = type
         return Network(resource_name, opts=opts, __props__=__props__)
@@ -442,6 +462,7 @@ class Network(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             secret: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             topic_prefix: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -451,6 +472,7 @@ class Network(pulumi.CustomResource):
         __props__["name"] = name
         __props__["region"] = region
         __props__["secret"] = secret
+        __props__["srn"] = srn
         __props__["topicPrefix"] = topic_prefix
         __props__["type"] = type
         return pulumi.runtime.exists_resource(None, 'scaleway:iot/network:Network', id, __props__, opts or pulumi.ResourceOptions())
@@ -502,6 +524,14 @@ class Network(pulumi.CustomResource):
         The endpoint key to keep secret.
         """
         return pulumi.get(self, "secret")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Network
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="topicPrefix")

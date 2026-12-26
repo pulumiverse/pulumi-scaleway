@@ -95,6 +95,7 @@ export interface GetServerResult {
     readonly servicePasswordWo: string;
     readonly servicePasswordWoVersion: number;
     readonly serviceUser: string;
+    readonly srn: string;
     readonly sshKeyIds: string[];
     readonly tags: string[];
     readonly user: string;

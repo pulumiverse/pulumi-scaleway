@@ -81,6 +81,8 @@ type Acl struct {
 	Match AclMatchPtrOutput `pulumi:"match"`
 	// The ACL name. If not provided it will be randomly generated.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// IsDate and time of ACL's update (RFC 3339 format)
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
@@ -144,6 +146,8 @@ type aclState struct {
 	Match *AclMatch `pulumi:"match"`
 	// The ACL name. If not provided it will be randomly generated.
 	Name *string `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+	Srn *string `pulumi:"srn"`
 	// IsDate and time of ACL's update (RFC 3339 format)
 	UpdatedAt *string `pulumi:"updatedAt"`
 }
@@ -163,6 +167,8 @@ type AclState struct {
 	Match AclMatchPtrInput
 	// The ACL name. If not provided it will be randomly generated.
 	Name pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+	Srn pulumi.StringPtrInput
 	// IsDate and time of ACL's update (RFC 3339 format)
 	UpdatedAt pulumi.StringPtrInput
 }
@@ -328,6 +334,11 @@ func (o AclOutput) Match() AclMatchPtrOutput {
 // The ACL name. If not provided it will be randomly generated.
 func (o AclOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Acl) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+func (o AclOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Acl) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // IsDate and time of ACL's update (RFC 3339 format)

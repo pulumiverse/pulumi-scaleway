@@ -28,7 +28,7 @@ class GetLbRouteResult:
     """
     A collection of values returned by getLbRoute.
     """
-    def __init__(__self__, backend_id=None, created_at=None, frontend_id=None, id=None, match_host_header=None, match_path_begin=None, match_sni=None, match_subdomains=None, route_id=None, updated_at=None):
+    def __init__(__self__, backend_id=None, created_at=None, frontend_id=None, id=None, match_host_header=None, match_path_begin=None, match_sni=None, match_subdomains=None, route_id=None, srn=None, updated_at=None):
         if backend_id and not isinstance(backend_id, str):
             raise TypeError("Expected argument 'backend_id' to be a str")
         pulumi.set(__self__, "backend_id", backend_id)
@@ -56,6 +56,9 @@ class GetLbRouteResult:
         if route_id and not isinstance(route_id, str):
             raise TypeError("Expected argument 'route_id' to be a str")
         pulumi.set(__self__, "route_id", route_id)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
@@ -109,6 +112,11 @@ class GetLbRouteResult:
         return pulumi.get(self, "route_id")
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         return pulumi.get(self, "updated_at")
@@ -129,6 +137,7 @@ class AwaitableGetLbRouteResult(GetLbRouteResult):
             match_sni=self.match_sni,
             match_subdomains=self.match_subdomains,
             route_id=self.route_id,
+            srn=self.srn,
             updated_at=self.updated_at)
 
 
@@ -186,6 +195,7 @@ def get_lb_route(route_id: Optional[_builtins.str] = None,
         match_sni=pulumi.get(__ret__, 'match_sni'),
         match_subdomains=pulumi.get(__ret__, 'match_subdomains'),
         route_id=pulumi.get(__ret__, 'route_id'),
+        srn=pulumi.get(__ret__, 'srn'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_lb_route_output(route_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLbRouteResult]:
@@ -240,4 +250,5 @@ def get_lb_route_output(route_id: pulumi.Input[Optional[_builtins.str]] = None,
         match_sni=pulumi.get(__response__, 'match_sni'),
         match_subdomains=pulumi.get(__response__, 'match_subdomains'),
         route_id=pulumi.get(__response__, 'route_id'),
+        srn=pulumi.get(__response__, 'srn'),
         updated_at=pulumi.get(__response__, 'updated_at')))

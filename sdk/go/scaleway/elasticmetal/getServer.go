@@ -103,6 +103,7 @@ type LookupServerResult struct {
 	ServicePasswordWo        string                    `pulumi:"servicePasswordWo"`
 	ServicePasswordWoVersion int                       `pulumi:"servicePasswordWoVersion"`
 	ServiceUser              string                    `pulumi:"serviceUser"`
+	Srn                      string                    `pulumi:"srn"`
 	SshKeyIds                []string                  `pulumi:"sshKeyIds"`
 	Tags                     []string                  `pulumi:"tags"`
 	User                     string                    `pulumi:"user"`
@@ -267,6 +268,10 @@ func (o LookupServerResultOutput) ServicePasswordWoVersion() pulumi.IntOutput {
 
 func (o LookupServerResultOutput) ServiceUser() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerResult) string { return v.ServiceUser }).(pulumi.StringOutput)
+}
+
+func (o LookupServerResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupServerResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupServerResultOutput) SshKeyIds() pulumi.StringArrayOutput {

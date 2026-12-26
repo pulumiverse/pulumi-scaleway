@@ -28,6 +28,7 @@ class LoadbalancerArgs:
                  external_private_networks: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ipam_ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_networks: pulumi.Input[Optional[Sequence[pulumi.Input['LoadbalancerPrivateNetworkArgs']]]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -47,9 +48,12 @@ class LoadbalancerArgs:
         :param pulumi.Input[_builtins.str] ip_id: Please use `ip_ids`. The ID of the associated Load Balancer IP. See below.
                
                > **Important:** Updates to `ip_id` will recreate the Load Balancer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_ids: The List of IP IDs to attach to the Load Balancer.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_ids: The List of flexible IP IDs to attach to the Load Balancer.
                
                > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipam_ip_ids: The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+               
+               > **Important:** Adding an IP to `ipam_ip_ids` attaches it in place, removing one will recreate the Load Balancer.
         :param pulumi.Input[_builtins.str] name: The name of the Load Balancer.
         :param pulumi.Input[Sequence[pulumi.Input['LoadbalancerPrivateNetworkArgs']]] private_networks: List of private network to connect with your load balancer.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the Project the Load Balancer is associated with.
@@ -74,6 +78,8 @@ class LoadbalancerArgs:
             pulumi.set(__self__, "ip_id", ip_id)
         if ip_ids is not None:
             pulumi.set(__self__, "ip_ids", ip_ids)
+        if ipam_ip_ids is not None:
+            pulumi.set(__self__, "ipam_ip_ids", ipam_ip_ids)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if private_networks is not None:
@@ -172,7 +178,7 @@ class LoadbalancerArgs:
     @pulumi.getter(name="ipIds")
     def ip_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The List of IP IDs to attach to the Load Balancer.
+        The List of flexible IP IDs to attach to the Load Balancer.
 
         > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
         """
@@ -181,6 +187,20 @@ class LoadbalancerArgs:
     @ip_ids.setter
     def ip_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "ip_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipamIpIds")
+    def ipam_ip_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+
+        > **Important:** Adding an IP to `ipam_ip_ids` attaches it in place, removing one will recreate the Load Balancer.
+        """
+        return pulumi.get(self, "ipam_ip_ids")
+
+    @ipam_ip_ids.setter
+    def ipam_ip_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ipam_ip_ids", value)
 
     @_builtins.property
     @pulumi.getter
@@ -278,6 +298,7 @@ class _LoadbalancerState:
                  ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ipam_ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ipv6_address: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organization_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -286,6 +307,7 @@ class _LoadbalancerState:
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  release_ip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -302,9 +324,12 @@ class _LoadbalancerState:
         :param pulumi.Input[_builtins.str] ip_id: Please use `ip_ids`. The ID of the associated Load Balancer IP. See below.
                
                > **Important:** Updates to `ip_id` will recreate the Load Balancer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_ids: The List of IP IDs to attach to the Load Balancer.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_ids: The List of flexible IP IDs to attach to the Load Balancer.
                
                > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipam_ip_ids: The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+               
+               > **Important:** Adding an IP to `ipam_ip_ids` attaches it in place, removing one will recreate the Load Balancer.
         :param pulumi.Input[_builtins.str] ipv6_address: The Load Balancer public IPv6 address.
         :param pulumi.Input[_builtins.str] name: The name of the Load Balancer.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the Organization ID the Load Balancer is associated with.
@@ -313,6 +338,7 @@ class _LoadbalancerState:
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the Project the Load Balancer is associated with.
         :param pulumi.Input[_builtins.str] region: The region of the resource
         :param pulumi.Input[_builtins.bool] release_ip: The `release_ip` allow the release of the IP address associated with the Load Balancer.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer.
         :param pulumi.Input[_builtins.str] ssl_compatibility_level: Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with the Load Balancer.
         :param pulumi.Input[_builtins.str] type: The type of the Load Balancer. Please check the migration section to upgrade the type.
@@ -335,6 +361,8 @@ class _LoadbalancerState:
             pulumi.set(__self__, "ip_id", ip_id)
         if ip_ids is not None:
             pulumi.set(__self__, "ip_ids", ip_ids)
+        if ipam_ip_ids is not None:
+            pulumi.set(__self__, "ipam_ip_ids", ipam_ip_ids)
         if ipv6_address is not None:
             pulumi.set(__self__, "ipv6_address", ipv6_address)
         if name is not None:
@@ -354,6 +382,8 @@ class _LoadbalancerState:
             pulumi.log.warn("""release_ip is deprecated: The resource ip will be destroyed by it's own resource. Please set this to `false`""")
         if release_ip is not None:
             pulumi.set(__self__, "release_ip", release_ip)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if ssl_compatibility_level is not None:
             pulumi.set(__self__, "ssl_compatibility_level", ssl_compatibility_level)
         if tags is not None:
@@ -443,7 +473,7 @@ class _LoadbalancerState:
     @pulumi.getter(name="ipIds")
     def ip_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The List of IP IDs to attach to the Load Balancer.
+        The List of flexible IP IDs to attach to the Load Balancer.
 
         > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
         """
@@ -452,6 +482,20 @@ class _LoadbalancerState:
     @ip_ids.setter
     def ip_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "ip_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipamIpIds")
+    def ipam_ip_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+
+        > **Important:** Adding an IP to `ipam_ip_ids` attaches it in place, removing one will recreate the Load Balancer.
+        """
+        return pulumi.get(self, "ipam_ip_ids")
+
+    @ipam_ip_ids.setter
+    def ipam_ip_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ipam_ip_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="ipv6Address")
@@ -551,6 +595,18 @@ class _LoadbalancerState:
         pulumi.set(self, "release_ip", value)
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
+
+    @_builtins.property
     @pulumi.getter(name="sslCompatibilityLevel")
     def ssl_compatibility_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -616,6 +672,7 @@ class Loadbalancer(pulumi.CustomResource):
                  external_private_networks: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ipam_ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_networks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadbalancerPrivateNetworkArgs', 'LoadbalancerPrivateNetworkArgsDict', 'outputs.LoadbalancerPrivateNetwork']]]]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -633,6 +690,42 @@ class Loadbalancer(pulumi.CustomResource):
         ## Example Usage
 
         ### Basic
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        main = scaleway.ipam.Ip("main", sources=[{
+            "regional": True,
+        }])
+        base = scaleway.loadbalancers.LoadBalancer("base",
+            ipam_ip_ids=[main.id],
+            zone="fr-par-1",
+            type="LB-S")
+        ```
+
+        ### Multi-AZ
+
+        A regional IPAM IP can be shared between two standalone Load Balancers in different zones
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        shared = scaleway.ipam.Ip("shared", sources=[{
+            "regional": True,
+        }])
+        lb01 = scaleway.loadbalancers.LoadBalancer("lb01",
+            ipam_ip_ids=[shared.id],
+            zone="fr-par-1",
+            type="LB-S")
+        lb02 = scaleway.loadbalancers.LoadBalancer("lb02",
+            ipam_ip_ids=[shared.id],
+            zone="fr-par-2",
+            type="LB-S")
+        ```
+
+        ### With flexible IPs
 
         ```python
         import pulumi
@@ -730,9 +823,12 @@ class Loadbalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ip_id: Please use `ip_ids`. The ID of the associated Load Balancer IP. See below.
                
                > **Important:** Updates to `ip_id` will recreate the Load Balancer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_ids: The List of IP IDs to attach to the Load Balancer.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_ids: The List of flexible IP IDs to attach to the Load Balancer.
                
                > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipam_ip_ids: The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+               
+               > **Important:** Adding an IP to `ipam_ip_ids` attaches it in place, removing one will recreate the Load Balancer.
         :param pulumi.Input[_builtins.str] name: The name of the Load Balancer.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadbalancerPrivateNetworkArgs', 'LoadbalancerPrivateNetworkArgsDict', 'outputs.LoadbalancerPrivateNetwork']]]] private_networks: List of private network to connect with your load balancer.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the Project the Load Balancer is associated with.
@@ -756,6 +852,42 @@ class Loadbalancer(pulumi.CustomResource):
         ## Example Usage
 
         ### Basic
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        main = scaleway.ipam.Ip("main", sources=[{
+            "regional": True,
+        }])
+        base = scaleway.loadbalancers.LoadBalancer("base",
+            ipam_ip_ids=[main.id],
+            zone="fr-par-1",
+            type="LB-S")
+        ```
+
+        ### Multi-AZ
+
+        A regional IPAM IP can be shared between two standalone Load Balancers in different zones
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        shared = scaleway.ipam.Ip("shared", sources=[{
+            "regional": True,
+        }])
+        lb01 = scaleway.loadbalancers.LoadBalancer("lb01",
+            ipam_ip_ids=[shared.id],
+            zone="fr-par-1",
+            type="LB-S")
+        lb02 = scaleway.loadbalancers.LoadBalancer("lb02",
+            ipam_ip_ids=[shared.id],
+            zone="fr-par-2",
+            type="LB-S")
+        ```
+
+        ### With flexible IPs
 
         ```python
         import pulumi
@@ -864,6 +996,7 @@ class Loadbalancer(pulumi.CustomResource):
                  external_private_networks: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ipam_ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_networks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadbalancerPrivateNetworkArgs', 'LoadbalancerPrivateNetworkArgsDict', 'outputs.LoadbalancerPrivateNetwork']]]]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -888,6 +1021,7 @@ class Loadbalancer(pulumi.CustomResource):
             __props__.__dict__["external_private_networks"] = external_private_networks
             __props__.__dict__["ip_id"] = ip_id
             __props__.__dict__["ip_ids"] = ip_ids
+            __props__.__dict__["ipam_ip_ids"] = ipam_ip_ids
             __props__.__dict__["name"] = name
             __props__.__dict__["private_networks"] = private_networks
             __props__.__dict__["project_id"] = project_id
@@ -903,6 +1037,7 @@ class Loadbalancer(pulumi.CustomResource):
             __props__.__dict__["organization_id"] = None
             __props__.__dict__["private_ips"] = None
             __props__.__dict__["region"] = None
+            __props__.__dict__["srn"] = None
         super(Loadbalancer, __self__).__init__(
             'scaleway:index/loadbalancer:Loadbalancer',
             resource_name,
@@ -920,6 +1055,7 @@ class Loadbalancer(pulumi.CustomResource):
             ip_address: pulumi.Input[Optional[_builtins.str]] = None,
             ip_id: pulumi.Input[Optional[_builtins.str]] = None,
             ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            ipam_ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ipv6_address: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             organization_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -928,6 +1064,7 @@ class Loadbalancer(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             release_ip: pulumi.Input[Optional[_builtins.bool]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -948,9 +1085,12 @@ class Loadbalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ip_id: Please use `ip_ids`. The ID of the associated Load Balancer IP. See below.
                
                > **Important:** Updates to `ip_id` will recreate the Load Balancer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_ids: The List of IP IDs to attach to the Load Balancer.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_ids: The List of flexible IP IDs to attach to the Load Balancer.
                
                > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipam_ip_ids: The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+               
+               > **Important:** Adding an IP to `ipam_ip_ids` attaches it in place, removing one will recreate the Load Balancer.
         :param pulumi.Input[_builtins.str] ipv6_address: The Load Balancer public IPv6 address.
         :param pulumi.Input[_builtins.str] name: The name of the Load Balancer.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the Organization ID the Load Balancer is associated with.
@@ -959,6 +1099,7 @@ class Loadbalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the Project the Load Balancer is associated with.
         :param pulumi.Input[_builtins.str] region: The region of the resource
         :param pulumi.Input[_builtins.bool] release_ip: The `release_ip` allow the release of the IP address associated with the Load Balancer.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer.
         :param pulumi.Input[_builtins.str] ssl_compatibility_level: Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with the Load Balancer.
         :param pulumi.Input[_builtins.str] type: The type of the Load Balancer. Please check the migration section to upgrade the type.
@@ -975,6 +1116,7 @@ class Loadbalancer(pulumi.CustomResource):
         __props__.__dict__["ip_address"] = ip_address
         __props__.__dict__["ip_id"] = ip_id
         __props__.__dict__["ip_ids"] = ip_ids
+        __props__.__dict__["ipam_ip_ids"] = ipam_ip_ids
         __props__.__dict__["ipv6_address"] = ipv6_address
         __props__.__dict__["name"] = name
         __props__.__dict__["organization_id"] = organization_id
@@ -983,6 +1125,7 @@ class Loadbalancer(pulumi.CustomResource):
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["region"] = region
         __props__.__dict__["release_ip"] = release_ip
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["ssl_compatibility_level"] = ssl_compatibility_level
         __props__.__dict__["tags"] = tags
         __props__.__dict__["type"] = type
@@ -999,6 +1142,7 @@ class Loadbalancer(pulumi.CustomResource):
             ip_address: pulumi.Input[Optional[_builtins.str]] = None,
             ip_id: pulumi.Input[Optional[_builtins.str]] = None,
             ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            ipam_ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ipv6_address: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             organization_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1007,6 +1151,7 @@ class Loadbalancer(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             release_ip: pulumi.Input[Optional[_builtins.bool]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1019,6 +1164,7 @@ class Loadbalancer(pulumi.CustomResource):
         __props__["ipAddress"] = ip_address
         __props__["ipId"] = ip_id
         __props__["ipIds"] = ip_ids
+        __props__["ipamIpIds"] = ipam_ip_ids
         __props__["ipv6Address"] = ipv6_address
         __props__["name"] = name
         __props__["organizationId"] = organization_id
@@ -1027,6 +1173,7 @@ class Loadbalancer(pulumi.CustomResource):
         __props__["projectId"] = project_id
         __props__["region"] = region
         __props__["releaseIp"] = release_ip
+        __props__["srn"] = srn
         __props__["sslCompatibilityLevel"] = ssl_compatibility_level
         __props__["tags"] = tags
         __props__["type"] = type
@@ -1089,11 +1236,21 @@ class Loadbalancer(pulumi.CustomResource):
     @pulumi.getter(name="ipIds")
     def ip_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The List of IP IDs to attach to the Load Balancer.
+        The List of flexible IP IDs to attach to the Load Balancer.
 
         > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
         """
         return pulumi.get(self, "ip_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="ipamIpIds")
+    def ipam_ip_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+
+        > **Important:** Adding an IP to `ipam_ip_ids` attaches it in place, removing one will recreate the Load Balancer.
+        """
+        return pulumi.get(self, "ipam_ip_ids")
 
     @_builtins.property
     @pulumi.getter(name="ipv6Address")
@@ -1159,6 +1316,14 @@ class Loadbalancer(pulumi.CustomResource):
         The `release_ip` allow the release of the IP address associated with the Load Balancer.
         """
         return pulumi.get(self, "release_ip")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="sslCompatibilityLevel")

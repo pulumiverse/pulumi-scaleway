@@ -59,6 +59,8 @@ type LookupClusterResult struct {
 	PublicNetworks []GetClusterPublicNetwork `pulumi:"publicNetworks"`
 	// The region you want to attach the resource to
 	Region *string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the Kafka cluster
+	Srn string `pulumi:"srn"`
 	// The status of the cluster
 	Status string `pulumi:"status"`
 	// List of tags to apply
@@ -172,6 +174,11 @@ func (o LookupClusterResultOutput) PublicNetworks() GetClusterPublicNetworkArray
 // The region you want to attach the resource to
 func (o LookupClusterResultOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupClusterResult) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Kafka cluster
+func (o LookupClusterResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The status of the cluster

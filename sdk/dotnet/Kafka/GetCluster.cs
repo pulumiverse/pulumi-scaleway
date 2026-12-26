@@ -138,6 +138,10 @@ namespace Pulumiverse.Scaleway.Kafka
         /// </summary>
         public readonly string? Region;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Kafka cluster
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The status of the cluster
         /// </summary>
         public readonly string Status;
@@ -194,6 +198,8 @@ namespace Pulumiverse.Scaleway.Kafka
 
             string? region,
 
+            string srn,
+
             string status,
 
             ImmutableArray<string> tags,
@@ -221,6 +227,7 @@ namespace Pulumiverse.Scaleway.Kafka
             ProjectId = projectId;
             PublicNetworks = publicNetworks;
             Region = region;
+            Srn = srn;
             Status = status;
             Tags = tags;
             UpdatedAt = updatedAt;

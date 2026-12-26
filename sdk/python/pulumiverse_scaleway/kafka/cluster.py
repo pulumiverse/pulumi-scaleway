@@ -260,6 +260,7 @@ class _ClusterState:
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  public_networks: pulumi.Input[Optional[Sequence[pulumi.Input['ClusterPublicNetworkArgs']]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -281,6 +282,7 @@ class _ClusterState:
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the cluster is associated with.
         :param pulumi.Input[Sequence[pulumi.Input['ClusterPublicNetworkArgs']]] public_networks: Public endpoint information.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the cluster should be created.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Kafka cluster.
         :param pulumi.Input[_builtins.str] status: The status of the cluster (e.g., "ready", "creating", "configuring").
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags to apply to the cluster.
         :param pulumi.Input[_builtins.str] updated_at: Date and time of cluster last update (RFC 3339 format).
@@ -311,6 +313,8 @@ class _ClusterState:
             pulumi.set(__self__, "public_networks", public_networks)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -457,6 +461,18 @@ class _ClusterState:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the Kafka cluster.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -857,6 +873,7 @@ class Cluster(pulumi.CustomResource):
             __props__.__dict__["volume_type"] = volume_type
             __props__.__dict__["created_at"] = None
             __props__.__dict__["public_networks"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
@@ -882,6 +899,7 @@ class Cluster(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             public_networks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ClusterPublicNetworkArgs', 'ClusterPublicNetworkArgsDict', 'outputs.ClusterPublicNetwork']]]]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -907,6 +925,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the cluster is associated with.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterPublicNetworkArgs', 'ClusterPublicNetworkArgsDict', 'outputs.ClusterPublicNetwork']]]] public_networks: Public endpoint information.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the cluster should be created.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Kafka cluster.
         :param pulumi.Input[_builtins.str] status: The status of the cluster (e.g., "ready", "creating", "configuring").
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags to apply to the cluster.
         :param pulumi.Input[_builtins.str] updated_at: Date and time of cluster last update (RFC 3339 format).
@@ -930,6 +949,7 @@ class Cluster(pulumi.CustomResource):
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["public_networks"] = public_networks
         __props__.__dict__["region"] = region
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
@@ -953,6 +973,7 @@ class Cluster(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             public_networks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ClusterPublicNetworkArgs', 'ClusterPublicNetworkArgsDict', 'outputs.ClusterPublicNetwork']]]]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -972,6 +993,7 @@ class Cluster(pulumi.CustomResource):
         __props__["projectId"] = project_id
         __props__["publicNetworks"] = public_networks
         __props__["region"] = region
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
@@ -1068,6 +1090,14 @@ class Cluster(pulumi.CustomResource):
         `region`) The region in which the cluster should be created.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the Kafka cluster.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

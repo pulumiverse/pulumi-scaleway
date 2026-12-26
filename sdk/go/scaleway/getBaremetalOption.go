@@ -78,7 +78,9 @@ type GetBaremetalOptionResult struct {
 	// The name of the option.
 	Name     *string `pulumi:"name"`
 	OptionId *string `pulumi:"optionId"`
-	Zone     string  `pulumi:"zone"`
+	// The Scaleway Resource Name (SRN) of the option.
+	Srn  string `pulumi:"srn"`
+	Zone string `pulumi:"zone"`
 }
 
 func GetBaremetalOptionOutput(ctx *pulumi.Context, args GetBaremetalOptionOutputArgs, opts ...pulumi.InvokeOption) GetBaremetalOptionResultOutput {
@@ -132,6 +134,11 @@ func (o GetBaremetalOptionResultOutput) Name() pulumi.StringPtrOutput {
 
 func (o GetBaremetalOptionResultOutput) OptionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaremetalOptionResult) *string { return v.OptionId }).(pulumi.StringPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the option.
+func (o GetBaremetalOptionResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBaremetalOptionResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o GetBaremetalOptionResultOutput) Zone() pulumi.StringOutput {
