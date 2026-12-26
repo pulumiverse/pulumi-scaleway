@@ -27,7 +27,7 @@ class GetOfferResult:
     """
     A collection of values returned by getOffer.
     """
-    def __init__(__self__, bandwidth=None, commercial_range=None, cpu=None, disks=None, id=None, include_disabled=None, memories=None, name=None, offer_id=None, stock=None, subscription_period=None, zone=None):
+    def __init__(__self__, bandwidth=None, commercial_range=None, cpu=None, disks=None, id=None, include_disabled=None, memories=None, name=None, offer_id=None, srn=None, stock=None, subscription_period=None, zone=None):
         if bandwidth and not isinstance(bandwidth, int):
             raise TypeError("Expected argument 'bandwidth' to be a int")
         pulumi.set(__self__, "bandwidth", bandwidth)
@@ -55,6 +55,9 @@ class GetOfferResult:
         if offer_id and not isinstance(offer_id, str):
             raise TypeError("Expected argument 'offer_id' to be a str")
         pulumi.set(__self__, "offer_id", offer_id)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if stock and not isinstance(stock, str):
             raise TypeError("Expected argument 'stock' to be a str")
         pulumi.set(__self__, "stock", stock)
@@ -133,6 +136,14 @@ class GetOfferResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the offer.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def stock(self) -> _builtins.str:
         """
         Stock status for this offer. Possible values are: `empty`, `low` or `available`.
@@ -165,6 +176,7 @@ class AwaitableGetOfferResult(GetOfferResult):
             memories=self.memories,
             name=self.name,
             offer_id=self.offer_id,
+            srn=self.srn,
             stock=self.stock,
             subscription_period=self.subscription_period,
             zone=self.zone)
@@ -205,6 +217,7 @@ def get_offer(include_disabled: Optional[_builtins.bool] = None,
         memories=pulumi.get(__ret__, 'memories'),
         name=pulumi.get(__ret__, 'name'),
         offer_id=pulumi.get(__ret__, 'offer_id'),
+        srn=pulumi.get(__ret__, 'srn'),
         stock=pulumi.get(__ret__, 'stock'),
         subscription_period=pulumi.get(__ret__, 'subscription_period'),
         zone=pulumi.get(__ret__, 'zone'))
@@ -242,6 +255,7 @@ def get_offer_output(include_disabled: pulumi.Input[Optional[Optional[_builtins.
         memories=pulumi.get(__response__, 'memories'),
         name=pulumi.get(__response__, 'name'),
         offer_id=pulumi.get(__response__, 'offer_id'),
+        srn=pulumi.get(__response__, 'srn'),
         stock=pulumi.get(__response__, 'stock'),
         subscription_period=pulumi.get(__response__, 'subscription_period'),
         zone=pulumi.get(__response__, 'zone')))

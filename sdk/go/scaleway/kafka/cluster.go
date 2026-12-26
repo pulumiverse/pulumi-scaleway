@@ -212,6 +212,8 @@ type Cluster struct {
 	PublicNetworks ClusterPublicNetworkArrayOutput `pulumi:"publicNetworks"`
 	// `region`) The region in which the cluster should be created.
 	Region pulumi.StringOutput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the Kafka cluster.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The status of the cluster (e.g., "ready", "creating", "configuring").
 	Status pulumi.StringOutput `pulumi:"status"`
 	// List of tags to apply to the cluster.
@@ -302,6 +304,8 @@ type clusterState struct {
 	PublicNetworks []ClusterPublicNetwork `pulumi:"publicNetworks"`
 	// `region`) The region in which the cluster should be created.
 	Region *string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the Kafka cluster.
+	Srn *string `pulumi:"srn"`
 	// The status of the cluster (e.g., "ready", "creating", "configuring").
 	Status *string `pulumi:"status"`
 	// List of tags to apply to the cluster.
@@ -341,6 +345,8 @@ type ClusterState struct {
 	PublicNetworks ClusterPublicNetworkArrayInput
 	// `region`) The region in which the cluster should be created.
 	Region pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the Kafka cluster.
+	Srn pulumi.StringPtrInput
 	// The status of the cluster (e.g., "ready", "creating", "configuring").
 	Status pulumi.StringPtrInput
 	// List of tags to apply to the cluster.
@@ -570,6 +576,11 @@ func (o ClusterOutput) PublicNetworks() ClusterPublicNetworkArrayOutput {
 // `region`) The region in which the cluster should be created.
 func (o ClusterOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Kafka cluster.
+func (o ClusterOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The status of the cluster (e.g., "ready", "creating", "configuring").

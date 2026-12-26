@@ -126,6 +126,10 @@ namespace Pulumiverse.Scaleway.Iot
         public readonly string ProductPlan;
         public readonly string? ProjectId;
         public readonly string? Region;
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IoT Hub
+        /// </summary>
+        public readonly string Srn;
         public readonly string Status;
         public readonly string UpdatedAt;
 
@@ -169,6 +173,8 @@ namespace Pulumiverse.Scaleway.Iot
 
             string? region,
 
+            string srn,
+
             string status,
 
             string updatedAt)
@@ -192,6 +198,7 @@ namespace Pulumiverse.Scaleway.Iot
             ProductPlan = productPlan;
             ProjectId = projectId;
             Region = region;
+            Srn = srn;
             Status = status;
             UpdatedAt = updatedAt;
         }

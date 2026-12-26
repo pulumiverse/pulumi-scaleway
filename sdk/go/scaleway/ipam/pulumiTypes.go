@@ -355,6 +355,8 @@ func (o IpReverseArrayOutput) Index(i pulumi.IntInput) IpReverseOutput {
 type IpSource struct {
 	// The Private Network of the IP (if the IP is a private IP).
 	PrivateNetworkId *string `pulumi:"privateNetworkId"`
+	// Set to `true` to book a public regional IP.
+	Regional *bool `pulumi:"regional"`
 	// The Private Network subnet of the IP (if the IP is a private IP).
 	SubnetId *string `pulumi:"subnetId"`
 	// The zone of the IP (if the IP is public and zoned, rather than private and/or regional)
@@ -375,6 +377,8 @@ type IpSourceInput interface {
 type IpSourceArgs struct {
 	// The Private Network of the IP (if the IP is a private IP).
 	PrivateNetworkId pulumi.StringPtrInput `pulumi:"privateNetworkId"`
+	// Set to `true` to book a public regional IP.
+	Regional pulumi.BoolPtrInput `pulumi:"regional"`
 	// The Private Network subnet of the IP (if the IP is a private IP).
 	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
 	// The zone of the IP (if the IP is public and zoned, rather than private and/or regional)
@@ -435,6 +439,11 @@ func (o IpSourceOutput) ToIpSourceOutputWithContext(ctx context.Context) IpSourc
 // The Private Network of the IP (if the IP is a private IP).
 func (o IpSourceOutput) PrivateNetworkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IpSource) *string { return v.PrivateNetworkId }).(pulumi.StringPtrOutput)
+}
+
+// Set to `true` to book a public regional IP.
+func (o IpSourceOutput) Regional() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IpSource) *bool { return v.Regional }).(pulumi.BoolPtrOutput)
 }
 
 // The Private Network subnet of the IP (if the IP is a private IP).

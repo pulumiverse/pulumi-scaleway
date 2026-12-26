@@ -90,6 +90,8 @@ type Device struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The region you want to attach the resource to
 	Region pulumi.StringOutput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the IoT Device
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The current status of the device.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The date and time the device resource was updated.
@@ -163,6 +165,8 @@ type deviceState struct {
 	Name *string `pulumi:"name"`
 	// The region you want to attach the resource to
 	Region *string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the IoT Device
+	Srn *string `pulumi:"srn"`
 	// The current status of the device.
 	Status *string `pulumi:"status"`
 	// The date and time the device resource was updated.
@@ -198,6 +202,8 @@ type DeviceState struct {
 	Name pulumi.StringPtrInput
 	// The region you want to attach the resource to
 	Region pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the IoT Device
+	Srn pulumi.StringPtrInput
 	// The current status of the device.
 	Status pulumi.StringPtrInput
 	// The date and time the device resource was updated.
@@ -411,6 +417,11 @@ func (o DeviceOutput) Name() pulumi.StringOutput {
 // The region you want to attach the resource to
 func (o DeviceOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Device) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IoT Device
+func (o DeviceOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Device) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The current status of the device.

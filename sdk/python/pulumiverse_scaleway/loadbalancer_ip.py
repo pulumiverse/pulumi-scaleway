@@ -115,6 +115,7 @@ class _LoadbalancerIpState:
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  reverse: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -127,6 +128,7 @@ class _LoadbalancerIpState:
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the Project the IP is associated with.
         :param pulumi.Input[_builtins.str] region: The region of the resource
         :param pulumi.Input[_builtins.str] reverse: The reverse domain associated with this IP.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer IP.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with this IP.
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the IP should be reserved.
         """
@@ -144,6 +146,8 @@ class _LoadbalancerIpState:
             pulumi.set(__self__, "region", region)
         if reverse is not None:
             pulumi.set(__self__, "reverse", reverse)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if zone is not None:
@@ -232,6 +236,18 @@ class _LoadbalancerIpState:
     @reverse.setter
     def reverse(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "reverse", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer IP.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -396,6 +412,7 @@ class LoadbalancerIp(pulumi.CustomResource):
             __props__.__dict__["lb_id"] = None
             __props__.__dict__["organization_id"] = None
             __props__.__dict__["region"] = None
+            __props__.__dict__["srn"] = None
         super(LoadbalancerIp, __self__).__init__(
             'scaleway:index/loadbalancerIp:LoadbalancerIp',
             resource_name,
@@ -413,6 +430,7 @@ class LoadbalancerIp(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             reverse: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> 'LoadbalancerIp':
         """
@@ -429,6 +447,7 @@ class LoadbalancerIp(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the Project the IP is associated with.
         :param pulumi.Input[_builtins.str] region: The region of the resource
         :param pulumi.Input[_builtins.str] reverse: The reverse domain associated with this IP.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer IP.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with this IP.
         :param pulumi.Input[_builtins.str] zone: `zone`) The zone in which the IP should be reserved.
         """
@@ -443,6 +462,7 @@ class LoadbalancerIp(pulumi.CustomResource):
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["region"] = region
         __props__.__dict__["reverse"] = reverse
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["tags"] = tags
         __props__.__dict__["zone"] = zone
         return LoadbalancerIp(resource_name, opts=opts, __props__=__props__)
@@ -457,6 +477,7 @@ class LoadbalancerIp(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             reverse: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -467,6 +488,7 @@ class LoadbalancerIp(pulumi.CustomResource):
         __props__["projectId"] = project_id
         __props__["region"] = region
         __props__["reverse"] = reverse
+        __props__["srn"] = srn
         __props__["tags"] = tags
         __props__["zone"] = zone
         return pulumi.runtime.exists_resource(None, 'scaleway:index/loadbalancerIp:LoadbalancerIp', id, __props__, opts or pulumi.ResourceOptions())
@@ -526,6 +548,14 @@ class LoadbalancerIp(pulumi.CustomResource):
         The reverse domain associated with this IP.
         """
         return pulumi.get(self, "reverse")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer IP.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

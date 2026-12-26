@@ -332,7 +332,7 @@ namespace Pulumiverse.Scaleway.Elasticmetal
     public partial class Server : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `CloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+        /// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `CloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
         /// </summary>
         [Output("cloudInit")]
         public Output<string> CloudInit { get; private set; } = null!;
@@ -516,6 +516,12 @@ namespace Pulumiverse.Scaleway.Elasticmetal
         public Output<string> ServiceUser { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the server.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// List of SSH keys allowed to connect to the server.
         /// </summary>
         [Output("sshKeyIds")]
@@ -598,7 +604,7 @@ namespace Pulumiverse.Scaleway.Elasticmetal
     public sealed class ServerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `CloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+        /// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `CloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
         /// </summary>
         [Input("cloudInit")]
         public Input<string>? CloudInit { get; set; }
@@ -836,7 +842,7 @@ namespace Pulumiverse.Scaleway.Elasticmetal
     public sealed class ServerState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `CloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+        /// Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `CloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
         /// </summary>
         [Input("cloudInit")]
         public Input<string>? CloudInit { get; set; }
@@ -1094,6 +1100,12 @@ namespace Pulumiverse.Scaleway.Elasticmetal
         /// </summary>
         [Input("serviceUser")]
         public Input<string>? ServiceUser { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the server.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         [Input("sshKeyIds")]
         private InputList<string>? _sshKeyIds;

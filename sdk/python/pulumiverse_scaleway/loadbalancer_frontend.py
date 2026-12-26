@@ -225,6 +225,7 @@ class _LoadbalancerFrontendState:
                  inbound_port: pulumi.Input[Optional[_builtins.int]] = None,
                  lb_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  timeout_client: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -247,6 +248,7 @@ class _LoadbalancerFrontendState:
         :param pulumi.Input[_builtins.int] inbound_port: TCP port to listen to on the front side.
         :param pulumi.Input[_builtins.str] lb_id: The ID of the Load Balancer this frontend is attached to.
         :param pulumi.Input[_builtins.str] name: The ACL name. If not provided it will be randomly generated.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer frontend.
         :param pulumi.Input[_builtins.str] timeout_client: Maximum inactivity time on the client side. (e.g. `1s`)
         :param pulumi.Input[_builtins.str] updated_at: The date and time the frontend resource was updated.
         """
@@ -277,6 +279,8 @@ class _LoadbalancerFrontendState:
             pulumi.set(__self__, "lb_id", lb_id)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if timeout_client is not None:
             pulumi.set(__self__, "timeout_client", timeout_client)
         if updated_at is not None:
@@ -431,6 +435,18 @@ class _LoadbalancerFrontendState:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter(name="timeoutClient")
@@ -794,6 +810,7 @@ class LoadbalancerFrontend(pulumi.CustomResource):
             __props__.__dict__["timeout_client"] = timeout_client
             __props__.__dict__["certificate_id"] = None
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["updated_at"] = None
         super(LoadbalancerFrontend, __self__).__init__(
             'scaleway:index/loadbalancerFrontend:LoadbalancerFrontend',
@@ -817,6 +834,7 @@ class LoadbalancerFrontend(pulumi.CustomResource):
             inbound_port: pulumi.Input[Optional[_builtins.int]] = None,
             lb_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             timeout_client: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'LoadbalancerFrontend':
         """
@@ -843,6 +861,7 @@ class LoadbalancerFrontend(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] inbound_port: TCP port to listen to on the front side.
         :param pulumi.Input[_builtins.str] lb_id: The ID of the Load Balancer this frontend is attached to.
         :param pulumi.Input[_builtins.str] name: The ACL name. If not provided it will be randomly generated.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer frontend.
         :param pulumi.Input[_builtins.str] timeout_client: Maximum inactivity time on the client side. (e.g. `1s`)
         :param pulumi.Input[_builtins.str] updated_at: The date and time the frontend resource was updated.
         """
@@ -862,6 +881,7 @@ class LoadbalancerFrontend(pulumi.CustomResource):
         __props__.__dict__["inbound_port"] = inbound_port
         __props__.__dict__["lb_id"] = lb_id
         __props__.__dict__["name"] = name
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["timeout_client"] = timeout_client
         __props__.__dict__["updated_at"] = updated_at
         return LoadbalancerFrontend(resource_name, opts=opts, __props__=__props__)
@@ -881,6 +901,7 @@ class LoadbalancerFrontend(pulumi.CustomResource):
             inbound_port: pulumi.Input[Optional[_builtins.int]] = None,
             lb_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             timeout_client: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -896,6 +917,7 @@ class LoadbalancerFrontend(pulumi.CustomResource):
         __props__["inboundPort"] = inbound_port
         __props__["lbId"] = lb_id
         __props__["name"] = name
+        __props__["srn"] = srn
         __props__["timeoutClient"] = timeout_client
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'scaleway:index/loadbalancerFrontend:LoadbalancerFrontend', id, __props__, opts or pulumi.ResourceOptions())
@@ -1001,6 +1023,14 @@ class LoadbalancerFrontend(pulumi.CustomResource):
         The ACL name. If not provided it will be randomly generated.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="timeoutClient")

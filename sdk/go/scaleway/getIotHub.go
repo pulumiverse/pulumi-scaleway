@@ -60,8 +60,10 @@ type LookupIotHubResult struct {
 	ProductPlan    string  `pulumi:"productPlan"`
 	ProjectId      *string `pulumi:"projectId"`
 	Region         *string `pulumi:"region"`
-	Status         string  `pulumi:"status"`
-	UpdatedAt      string  `pulumi:"updatedAt"`
+	// The Scaleway Resource Name (SRN) of the IoT Hub
+	Srn       string `pulumi:"srn"`
+	Status    string `pulumi:"status"`
+	UpdatedAt string `pulumi:"updatedAt"`
 }
 
 func LookupIotHubOutput(ctx *pulumi.Context, args LookupIotHubOutputArgs, opts ...pulumi.InvokeOption) LookupIotHubResultOutput {
@@ -177,6 +179,11 @@ func (o LookupIotHubResultOutput) ProjectId() pulumi.StringPtrOutput {
 
 func (o LookupIotHubResultOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupIotHubResult) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IoT Hub
+func (o LookupIotHubResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIotHubResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupIotHubResultOutput) Status() pulumi.StringOutput {

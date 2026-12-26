@@ -27,7 +27,7 @@ class GetFrontendResult:
     """
     A collection of values returned by getFrontend.
     """
-    def __init__(__self__, acls=None, backend_id=None, certificate_id=None, certificate_ids=None, connection_rate_limit=None, created_at=None, enable_access_logs=None, enable_http3=None, external_acls=None, frontend_id=None, id=None, inbound_port=None, lb_id=None, name=None, timeout_client=None, updated_at=None):
+    def __init__(__self__, acls=None, backend_id=None, certificate_id=None, certificate_ids=None, connection_rate_limit=None, created_at=None, enable_access_logs=None, enable_http3=None, external_acls=None, frontend_id=None, id=None, inbound_port=None, lb_id=None, name=None, srn=None, timeout_client=None, updated_at=None):
         if acls and not isinstance(acls, list):
             raise TypeError("Expected argument 'acls' to be a list")
         pulumi.set(__self__, "acls", acls)
@@ -70,6 +70,9 @@ class GetFrontendResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if timeout_client and not isinstance(timeout_client, str):
             raise TypeError("Expected argument 'timeout_client' to be a str")
         pulumi.set(__self__, "timeout_client", timeout_client)
@@ -151,6 +154,11 @@ class GetFrontendResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
     @pulumi.getter(name="timeoutClient")
     def timeout_client(self) -> _builtins.str:
         return pulumi.get(self, "timeout_client")
@@ -181,6 +189,7 @@ class AwaitableGetFrontendResult(GetFrontendResult):
             inbound_port=self.inbound_port,
             lb_id=self.lb_id,
             name=self.name,
+            srn=self.srn,
             timeout_client=self.timeout_client,
             updated_at=self.updated_at)
 
@@ -249,6 +258,7 @@ def get_frontend(frontend_id: Optional[_builtins.str] = None,
         inbound_port=pulumi.get(__ret__, 'inbound_port'),
         lb_id=pulumi.get(__ret__, 'lb_id'),
         name=pulumi.get(__ret__, 'name'),
+        srn=pulumi.get(__ret__, 'srn'),
         timeout_client=pulumi.get(__ret__, 'timeout_client'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_frontend_output(frontend_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -314,5 +324,6 @@ def get_frontend_output(frontend_id: pulumi.Input[Optional[Optional[_builtins.st
         inbound_port=pulumi.get(__response__, 'inbound_port'),
         lb_id=pulumi.get(__response__, 'lb_id'),
         name=pulumi.get(__response__, 'name'),
+        srn=pulumi.get(__response__, 'srn'),
         timeout_client=pulumi.get(__response__, 'timeout_client'),
         updated_at=pulumi.get(__response__, 'updated_at')))

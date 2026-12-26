@@ -71,6 +71,8 @@ type Snapshot struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// The size of the MongoDB® snapshot in bytes.
 	Size pulumi.IntOutput `pulumi:"size"`
+	// The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The date and time of the last update of the MongoDB® snapshot.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// The type of volume used for the MongoDB® snapshot.
@@ -137,6 +139,8 @@ type snapshotState struct {
 	Region *string `pulumi:"region"`
 	// The size of the MongoDB® snapshot in bytes.
 	Size *int `pulumi:"size"`
+	// The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+	Srn *string `pulumi:"srn"`
 	// The date and time of the last update of the MongoDB® snapshot.
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// The type of volume used for the MongoDB® snapshot.
@@ -162,6 +166,8 @@ type SnapshotState struct {
 	Region pulumi.StringPtrInput
 	// The size of the MongoDB® snapshot in bytes.
 	Size pulumi.IntPtrInput
+	// The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+	Srn pulumi.StringPtrInput
 	// The date and time of the last update of the MongoDB® snapshot.
 	UpdatedAt pulumi.StringPtrInput
 	// The type of volume used for the MongoDB® snapshot.
@@ -332,6 +338,11 @@ func (o SnapshotOutput) Region() pulumi.StringOutput {
 // The size of the MongoDB® snapshot in bytes.
 func (o SnapshotOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.IntOutput { return v.Size }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the MongoDB® snapshot.
+func (o SnapshotOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The date and time of the last update of the MongoDB® snapshot.

@@ -113,6 +113,10 @@ export class Acl extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * IsDate and time of ACL's update (RFC 3339 format)
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
@@ -137,6 +141,7 @@ export class Acl extends pulumi.CustomResource {
             resourceInputs["index"] = state?.index;
             resourceInputs["match"] = state?.match;
             resourceInputs["name"] = state?.name;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
             const args = argsOrState as AclArgs | undefined;
@@ -156,6 +161,7 @@ export class Acl extends pulumi.CustomResource {
             resourceInputs["match"] = args?.match;
             resourceInputs["name"] = args?.name;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -197,6 +203,10 @@ export interface AclState {
      * The ACL name. If not provided it will be randomly generated.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * IsDate and time of ACL's update (RFC 3339 format)
      */

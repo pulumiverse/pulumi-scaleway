@@ -407,6 +407,14 @@ _utilities.register(
  },
  {
   "pkg": "scaleway",
+  "mod": "audittrail/trail",
+  "fqn": "pulumiverse_scaleway.audittrail",
+  "classes": {
+   "scaleway:audittrail/trail:Trail": "Trail"
+  }
+ },
+ {
+  "pkg": "scaleway",
   "mod": "autoscaling/group",
   "fqn": "pulumiverse_scaleway.autoscaling",
   "classes": {

@@ -219,6 +219,10 @@ export class Frontend extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * Maximum inactivity time on the client side. (e.g. `1s`)
      */
     declare public readonly timeoutClient: pulumi.Output<string | undefined>;
@@ -252,6 +256,7 @@ export class Frontend extends pulumi.CustomResource {
             resourceInputs["inboundPort"] = state?.inboundPort;
             resourceInputs["lbId"] = state?.lbId;
             resourceInputs["name"] = state?.name;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["timeoutClient"] = state?.timeoutClient;
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
@@ -278,6 +283,7 @@ export class Frontend extends pulumi.CustomResource {
             resourceInputs["timeoutClient"] = args?.timeoutClient;
             resourceInputs["certificateId"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -346,6 +352,10 @@ export interface FrontendState {
      * The ACL name. If not provided it will be randomly generated.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * Maximum inactivity time on the client side. (e.g. `1s`)
      */

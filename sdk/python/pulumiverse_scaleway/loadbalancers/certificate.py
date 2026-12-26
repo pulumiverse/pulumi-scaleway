@@ -101,6 +101,7 @@ class _CertificateState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  not_valid_after: pulumi.Input[Optional[_builtins.str]] = None,
                  not_valid_before: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  subject_alternative_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
@@ -114,6 +115,7 @@ class _CertificateState:
         :param pulumi.Input[_builtins.str] name: The name of the load-balancer certificate
         :param pulumi.Input[_builtins.str] not_valid_after: The not valid after validity bound timestamp
         :param pulumi.Input[_builtins.str] not_valid_before: The not valid before validity bound timestamp
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer certificate.
         :param pulumi.Input[_builtins.str] status: Certificate status
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subject_alternative_names: The alternative domain names of the certificate
         """
@@ -133,6 +135,8 @@ class _CertificateState:
             pulumi.set(__self__, "not_valid_after", not_valid_after)
         if not_valid_before is not None:
             pulumi.set(__self__, "not_valid_before", not_valid_before)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if subject_alternative_names is not None:
@@ -233,6 +237,18 @@ class _CertificateState:
     @not_valid_before.setter
     def not_valid_before(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "not_valid_before", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -399,6 +415,7 @@ class Certificate(pulumi.CustomResource):
             __props__.__dict__["fingerprint"] = None
             __props__.__dict__["not_valid_after"] = None
             __props__.__dict__["not_valid_before"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["subject_alternative_names"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/loadbalancerCertificate:LoadbalancerCertificate")])
@@ -421,6 +438,7 @@ class Certificate(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             not_valid_after: pulumi.Input[Optional[_builtins.str]] = None,
             not_valid_before: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             subject_alternative_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'Certificate':
         """
@@ -438,6 +456,7 @@ class Certificate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the load-balancer certificate
         :param pulumi.Input[_builtins.str] not_valid_after: The not valid after validity bound timestamp
         :param pulumi.Input[_builtins.str] not_valid_before: The not valid before validity bound timestamp
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer certificate.
         :param pulumi.Input[_builtins.str] status: Certificate status
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subject_alternative_names: The alternative domain names of the certificate
         """
@@ -453,6 +472,7 @@ class Certificate(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["not_valid_after"] = not_valid_after
         __props__.__dict__["not_valid_before"] = not_valid_before
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["subject_alternative_names"] = subject_alternative_names
         return Certificate(resource_name, opts=opts, __props__=__props__)
@@ -468,6 +488,7 @@ class Certificate(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             not_valid_after: pulumi.Input[Optional[_builtins.str]] = None,
             not_valid_before: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             subject_alternative_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -479,6 +500,7 @@ class Certificate(pulumi.CustomResource):
         __props__["name"] = name
         __props__["notValidAfter"] = not_valid_after
         __props__["notValidBefore"] = not_valid_before
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["subjectAlternativeNames"] = subject_alternative_names
         return pulumi.runtime.exists_resource(None, 'scaleway:loadbalancers/certificate:Certificate', id, __props__, opts or pulumi.ResourceOptions())
@@ -546,6 +568,14 @@ class Certificate(pulumi.CustomResource):
         The not valid before validity bound timestamp
         """
         return pulumi.get(self, "not_valid_before")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

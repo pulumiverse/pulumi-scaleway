@@ -209,6 +209,8 @@ type Route struct {
 	Rest RouteRestPtrOutput `pulumi:"rest"`
 	// Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
 	S3 RouteS3PtrOutput `pulumi:"s3"`
+	// The Scaleway Resource Name (SRN) of the IoT Route
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
 	Topic pulumi.StringOutput `pulumi:"topic"`
 }
@@ -269,6 +271,8 @@ type routeState struct {
 	Rest *RouteRest `pulumi:"rest"`
 	// Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
 	S3 *RouteS3 `pulumi:"s3"`
+	// The Scaleway Resource Name (SRN) of the IoT Route
+	Srn *string `pulumi:"srn"`
 	// The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
 	Topic *string `pulumi:"topic"`
 }
@@ -288,6 +292,8 @@ type RouteState struct {
 	Rest RouteRestPtrInput
 	// Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
 	S3 RouteS3PtrInput
+	// The Scaleway Resource Name (SRN) of the IoT Route
+	Srn pulumi.StringPtrInput
 	// The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
 	Topic pulumi.StringPtrInput
 }
@@ -457,6 +463,11 @@ func (o RouteOutput) Rest() RouteRestPtrOutput {
 // Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
 func (o RouteOutput) S3() RouteS3PtrOutput {
 	return o.ApplyT(func(v *Route) RouteS3PtrOutput { return v.S3 }).(RouteS3PtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IoT Route
+func (o RouteOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Route) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).

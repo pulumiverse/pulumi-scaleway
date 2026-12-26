@@ -43,6 +43,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly bool MatchSubdomains;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the route.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The date on which the route was last updated (RFC 3339 format).
         /// </summary>
         public readonly string UpdateAt;
@@ -63,6 +67,8 @@ namespace Pulumiverse.Scaleway.Outputs
 
             bool matchSubdomains,
 
+            string srn,
+
             string updateAt)
         {
             BackendId = backendId;
@@ -72,6 +78,7 @@ namespace Pulumiverse.Scaleway.Outputs
             MatchHostHeader = matchHostHeader;
             MatchSni = matchSni;
             MatchSubdomains = matchSubdomains;
+            Srn = srn;
             UpdateAt = updateAt;
         }
     }

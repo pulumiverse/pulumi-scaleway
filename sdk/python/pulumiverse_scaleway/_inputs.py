@@ -7083,6 +7083,10 @@ class IpamIpSourceArgsDict(TypedDict):
     """
     The Private Network of the IP (if the IP is a private IP).
     """
+    regional: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Set to `true` to book a public regional IP.
+    """
     subnet_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Private Network subnet of the IP (if the IP is a private IP).
@@ -7096,15 +7100,19 @@ class IpamIpSourceArgsDict(TypedDict):
 class IpamIpSourceArgs:
     def __init__(__self__, *,
                  private_network_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 regional: pulumi.Input[Optional[_builtins.bool]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zonal: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] private_network_id: The Private Network of the IP (if the IP is a private IP).
+        :param pulumi.Input[_builtins.bool] regional: Set to `true` to book a public regional IP.
         :param pulumi.Input[_builtins.str] subnet_id: The Private Network subnet of the IP (if the IP is a private IP).
         :param pulumi.Input[_builtins.str] zonal: The zone of the IP (if the IP is public and zoned, rather than private and/or regional)
         """
         if private_network_id is not None:
             pulumi.set(__self__, "private_network_id", private_network_id)
+        if regional is not None:
+            pulumi.set(__self__, "regional", regional)
         if subnet_id is not None:
             pulumi.set(__self__, "subnet_id", subnet_id)
         if zonal is not None:
@@ -7121,6 +7129,18 @@ class IpamIpSourceArgs:
     @private_network_id.setter
     def private_network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_network_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regional(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Set to `true` to book a public regional IP.
+        """
+        return pulumi.get(self, "regional")
+
+    @regional.setter
+    def regional(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regional", value)
 
     @_builtins.property
     @pulumi.getter(name="subnetId")

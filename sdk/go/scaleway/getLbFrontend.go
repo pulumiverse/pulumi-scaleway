@@ -111,6 +111,7 @@ type GetLbFrontendResult struct {
 	InboundPort   int     `pulumi:"inboundPort"`
 	LbId          *string `pulumi:"lbId"`
 	Name          *string `pulumi:"name"`
+	Srn           string  `pulumi:"srn"`
 	TimeoutClient string  `pulumi:"timeoutClient"`
 	UpdatedAt     string  `pulumi:"updatedAt"`
 }
@@ -206,6 +207,10 @@ func (o GetLbFrontendResultOutput) LbId() pulumi.StringPtrOutput {
 
 func (o GetLbFrontendResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLbFrontendResult) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o GetLbFrontendResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbFrontendResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o GetLbFrontendResultOutput) TimeoutClient() pulumi.StringOutput {

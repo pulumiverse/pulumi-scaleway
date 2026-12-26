@@ -223,6 +223,12 @@ namespace Pulumiverse.Scaleway
         public Output<ImmutableArray<string>> ServerIps { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer backend.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// Enables SSL between load balancer and backend servers
         /// </summary>
         [Output("sslBridging")]
@@ -666,6 +672,12 @@ namespace Pulumiverse.Scaleway
             get => _serverIps ?? (_serverIps = new InputList<string>());
             set => _serverIps = value;
         }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer backend.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// Enables SSL between load balancer and backend servers

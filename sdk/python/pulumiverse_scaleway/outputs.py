@@ -5420,15 +5420,19 @@ class IpamIpSource(dict):
 
     def __init__(__self__, *,
                  private_network_id: Optional[_builtins.str] = None,
+                 regional: Optional[_builtins.bool] = None,
                  subnet_id: Optional[_builtins.str] = None,
                  zonal: Optional[_builtins.str] = None):
         """
         :param _builtins.str private_network_id: The Private Network of the IP (if the IP is a private IP).
+        :param _builtins.bool regional: Set to `true` to book a public regional IP.
         :param _builtins.str subnet_id: The Private Network subnet of the IP (if the IP is a private IP).
         :param _builtins.str zonal: The zone of the IP (if the IP is public and zoned, rather than private and/or regional)
         """
         if private_network_id is not None:
             pulumi.set(__self__, "private_network_id", private_network_id)
+        if regional is not None:
+            pulumi.set(__self__, "regional", regional)
         if subnet_id is not None:
             pulumi.set(__self__, "subnet_id", subnet_id)
         if zonal is not None:
@@ -5441,6 +5445,14 @@ class IpamIpSource(dict):
         The Private Network of the IP (if the IP is a private IP).
         """
         return pulumi.get(self, "private_network_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def regional(self) -> Optional[_builtins.bool]:
+        """
+        Set to `true` to book a public regional IP.
+        """
+        return pulumi.get(self, "regional")
 
     @_builtins.property
     @pulumi.getter(name="subnetId")
@@ -13113,6 +13125,7 @@ class GetLbAclsAclResult(dict):
                  index: _builtins.int,
                  matches: Sequence['outputs.GetLbAclsAclMatchResult'],
                  name: _builtins.str,
+                 srn: _builtins.str,
                  update_at: _builtins.str):
         """
         :param Sequence['GetLbAclsAclActionArgs'] actions: The action to be undertaken when an ACL filter matches.
@@ -13125,6 +13138,7 @@ class GetLbAclsAclResult(dict):
         :param _builtins.int index: The priority of this ACL in the ordered list.
         :param Sequence['GetLbAclsAclMatchArgs'] matches: The ACL match rule.
         :param _builtins.str name: The ACL name to filter for. ACLs with a matching name are listed.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the ACL.
         :param _builtins.str update_at: The date on which the ACL was last updated (RFC 3339 format).
         """
         pulumi.set(__self__, "actions", actions)
@@ -13135,6 +13149,7 @@ class GetLbAclsAclResult(dict):
         pulumi.set(__self__, "index", index)
         pulumi.set(__self__, "matches", matches)
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "update_at", update_at)
 
     @_builtins.property
@@ -13202,6 +13217,14 @@ class GetLbAclsAclResult(dict):
         The ACL name to filter for. ACLs with a matching name are listed.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the ACL.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="updateAt")
@@ -13445,6 +13468,7 @@ class GetLbBackendsBackendResult(dict):
                  on_marked_down_action: _builtins.str,
                  proxy_protocol: _builtins.str,
                  server_ips: Sequence[_builtins.str],
+                 srn: _builtins.str,
                  ssl_bridging: _builtins.bool,
                  sticky_sessions: _builtins.str,
                  sticky_sessions_cookie_name: _builtins.str,
@@ -13473,6 +13497,7 @@ class GetLbBackendsBackendResult(dict):
         :param _builtins.str on_marked_down_action: Modify what occurs when a backend server is marked down.
         :param _builtins.str proxy_protocol: The type of PROXY protocol.
         :param Sequence[_builtins.str] server_ips: List of backend server IP addresses.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the backend.
         :param _builtins.bool ssl_bridging: Enables SSL between Load Balancer and backend servers.
         :param _builtins.str sticky_sessions: Enables cookie-based session persistence.
         :param _builtins.str sticky_sessions_cookie_name: Cookie name for sticky sessions.
@@ -13501,6 +13526,7 @@ class GetLbBackendsBackendResult(dict):
         pulumi.set(__self__, "on_marked_down_action", on_marked_down_action)
         pulumi.set(__self__, "proxy_protocol", proxy_protocol)
         pulumi.set(__self__, "server_ips", server_ips)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "ssl_bridging", ssl_bridging)
         pulumi.set(__self__, "sticky_sessions", sticky_sessions)
         pulumi.set(__self__, "sticky_sessions_cookie_name", sticky_sessions_cookie_name)
@@ -13668,6 +13694,14 @@ class GetLbBackendsBackendResult(dict):
         List of backend server IP addresses.
         """
         return pulumi.get(self, "server_ips")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the backend.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="sslBridging")
@@ -14024,6 +14058,7 @@ class GetLbFrontendsFrontendResult(dict):
                  inbound_port: _builtins.int,
                  lb_id: _builtins.str,
                  name: _builtins.str,
+                 srn: _builtins.str,
                  timeout_client: _builtins.str,
                  update_at: _builtins.str):
         """
@@ -14039,6 +14074,7 @@ class GetLbFrontendsFrontendResult(dict):
         :param _builtins.int inbound_port: TCP port the frontend listens to.
         :param _builtins.str lb_id: The Load Balancer ID this frontend is attached to. Frontends with a matching ID are listed.
         :param _builtins.str name: The frontend name to filter for. Frontends with a matching name are listed.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the frontend.
         :param _builtins.str timeout_client: Maximum inactivity time on the client side.
         :param _builtins.str update_at: The date on which the frontend was last updated (RFC 3339 format).
         """
@@ -14052,6 +14088,7 @@ class GetLbFrontendsFrontendResult(dict):
         pulumi.set(__self__, "inbound_port", inbound_port)
         pulumi.set(__self__, "lb_id", lb_id)
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "timeout_client", timeout_client)
         pulumi.set(__self__, "update_at", update_at)
 
@@ -14138,6 +14175,14 @@ class GetLbFrontendsFrontendResult(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the frontend.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
     @pulumi.getter(name="timeoutClient")
     def timeout_client(self) -> _builtins.str:
         """
@@ -14163,6 +14208,7 @@ class GetLbIpsIpResult(dict):
                  organization_id: _builtins.str,
                  project_id: _builtins.str,
                  reverse: _builtins.str,
+                 srn: _builtins.str,
                  tags: Sequence[_builtins.str],
                  zone: _builtins.str):
         """
@@ -14172,6 +14218,7 @@ class GetLbIpsIpResult(dict):
         :param _builtins.str organization_id: The ID of the Organization the Load Balancer is associated with.
         :param _builtins.str project_id: The ID of the Project the Load Balancer is associated with.
         :param _builtins.str reverse: The reverse domain associated with this IP.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the IP.
         :param Sequence[_builtins.str] tags: List of tags used as filter. IPs with these exact tags are listed.
         :param _builtins.str zone: `zone`) The zone in which the IPs exist.
         """
@@ -14181,6 +14228,7 @@ class GetLbIpsIpResult(dict):
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "reverse", reverse)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "zone", zone)
 
@@ -14234,6 +14282,14 @@ class GetLbIpsIpResult(dict):
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the IP.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
         List of tags used as filter. IPs with these exact tags are listed.
@@ -14259,6 +14315,7 @@ class GetLbRoutesRouteResult(dict):
                  match_host_header: _builtins.str,
                  match_sni: _builtins.str,
                  match_subdomains: _builtins.bool,
+                 srn: _builtins.str,
                  update_at: _builtins.str):
         """
         :param _builtins.str backend_id: The backend ID to redirect to
@@ -14268,6 +14325,7 @@ class GetLbRoutesRouteResult(dict):
         :param _builtins.str match_host_header: Specifies the host of the server to which the request is being sent.
         :param _builtins.str match_sni: Server Name Indication TLS extension field from an incoming connection made via an SSL/TLS transport layer.
         :param _builtins.bool match_subdomains: If true, all subdomains will match.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the route.
         :param _builtins.str update_at: The date on which the route was last updated (RFC 3339 format).
         """
         pulumi.set(__self__, "backend_id", backend_id)
@@ -14277,6 +14335,7 @@ class GetLbRoutesRouteResult(dict):
         pulumi.set(__self__, "match_host_header", match_host_header)
         pulumi.set(__self__, "match_sni", match_sni)
         pulumi.set(__self__, "match_subdomains", match_subdomains)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "update_at", update_at)
 
     @_builtins.property
@@ -14336,6 +14395,14 @@ class GetLbRoutesRouteResult(dict):
         return pulumi.get(self, "match_subdomains")
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the route.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
     @pulumi.getter(name="updateAt")
     def update_at(self) -> _builtins.str:
         """
@@ -14353,12 +14420,14 @@ class GetLbsLbResult(dict):
                  frontend_count: _builtins.int,
                  id: _builtins.str,
                  instances: Sequence['outputs.GetLbsLbInstanceResult'],
+                 ipam_ip_ids: Sequence[_builtins.str],
                  ips: Sequence['outputs.GetLbsLbIpResult'],
                  name: _builtins.str,
                  organization_id: _builtins.str,
                  private_network_count: _builtins.int,
                  project_id: _builtins.str,
                  route_count: _builtins.int,
+                 srn: _builtins.str,
                  ssl_compatibility_level: _builtins.str,
                  status: _builtins.str,
                  subscriber: _builtins.str,
@@ -14373,12 +14442,14 @@ class GetLbsLbResult(dict):
         :param _builtins.int frontend_count: Number of frontends the Load Balancer has.
         :param _builtins.str id: The ID of the Load Balancer.
         :param Sequence['GetLbsLbInstanceArgs'] instances: List of underlying Instances.
-        :param Sequence['GetLbsLbIpArgs'] ips: List of IPs attached to the Load Balancer.
+        :param Sequence[_builtins.str] ipam_ip_ids: List of IPAM public IP IDs attached to the Load Balancer.
+        :param Sequence['GetLbsLbIpArgs'] ips: List of flexible IPs attached to the Load Balancer.
         :param _builtins.str name: The Load Balancer name to filter for. Load Balancers with a matching name are listed.
         :param _builtins.str organization_id: The ID of the Organization the Load Balancer is associated with.
         :param _builtins.int private_network_count: Number of Private Networks attached to the Load balancer.
         :param _builtins.str project_id: The ID of the Project the Load Balancer is associated with.
         :param _builtins.int route_count: Number of routes the Load balancer has.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the Load Balancer.
         :param _builtins.str ssl_compatibility_level: Determines the minimal SSL version which needs to be supported on the client side.
         :param _builtins.str status: The state of the Load Balancer Instance. Possible values are: `unknown`, `ready`, `pending`, `stopped`, `error`, `locked` and `migrating`.
         :param _builtins.str subscriber: The subscriber information.
@@ -14393,12 +14464,14 @@ class GetLbsLbResult(dict):
         pulumi.set(__self__, "frontend_count", frontend_count)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "instances", instances)
+        pulumi.set(__self__, "ipam_ip_ids", ipam_ip_ids)
         pulumi.set(__self__, "ips", ips)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "private_network_count", private_network_count)
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "route_count", route_count)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "ssl_compatibility_level", ssl_compatibility_level)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "subscriber", subscriber)
@@ -14456,10 +14529,18 @@ class GetLbsLbResult(dict):
         return pulumi.get(self, "instances")
 
     @_builtins.property
+    @pulumi.getter(name="ipamIpIds")
+    def ipam_ip_ids(self) -> Sequence[_builtins.str]:
+        """
+        List of IPAM public IP IDs attached to the Load Balancer.
+        """
+        return pulumi.get(self, "ipam_ip_ids")
+
+    @_builtins.property
     @pulumi.getter
     def ips(self) -> Sequence['outputs.GetLbsLbIpResult']:
         """
-        List of IPs attached to the Load Balancer.
+        List of flexible IPs attached to the Load Balancer.
         """
         return pulumi.get(self, "ips")
 
@@ -14502,6 +14583,14 @@ class GetLbsLbResult(dict):
         Number of routes the Load balancer has.
         """
         return pulumi.get(self, "route_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="sslCompatibilityLevel")
@@ -16174,6 +16263,7 @@ class GetVpcsVpcResult(dict):
                  organization_id: _builtins.str,
                  project_id: _builtins.str,
                  region: _builtins.str,
+                 srn: _builtins.str,
                  tags: Sequence[_builtins.str],
                  update_at: _builtins.str):
         """
@@ -16185,6 +16275,7 @@ class GetVpcsVpcResult(dict):
         :param _builtins.str organization_id: The Organization ID the VPC is associated with.
         :param _builtins.str project_id: The ID of the Project the VPC is associated with.
         :param _builtins.str region: `region`). The region in which the VPCs exist.
+        :param _builtins.str srn: The Scaleway Resource Name (SRN) of the VPC
         :param Sequence[_builtins.str] tags: List of tags to filter for. VPCs with these exact tags are listed.
         :param _builtins.str update_at: Date on which the VPC was last updated (RFC 3339 format)
         """
@@ -16195,6 +16286,7 @@ class GetVpcsVpcResult(dict):
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "srn", srn)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "update_at", update_at)
 
@@ -16254,6 +16346,14 @@ class GetVpcsVpcResult(dict):
         `region`). The region in which the VPCs exist.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the VPC
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

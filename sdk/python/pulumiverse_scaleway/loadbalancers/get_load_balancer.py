@@ -27,7 +27,7 @@ class GetLoadBalancerResult:
     """
     A collection of values returned by getLoadBalancer.
     """
-    def __init__(__self__, assign_flexible_ip=None, assign_flexible_ipv6=None, description=None, external_private_networks=None, id=None, ip_address=None, ip_id=None, ip_ids=None, ipv6_address=None, lb_id=None, name=None, organization_id=None, private_ips=None, private_networks=None, project_id=None, region=None, release_ip=None, ssl_compatibility_level=None, tags=None, type=None, zone=None):
+    def __init__(__self__, assign_flexible_ip=None, assign_flexible_ipv6=None, description=None, external_private_networks=None, id=None, ip_address=None, ip_id=None, ip_ids=None, ipam_ip_ids=None, ipv6_address=None, lb_id=None, name=None, organization_id=None, private_ips=None, private_networks=None, project_id=None, region=None, release_ip=None, srn=None, ssl_compatibility_level=None, tags=None, type=None, zone=None):
         if assign_flexible_ip and not isinstance(assign_flexible_ip, bool):
             raise TypeError("Expected argument 'assign_flexible_ip' to be a bool")
         pulumi.set(__self__, "assign_flexible_ip", assign_flexible_ip)
@@ -52,6 +52,9 @@ class GetLoadBalancerResult:
         if ip_ids and not isinstance(ip_ids, list):
             raise TypeError("Expected argument 'ip_ids' to be a list")
         pulumi.set(__self__, "ip_ids", ip_ids)
+        if ipam_ip_ids and not isinstance(ipam_ip_ids, list):
+            raise TypeError("Expected argument 'ipam_ip_ids' to be a list")
+        pulumi.set(__self__, "ipam_ip_ids", ipam_ip_ids)
         if ipv6_address and not isinstance(ipv6_address, str):
             raise TypeError("Expected argument 'ipv6_address' to be a str")
         pulumi.set(__self__, "ipv6_address", ipv6_address)
@@ -79,6 +82,9 @@ class GetLoadBalancerResult:
         if release_ip and not isinstance(release_ip, bool):
             raise TypeError("Expected argument 'release_ip' to be a bool")
         pulumi.set(__self__, "release_ip", release_ip)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if ssl_compatibility_level and not isinstance(ssl_compatibility_level, str):
             raise TypeError("Expected argument 'ssl_compatibility_level' to be a str")
         pulumi.set(__self__, "ssl_compatibility_level", ssl_compatibility_level)
@@ -139,6 +145,11 @@ class GetLoadBalancerResult:
         return pulumi.get(self, "ip_ids")
 
     @_builtins.property
+    @pulumi.getter(name="ipamIpIds")
+    def ipam_ip_ids(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "ipam_ip_ids")
+
+    @_builtins.property
     @pulumi.getter(name="ipv6Address")
     def ipv6_address(self) -> _builtins.str:
         return pulumi.get(self, "ipv6_address")
@@ -184,6 +195,14 @@ class GetLoadBalancerResult:
         return pulumi.get(self, "release_ip")
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
     @pulumi.getter(name="sslCompatibilityLevel")
     def ssl_compatibility_level(self) -> _builtins.str:
         return pulumi.get(self, "ssl_compatibility_level")
@@ -227,6 +246,7 @@ class AwaitableGetLoadBalancerResult(GetLoadBalancerResult):
             ip_address=self.ip_address,
             ip_id=self.ip_id,
             ip_ids=self.ip_ids,
+            ipam_ip_ids=self.ipam_ip_ids,
             ipv6_address=self.ipv6_address,
             lb_id=self.lb_id,
             name=self.name,
@@ -236,6 +256,7 @@ class AwaitableGetLoadBalancerResult(GetLoadBalancerResult):
             project_id=self.project_id,
             region=self.region,
             release_ip=self.release_ip,
+            srn=self.srn,
             ssl_compatibility_level=self.ssl_compatibility_level,
             tags=self.tags,
             type=self.type,
@@ -288,6 +309,7 @@ def get_load_balancer(lb_id: Optional[_builtins.str] = None,
         ip_address=pulumi.get(__ret__, 'ip_address'),
         ip_id=pulumi.get(__ret__, 'ip_id'),
         ip_ids=pulumi.get(__ret__, 'ip_ids'),
+        ipam_ip_ids=pulumi.get(__ret__, 'ipam_ip_ids'),
         ipv6_address=pulumi.get(__ret__, 'ipv6_address'),
         lb_id=pulumi.get(__ret__, 'lb_id'),
         name=pulumi.get(__ret__, 'name'),
@@ -297,6 +319,7 @@ def get_load_balancer(lb_id: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         region=pulumi.get(__ret__, 'region'),
         release_ip=pulumi.get(__ret__, 'release_ip'),
+        srn=pulumi.get(__ret__, 'srn'),
         ssl_compatibility_level=pulumi.get(__ret__, 'ssl_compatibility_level'),
         tags=pulumi.get(__ret__, 'tags'),
         type=pulumi.get(__ret__, 'type'),
@@ -346,6 +369,7 @@ def get_load_balancer_output(lb_id: pulumi.Input[Optional[Optional[_builtins.str
         ip_address=pulumi.get(__response__, 'ip_address'),
         ip_id=pulumi.get(__response__, 'ip_id'),
         ip_ids=pulumi.get(__response__, 'ip_ids'),
+        ipam_ip_ids=pulumi.get(__response__, 'ipam_ip_ids'),
         ipv6_address=pulumi.get(__response__, 'ipv6_address'),
         lb_id=pulumi.get(__response__, 'lb_id'),
         name=pulumi.get(__response__, 'name'),
@@ -355,6 +379,7 @@ def get_load_balancer_output(lb_id: pulumi.Input[Optional[Optional[_builtins.str
         project_id=pulumi.get(__response__, 'project_id'),
         region=pulumi.get(__response__, 'region'),
         release_ip=pulumi.get(__response__, 'release_ip'),
+        srn=pulumi.get(__response__, 'srn'),
         ssl_compatibility_level=pulumi.get(__response__, 'ssl_compatibility_level'),
         tags=pulumi.get(__response__, 'tags'),
         type=pulumi.get(__response__, 'type'),

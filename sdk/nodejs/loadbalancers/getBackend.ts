@@ -101,6 +101,7 @@ export interface GetBackendResult {
     readonly redispatchAttemptCount: number;
     readonly sendProxyV2: boolean;
     readonly serverIps: string[];
+    readonly srn: string;
     readonly sslBridging: boolean;
     readonly stickySessions: string;
     readonly stickySessionsCookieName: string;

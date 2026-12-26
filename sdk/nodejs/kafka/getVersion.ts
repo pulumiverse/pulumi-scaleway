@@ -79,6 +79,10 @@ export interface GetVersionResult {
      * The region the Kafka version is available in.
      */
     readonly region: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the version
+     */
+    readonly srn: string;
 }
 /**
  * The `scaleway.kafka.getVersion` data source is used to retrieve information about an available Kafka version.

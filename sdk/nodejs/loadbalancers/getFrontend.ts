@@ -94,6 +94,7 @@ export interface GetFrontendResult {
     readonly inboundPort: number;
     readonly lbId?: string;
     readonly name?: string;
+    readonly srn: string;
     readonly timeoutClient: string;
     readonly updatedAt: string;
 }

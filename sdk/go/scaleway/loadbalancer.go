@@ -26,6 +26,100 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/ipam"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/loadbalancers"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := ipam.NewIp(ctx, "main", &ipam.IpArgs{
+//				Sources: ipam.IpSourceArray{
+//					&ipam.IpSourceArgs{
+//						Regional: pulumi.Bool(true),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = loadbalancers.NewLoadBalancer(ctx, "base", &loadbalancers.LoadBalancerArgs{
+//				IpamIpIds: pulumi.StringArray{
+//					main.ID(),
+//				},
+//				Zone: pulumi.String("fr-par-1"),
+//				Type: pulumi.String("LB-S"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Multi-AZ
+//
+// # A regional IPAM IP can be shared between two standalone Load Balancers in different zones
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/ipam"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/loadbalancers"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			shared, err := ipam.NewIp(ctx, "shared", &ipam.IpArgs{
+//				Sources: ipam.IpSourceArray{
+//					&ipam.IpSourceArgs{
+//						Regional: pulumi.Bool(true),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = loadbalancers.NewLoadBalancer(ctx, "lb01", &loadbalancers.LoadBalancerArgs{
+//				IpamIpIds: pulumi.StringArray{
+//					shared.ID(),
+//				},
+//				Zone: pulumi.String("fr-par-1"),
+//				Type: pulumi.String("LB-S"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = loadbalancers.NewLoadBalancer(ctx, "lb02", &loadbalancers.LoadBalancerArgs{
+//				IpamIpIds: pulumi.StringArray{
+//					shared.ID(),
+//				},
+//				Zone: pulumi.String("fr-par-2"),
+//				Type: pulumi.String("LB-S"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### With flexible IPs
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/loadbalancers"
 //
 // )
@@ -229,10 +323,14 @@ type Loadbalancer struct {
 	//
 	// Deprecated: Please use ip_ids
 	IpId pulumi.StringOutput `pulumi:"ipId"`
-	// The List of IP IDs to attach to the Load Balancer.
+	// The List of flexible IP IDs to attach to the Load Balancer.
 	//
 	// > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
 	IpIds pulumi.StringArrayOutput `pulumi:"ipIds"`
+	// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+	//
+	// > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+	IpamIpIds pulumi.StringArrayOutput `pulumi:"ipamIpIds"`
 	// The Load Balancer public IPv6 address.
 	Ipv6Address pulumi.StringOutput `pulumi:"ipv6Address"`
 	// The name of the Load Balancer.
@@ -251,6 +349,8 @@ type Loadbalancer struct {
 	//
 	// Deprecated: The resource ip will be destroyed by it's own resource. Please set this to `false`
 	ReleaseIp pulumi.BoolPtrOutput `pulumi:"releaseIp"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).
 	SslCompatibilityLevel pulumi.StringPtrOutput `pulumi:"sslCompatibilityLevel"`
 	// The tags associated with the Load Balancer.
@@ -311,10 +411,14 @@ type loadbalancerState struct {
 	//
 	// Deprecated: Please use ip_ids
 	IpId *string `pulumi:"ipId"`
-	// The List of IP IDs to attach to the Load Balancer.
+	// The List of flexible IP IDs to attach to the Load Balancer.
 	//
 	// > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
 	IpIds []string `pulumi:"ipIds"`
+	// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+	//
+	// > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+	IpamIpIds []string `pulumi:"ipamIpIds"`
 	// The Load Balancer public IPv6 address.
 	Ipv6Address *string `pulumi:"ipv6Address"`
 	// The name of the Load Balancer.
@@ -333,6 +437,8 @@ type loadbalancerState struct {
 	//
 	// Deprecated: The resource ip will be destroyed by it's own resource. Please set this to `false`
 	ReleaseIp *bool `pulumi:"releaseIp"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer.
+	Srn *string `pulumi:"srn"`
 	// Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).
 	SslCompatibilityLevel *string `pulumi:"sslCompatibilityLevel"`
 	// The tags associated with the Load Balancer.
@@ -361,10 +467,14 @@ type LoadbalancerState struct {
 	//
 	// Deprecated: Please use ip_ids
 	IpId pulumi.StringPtrInput
-	// The List of IP IDs to attach to the Load Balancer.
+	// The List of flexible IP IDs to attach to the Load Balancer.
 	//
 	// > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
 	IpIds pulumi.StringArrayInput
+	// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+	//
+	// > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+	IpamIpIds pulumi.StringArrayInput
 	// The Load Balancer public IPv6 address.
 	Ipv6Address pulumi.StringPtrInput
 	// The name of the Load Balancer.
@@ -383,6 +493,8 @@ type LoadbalancerState struct {
 	//
 	// Deprecated: The resource ip will be destroyed by it's own resource. Please set this to `false`
 	ReleaseIp pulumi.BoolPtrInput
+	// The Scaleway Resource Name (SRN) of the Load Balancer.
+	Srn pulumi.StringPtrInput
 	// Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).
 	SslCompatibilityLevel pulumi.StringPtrInput
 	// The tags associated with the Load Balancer.
@@ -419,10 +531,14 @@ type loadbalancerArgs struct {
 	//
 	// Deprecated: Please use ip_ids
 	IpId *string `pulumi:"ipId"`
-	// The List of IP IDs to attach to the Load Balancer.
+	// The List of flexible IP IDs to attach to the Load Balancer.
 	//
 	// > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
 	IpIds []string `pulumi:"ipIds"`
+	// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+	//
+	// > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+	IpamIpIds []string `pulumi:"ipamIpIds"`
 	// The name of the Load Balancer.
 	Name *string `pulumi:"name"`
 	// List of private network to connect with your load balancer.
@@ -460,10 +576,14 @@ type LoadbalancerArgs struct {
 	//
 	// Deprecated: Please use ip_ids
 	IpId pulumi.StringPtrInput
-	// The List of IP IDs to attach to the Load Balancer.
+	// The List of flexible IP IDs to attach to the Load Balancer.
 	//
 	// > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
 	IpIds pulumi.StringArrayInput
+	// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+	//
+	// > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+	IpamIpIds pulumi.StringArrayInput
 	// The name of the Load Balancer.
 	Name pulumi.StringPtrInput
 	// List of private network to connect with your load balancer.
@@ -606,11 +726,18 @@ func (o LoadbalancerOutput) IpId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Loadbalancer) pulumi.StringOutput { return v.IpId }).(pulumi.StringOutput)
 }
 
-// The List of IP IDs to attach to the Load Balancer.
+// The List of flexible IP IDs to attach to the Load Balancer.
 //
 // > **Important:** Make sure to use a `loadbalancers.Ip` resource to create the IPs.
 func (o LoadbalancerOutput) IpIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Loadbalancer) pulumi.StringArrayOutput { return v.IpIds }).(pulumi.StringArrayOutput)
+}
+
+// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+//
+// > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+func (o LoadbalancerOutput) IpamIpIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Loadbalancer) pulumi.StringArrayOutput { return v.IpamIpIds }).(pulumi.StringArrayOutput)
 }
 
 // The Load Balancer public IPv6 address.
@@ -653,6 +780,11 @@ func (o LoadbalancerOutput) Region() pulumi.StringOutput {
 // Deprecated: The resource ip will be destroyed by it's own resource. Please set this to `false`
 func (o LoadbalancerOutput) ReleaseIp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Loadbalancer) pulumi.BoolPtrOutput { return v.ReleaseIp }).(pulumi.BoolPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer.
+func (o LoadbalancerOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Loadbalancer) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).

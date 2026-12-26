@@ -182,6 +182,30 @@ namespace Pulumiverse.Scaleway.Ipam
     /// });
     /// ```
     /// 
+    /// ### Book a regional public IP
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Scaleway = Pulumiverse.Scaleway;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @public = new Scaleway.Ipam.Ip("public", new()
+    ///     {
+    ///         Sources = new[]
+    ///         {
+    ///             new Scaleway.Ipam.Inputs.IpSourceArgs
+    ///             {
+    ///                 Regional = true,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// IPAM IPs can be imported using `{region}/{id}`, e.g.

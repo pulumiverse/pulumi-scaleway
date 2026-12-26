@@ -105,6 +105,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// IsDate and time of ACL's update (RFC 3339 format)
         /// </summary>
         [Output("updatedAt")]
@@ -246,6 +252,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// IsDate and time of ACL's update (RFC 3339 format)

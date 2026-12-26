@@ -375,6 +375,7 @@ class _InstanceState:
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  snapshot_schedule_frequency_hours: pulumi.Input[Optional[_builtins.int]] = None,
                  snapshot_schedule_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tls_certificate: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -403,6 +404,7 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] snapshot_id: Snapshot ID to restore the MongoDB® instance from.
         :param pulumi.Input[_builtins.int] snapshot_schedule_frequency_hours: Snapshot schedule frequency in hours.
         :param pulumi.Input[_builtins.int] snapshot_schedule_retention_days: Snapshot schedule retention in days.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the MongoDB® instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags attached to the MongoDB® instance.
         :param pulumi.Input[_builtins.str] tls_certificate: The PEM-encoded TLS certificate for the MongoDB® instance, if available.
         :param pulumi.Input[_builtins.str] updated_at: The date and time of the last update of the MongoDB® instance.
@@ -449,6 +451,8 @@ class _InstanceState:
             pulumi.set(__self__, "snapshot_schedule_frequency_hours", snapshot_schedule_frequency_hours)
         if snapshot_schedule_retention_days is not None:
             pulumi.set(__self__, "snapshot_schedule_retention_days", snapshot_schedule_retention_days)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if tls_certificate is not None:
@@ -668,6 +672,18 @@ class _InstanceState:
     @snapshot_schedule_retention_days.setter
     def snapshot_schedule_retention_days(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "snapshot_schedule_retention_days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the MongoDB® instance.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -955,6 +971,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["volume_type"] = volume_type
             __props__.__dict__["created_at"] = None
             __props__.__dict__["settings"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["tls_certificate"] = None
             __props__.__dict__["updated_at"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/mongoDbInstance:MongoDbInstance")])
@@ -988,6 +1005,7 @@ class Instance(pulumi.CustomResource):
             snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
             snapshot_schedule_frequency_hours: pulumi.Input[Optional[_builtins.int]] = None,
             snapshot_schedule_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             tls_certificate: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1020,6 +1038,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] snapshot_id: Snapshot ID to restore the MongoDB® instance from.
         :param pulumi.Input[_builtins.int] snapshot_schedule_frequency_hours: Snapshot schedule frequency in hours.
         :param pulumi.Input[_builtins.int] snapshot_schedule_retention_days: Snapshot schedule retention in days.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the MongoDB® instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags attached to the MongoDB® instance.
         :param pulumi.Input[_builtins.str] tls_certificate: The PEM-encoded TLS certificate for the MongoDB® instance, if available.
         :param pulumi.Input[_builtins.str] updated_at: The date and time of the last update of the MongoDB® instance.
@@ -1053,6 +1072,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["snapshot_id"] = snapshot_id
         __props__.__dict__["snapshot_schedule_frequency_hours"] = snapshot_schedule_frequency_hours
         __props__.__dict__["snapshot_schedule_retention_days"] = snapshot_schedule_retention_days
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["tags"] = tags
         __props__.__dict__["tls_certificate"] = tls_certificate
         __props__.__dict__["updated_at"] = updated_at
@@ -1082,6 +1102,7 @@ class Instance(pulumi.CustomResource):
             snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
             snapshot_schedule_frequency_hours: pulumi.Input[Optional[_builtins.int]] = None,
             snapshot_schedule_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             tls_certificate: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1107,6 +1128,7 @@ class Instance(pulumi.CustomResource):
         __props__["snapshotId"] = snapshot_id
         __props__["snapshotScheduleFrequencyHours"] = snapshot_schedule_frequency_hours
         __props__["snapshotScheduleRetentionDays"] = snapshot_schedule_retention_days
+        __props__["srn"] = srn
         __props__["tags"] = tags
         __props__["tlsCertificate"] = tls_certificate
         __props__["updatedAt"] = updated_at
@@ -1252,6 +1274,14 @@ class Instance(pulumi.CustomResource):
         Snapshot schedule retention in days.
         """
         return pulumi.get(self, "snapshot_schedule_retention_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the MongoDB® instance.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

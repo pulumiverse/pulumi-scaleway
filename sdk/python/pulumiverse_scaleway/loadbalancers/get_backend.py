@@ -27,7 +27,7 @@ class GetBackendResult:
     """
     A collection of values returned by getBackend.
     """
-    def __init__(__self__, backend_id=None, failover_host=None, forward_port=None, forward_port_algorithm=None, forward_protocol=None, health_check_delay=None, health_check_http=None, health_check_https=None, health_check_max_retries=None, health_check_port=None, health_check_send_proxy=None, health_check_tcps=None, health_check_timeout=None, health_check_transient_delay=None, host=None, id=None, ignore_ssl_server_verify=None, lb_id=None, max_connections=None, max_retries=None, name=None, on_marked_down_action=None, proxy_protocol=None, redispatch_attempt_count=None, send_proxy_v2=None, server_ips=None, ssl_bridging=None, sticky_sessions=None, sticky_sessions_cookie_name=None, timeout_connect=None, timeout_queue=None, timeout_server=None, timeout_tunnel=None):
+    def __init__(__self__, backend_id=None, failover_host=None, forward_port=None, forward_port_algorithm=None, forward_protocol=None, health_check_delay=None, health_check_http=None, health_check_https=None, health_check_max_retries=None, health_check_port=None, health_check_send_proxy=None, health_check_tcps=None, health_check_timeout=None, health_check_transient_delay=None, host=None, id=None, ignore_ssl_server_verify=None, lb_id=None, max_connections=None, max_retries=None, name=None, on_marked_down_action=None, proxy_protocol=None, redispatch_attempt_count=None, send_proxy_v2=None, server_ips=None, srn=None, ssl_bridging=None, sticky_sessions=None, sticky_sessions_cookie_name=None, timeout_connect=None, timeout_queue=None, timeout_server=None, timeout_tunnel=None):
         if backend_id and not isinstance(backend_id, str):
             raise TypeError("Expected argument 'backend_id' to be a str")
         pulumi.set(__self__, "backend_id", backend_id)
@@ -106,6 +106,9 @@ class GetBackendResult:
         if server_ips and not isinstance(server_ips, list):
             raise TypeError("Expected argument 'server_ips' to be a list")
         pulumi.set(__self__, "server_ips", server_ips)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if ssl_bridging and not isinstance(ssl_bridging, bool):
             raise TypeError("Expected argument 'ssl_bridging' to be a bool")
         pulumi.set(__self__, "ssl_bridging", ssl_bridging)
@@ -262,6 +265,11 @@ class GetBackendResult:
         return pulumi.get(self, "server_ips")
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
     @pulumi.getter(name="sslBridging")
     def ssl_bridging(self) -> _builtins.bool:
         return pulumi.get(self, "ssl_bridging")
@@ -329,6 +337,7 @@ class AwaitableGetBackendResult(GetBackendResult):
             redispatch_attempt_count=self.redispatch_attempt_count,
             send_proxy_v2=self.send_proxy_v2,
             server_ips=self.server_ips,
+            srn=self.srn,
             ssl_bridging=self.ssl_bridging,
             sticky_sessions=self.sticky_sessions,
             sticky_sessions_cookie_name=self.sticky_sessions_cookie_name,
@@ -410,6 +419,7 @@ def get_backend(backend_id: Optional[_builtins.str] = None,
         redispatch_attempt_count=pulumi.get(__ret__, 'redispatch_attempt_count'),
         send_proxy_v2=pulumi.get(__ret__, 'send_proxy_v2'),
         server_ips=pulumi.get(__ret__, 'server_ips'),
+        srn=pulumi.get(__ret__, 'srn'),
         ssl_bridging=pulumi.get(__ret__, 'ssl_bridging'),
         sticky_sessions=pulumi.get(__ret__, 'sticky_sessions'),
         sticky_sessions_cookie_name=pulumi.get(__ret__, 'sticky_sessions_cookie_name'),
@@ -488,6 +498,7 @@ def get_backend_output(backend_id: pulumi.Input[Optional[Optional[_builtins.str]
         redispatch_attempt_count=pulumi.get(__response__, 'redispatch_attempt_count'),
         send_proxy_v2=pulumi.get(__response__, 'send_proxy_v2'),
         server_ips=pulumi.get(__response__, 'server_ips'),
+        srn=pulumi.get(__response__, 'srn'),
         ssl_bridging=pulumi.get(__response__, 'ssl_bridging'),
         sticky_sessions=pulumi.get(__response__, 'sticky_sessions'),
         sticky_sessions_cookie_name=pulumi.get(__response__, 'sticky_sessions_cookie_name'),

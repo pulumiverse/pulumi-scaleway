@@ -173,6 +173,12 @@ namespace Pulumiverse.Scaleway.Inference
         public Output<int> SizeBytes { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the model
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The current status of the model (e.g., ready, error, etc.).
         /// </summary>
         [Output("status")]
@@ -417,6 +423,12 @@ namespace Pulumiverse.Scaleway.Inference
         /// </summary>
         [Input("sizeBytes")]
         public Input<int>? SizeBytes { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the model
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The current status of the model (e.g., ready, error, etc.).

@@ -130,6 +130,7 @@ class _AclState:
                  index: pulumi.Input[Optional[_builtins.int]] = None,
                  match: pulumi.Input[Optional['AclMatchArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Acl resources.
@@ -141,6 +142,7 @@ class _AclState:
         :param pulumi.Input[_builtins.int] index: The priority of this ACL (ACLs are applied in ascending order, 0 is the first ACL executed).
         :param pulumi.Input['AclMatchArgs'] match: The ACL match rule. At least `ip_subnet` or `ips_edge_services` or `http_filter` and `http_filter_value` are required.
         :param pulumi.Input[_builtins.str] name: The ACL name. If not provided it will be randomly generated.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer ACL.
         :param pulumi.Input[_builtins.str] updated_at: IsDate and time of ACL's update (RFC 3339 format)
         """
         if action is not None:
@@ -157,6 +159,8 @@ class _AclState:
             pulumi.set(__self__, "match", match)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
 
@@ -243,6 +247,18 @@ class _AclState:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
@@ -406,6 +422,7 @@ class Acl(pulumi.CustomResource):
             __props__.__dict__["match"] = match
             __props__.__dict__["name"] = name
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["updated_at"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/loadbalancerAcl:LoadbalancerAcl")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
@@ -426,6 +443,7 @@ class Acl(pulumi.CustomResource):
             index: pulumi.Input[Optional[_builtins.int]] = None,
             match: pulumi.Input[Optional[Union['AclMatchArgs', 'AclMatchArgsDict', 'outputs.AclMatch']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'Acl':
         """
         Get an existing Acl resource's state with the given name, id, and optional extra
@@ -441,6 +459,7 @@ class Acl(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] index: The priority of this ACL (ACLs are applied in ascending order, 0 is the first ACL executed).
         :param pulumi.Input[Union['AclMatchArgs', 'AclMatchArgsDict', 'outputs.AclMatch']] match: The ACL match rule. At least `ip_subnet` or `ips_edge_services` or `http_filter` and `http_filter_value` are required.
         :param pulumi.Input[_builtins.str] name: The ACL name. If not provided it will be randomly generated.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer ACL.
         :param pulumi.Input[_builtins.str] updated_at: IsDate and time of ACL's update (RFC 3339 format)
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -454,6 +473,7 @@ class Acl(pulumi.CustomResource):
         __props__.__dict__["index"] = index
         __props__.__dict__["match"] = match
         __props__.__dict__["name"] = name
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["updated_at"] = updated_at
         return Acl(resource_name, opts=opts, __props__=__props__)
 
@@ -467,6 +487,7 @@ class Acl(pulumi.CustomResource):
             index: pulumi.Input[Optional[_builtins.int]] = None,
             match: pulumi.Input[Optional[Union['AclMatchArgs', 'AclMatchArgsDict', 'outputs.AclMatch']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["action"] = action
@@ -476,6 +497,7 @@ class Acl(pulumi.CustomResource):
         __props__["index"] = index
         __props__["match"] = match
         __props__["name"] = name
+        __props__["srn"] = srn
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'scaleway:loadbalancers/acl:Acl', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -534,6 +556,14 @@ class Acl(pulumi.CustomResource):
         The ACL name. If not provided it will be randomly generated.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer ACL.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")

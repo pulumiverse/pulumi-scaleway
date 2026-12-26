@@ -77,9 +77,11 @@ type GetBaremetalOsArgs struct {
 // A collection of values returned by getBaremetalOs.
 type GetBaremetalOsResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id      string  `pulumi:"id"`
-	Name    *string `pulumi:"name"`
-	OsId    *string `pulumi:"osId"`
+	Id   string  `pulumi:"id"`
+	Name *string `pulumi:"name"`
+	OsId *string `pulumi:"osId"`
+	// The Scaleway Resource Name (SRN) of the os.
+	Srn     string  `pulumi:"srn"`
 	Version *string `pulumi:"version"`
 	Zone    string  `pulumi:"zone"`
 }
@@ -131,6 +133,11 @@ func (o GetBaremetalOsResultOutput) Name() pulumi.StringPtrOutput {
 
 func (o GetBaremetalOsResultOutput) OsId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaremetalOsResult) *string { return v.OsId }).(pulumi.StringPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the os.
+func (o GetBaremetalOsResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBaremetalOsResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o GetBaremetalOsResultOutput) Version() pulumi.StringPtrOutput {

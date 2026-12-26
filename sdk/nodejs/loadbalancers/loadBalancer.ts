@@ -19,6 +19,45 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as scaleway from "@pulumiverse/scaleway";
  *
+ * const main = new scaleway.ipam.Ip("main", {sources: [{
+ *     regional: true,
+ * }]});
+ * const base = new scaleway.loadbalancers.LoadBalancer("base", {
+ *     ipamIpIds: [main.id],
+ *     zone: "fr-par-1",
+ *     type: "LB-S",
+ * });
+ * ```
+ *
+ * ### Multi-AZ
+ *
+ * A regional IPAM IP can be shared between two standalone Load Balancers in different zones
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as scaleway from "@pulumiverse/scaleway";
+ *
+ * const shared = new scaleway.ipam.Ip("shared", {sources: [{
+ *     regional: true,
+ * }]});
+ * const lb01 = new scaleway.loadbalancers.LoadBalancer("lb01", {
+ *     ipamIpIds: [shared.id],
+ *     zone: "fr-par-1",
+ *     type: "LB-S",
+ * });
+ * const lb02 = new scaleway.loadbalancers.LoadBalancer("lb02", {
+ *     ipamIpIds: [shared.id],
+ *     zone: "fr-par-2",
+ *     type: "LB-S",
+ * });
+ * ```
+ *
+ * ### With flexible IPs
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as scaleway from "@pulumiverse/scaleway";
+ *
  * const main = new scaleway.loadbalancers.Ip("main", {zone: "fr-par-1"});
  * const base = new scaleway.loadbalancers.LoadBalancer("base", {
  *     ipIds: [main.id],
@@ -175,11 +214,17 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly ipId: pulumi.Output<string>;
     /**
-     * The List of IP IDs to attach to the Load Balancer.
+     * The List of flexible IP IDs to attach to the Load Balancer.
      *
      * > **Important:** Make sure to use a `scaleway.loadbalancers.Ip` resource to create the IPs.
      */
     declare public readonly ipIds: pulumi.Output<string[]>;
+    /**
+     * The list of IPAM public IP IDs to attach to the Load Balancer. Use a `scaleway.ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+     *
+     * > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+     */
+    declare public readonly ipamIpIds: pulumi.Output<string[]>;
     /**
      * The Load Balancer public IPv6 address.
      */
@@ -214,6 +259,10 @@ export class LoadBalancer extends pulumi.CustomResource {
      * @deprecated The resource ip will be destroyed by it's own resource. Please set this to `false`
      */
     declare public readonly releaseIp: pulumi.Output<boolean | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
     /**
      * Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).
      */
@@ -251,6 +300,7 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["ipAddress"] = state?.ipAddress;
             resourceInputs["ipId"] = state?.ipId;
             resourceInputs["ipIds"] = state?.ipIds;
+            resourceInputs["ipamIpIds"] = state?.ipamIpIds;
             resourceInputs["ipv6Address"] = state?.ipv6Address;
             resourceInputs["name"] = state?.name;
             resourceInputs["organizationId"] = state?.organizationId;
@@ -259,6 +309,7 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["region"] = state?.region;
             resourceInputs["releaseIp"] = state?.releaseIp;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["sslCompatibilityLevel"] = state?.sslCompatibilityLevel;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["type"] = state?.type;
@@ -274,6 +325,7 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["externalPrivateNetworks"] = args?.externalPrivateNetworks;
             resourceInputs["ipId"] = args?.ipId;
             resourceInputs["ipIds"] = args?.ipIds;
+            resourceInputs["ipamIpIds"] = args?.ipamIpIds;
             resourceInputs["name"] = args?.name;
             resourceInputs["privateNetworks"] = args?.privateNetworks;
             resourceInputs["projectId"] = args?.projectId;
@@ -287,6 +339,7 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["organizationId"] = undefined /*out*/;
             resourceInputs["privateIps"] = undefined /*out*/;
             resourceInputs["region"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "scaleway:index/loadbalancer:Loadbalancer" }] };
@@ -329,11 +382,17 @@ export interface LoadBalancerState {
      */
     ipId?: pulumi.Input<string | undefined>;
     /**
-     * The List of IP IDs to attach to the Load Balancer.
+     * The List of flexible IP IDs to attach to the Load Balancer.
      *
      * > **Important:** Make sure to use a `scaleway.loadbalancers.Ip` resource to create the IPs.
      */
     ipIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The list of IPAM public IP IDs to attach to the Load Balancer. Use a `scaleway.ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+     *
+     * > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+     */
+    ipamIpIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The Load Balancer public IPv6 address.
      */
@@ -368,6 +427,10 @@ export interface LoadBalancerState {
      * @deprecated The resource ip will be destroyed by it's own resource. Please set this to `false`
      */
     releaseIp?: pulumi.Input<boolean | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).
      */
@@ -416,11 +479,17 @@ export interface LoadBalancerArgs {
      */
     ipId?: pulumi.Input<string | undefined>;
     /**
-     * The List of IP IDs to attach to the Load Balancer.
+     * The List of flexible IP IDs to attach to the Load Balancer.
      *
      * > **Important:** Make sure to use a `scaleway.loadbalancers.Ip` resource to create the IPs.
      */
     ipIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The list of IPAM public IP IDs to attach to the Load Balancer. Use a `scaleway.ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+     *
+     * > **Important:** Adding an IP to `ipamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+     */
+    ipamIpIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The name of the Load Balancer.
      */

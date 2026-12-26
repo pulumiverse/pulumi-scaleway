@@ -473,6 +473,17 @@ class Ip(pulumi.CustomResource):
             }])
         ```
 
+        ### Book a regional public IP
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        public = scaleway.ipam.Ip("public", sources=[{
+            "regional": True,
+        }])
+        ```
+
         ## Import
 
         IPAM IPs can be imported using `{region}/{id}`, e.g.
@@ -581,6 +592,17 @@ class Ip(pulumi.CustomResource):
             custom_resources=[{
                 "mac_address": "bc:24:11:74:d0:6a",
             }])
+        ```
+
+        ### Book a regional public IP
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        public = scaleway.ipam.Ip("public", sources=[{
+            "regional": True,
+        }])
         ```
 
         ## Import

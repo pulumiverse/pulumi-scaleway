@@ -260,6 +260,7 @@ namespace Pulumiverse.Scaleway
         public readonly int InboundPort;
         public readonly string? LbId;
         public readonly string? Name;
+        public readonly string Srn;
         public readonly string TimeoutClient;
         public readonly string UpdatedAt;
 
@@ -293,6 +294,8 @@ namespace Pulumiverse.Scaleway
 
             string? name,
 
+            string srn,
+
             string timeoutClient,
 
             string updatedAt)
@@ -311,6 +314,7 @@ namespace Pulumiverse.Scaleway
             InboundPort = inboundPort;
             LbId = lbId;
             Name = name;
+            Srn = srn;
             TimeoutClient = timeoutClient;
             UpdatedAt = updatedAt;
         }

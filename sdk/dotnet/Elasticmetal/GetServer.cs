@@ -209,6 +209,7 @@ namespace Pulumiverse.Scaleway.Elasticmetal
         public readonly string ServicePasswordWo;
         public readonly int ServicePasswordWoVersion;
         public readonly string ServiceUser;
+        public readonly string Srn;
         public readonly ImmutableArray<string> SshKeyIds;
         public readonly ImmutableArray<string> Tags;
         public readonly string User;
@@ -278,6 +279,8 @@ namespace Pulumiverse.Scaleway.Elasticmetal
 
             string serviceUser,
 
+            string srn,
+
             ImmutableArray<string> sshKeyIds,
 
             ImmutableArray<string> tags,
@@ -317,6 +320,7 @@ namespace Pulumiverse.Scaleway.Elasticmetal
             ServicePasswordWo = servicePasswordWo;
             ServicePasswordWoVersion = servicePasswordWoVersion;
             ServiceUser = serviceUser;
+            Srn = srn;
             SshKeyIds = sshKeyIds;
             Tags = tags;
             User = user;
