@@ -147,6 +147,7 @@ class _IotRouteState:
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  rest: pulumi.Input[Optional['IotRouteRestArgs']] = None,
                  s3: pulumi.Input[Optional['IotRouteS3Args']] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  topic: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering IotRoute resources.
@@ -158,6 +159,7 @@ class _IotRouteState:
         :param pulumi.Input[_builtins.str] region: (Optional, Computed, Defaults to provider `region`) The region in which the Route is attached to.
         :param pulumi.Input['IotRouteRestArgs'] rest: Configuration block for the rest routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
         :param pulumi.Input['IotRouteS3Args'] s3: Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IoT Route
         :param pulumi.Input[_builtins.str] topic: The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
         """
         if created_at is not None:
@@ -174,6 +176,8 @@ class _IotRouteState:
             pulumi.set(__self__, "rest", rest)
         if s3 is not None:
             pulumi.set(__self__, "s3", s3)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if topic is not None:
             pulumi.set(__self__, "topic", topic)
 
@@ -260,6 +264,18 @@ class _IotRouteState:
     @s3.setter
     def s3(self, value: pulumi.Input[Optional['IotRouteS3Args']]):
         pulumi.set(self, "s3", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Route
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -567,6 +583,7 @@ class IotRoute(pulumi.CustomResource):
                 raise TypeError("Missing required property 'topic'")
             __props__.__dict__["topic"] = topic
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["srn"] = None
         super(IotRoute, __self__).__init__(
             'scaleway:index/iotRoute:IotRoute',
             resource_name,
@@ -584,6 +601,7 @@ class IotRoute(pulumi.CustomResource):
             region: pulumi.Input[Optional[_builtins.str]] = None,
             rest: pulumi.Input[Optional[Union['IotRouteRestArgs', 'IotRouteRestArgsDict', 'outputs.IotRouteRest']]] = None,
             s3: pulumi.Input[Optional[Union['IotRouteS3Args', 'IotRouteS3ArgsDict', 'outputs.IotRouteS3']]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             topic: pulumi.Input[Optional[_builtins.str]] = None) -> 'IotRoute':
         """
         Get an existing IotRoute resource's state with the given name, id, and optional extra
@@ -599,6 +617,7 @@ class IotRoute(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: (Optional, Computed, Defaults to provider `region`) The region in which the Route is attached to.
         :param pulumi.Input[Union['IotRouteRestArgs', 'IotRouteRestArgsDict', 'outputs.IotRouteRest']] rest: Configuration block for the rest routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
         :param pulumi.Input[Union['IotRouteS3Args', 'IotRouteS3ArgsDict', 'outputs.IotRouteS3']] s3: Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the IoT Route
         :param pulumi.Input[_builtins.str] topic: The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -612,6 +631,7 @@ class IotRoute(pulumi.CustomResource):
         __props__.__dict__["region"] = region
         __props__.__dict__["rest"] = rest
         __props__.__dict__["s3"] = s3
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["topic"] = topic
         return IotRoute(resource_name, opts=opts, __props__=__props__)
 
@@ -625,6 +645,7 @@ class IotRoute(pulumi.CustomResource):
             region: pulumi.Input[Optional[_builtins.str]] = None,
             rest: pulumi.Input[Optional[Union['IotRouteRestArgs', 'IotRouteRestArgsDict', 'outputs.IotRouteRest']]] = None,
             s3: pulumi.Input[Optional[Union['IotRouteS3Args', 'IotRouteS3ArgsDict', 'outputs.IotRouteS3']]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             topic: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createdAt"] = created_at
@@ -634,6 +655,7 @@ class IotRoute(pulumi.CustomResource):
         __props__["region"] = region
         __props__["rest"] = rest
         __props__["s3"] = s3
+        __props__["srn"] = srn
         __props__["topic"] = topic
         return pulumi.runtime.exists_resource(None, 'scaleway:index/iotRoute:IotRoute', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -692,6 +714,14 @@ class IotRoute(pulumi.CustomResource):
         Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
         """
         return pulumi.get(self, "s3")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Route
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

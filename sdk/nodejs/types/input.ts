@@ -1561,6 +1561,10 @@ export interface IpamIpSource {
      */
     privateNetworkId?: pulumi.Input<string | undefined>;
     /**
+     * Set to `true` to book a public regional IP.
+     */
+    regional?: pulumi.Input<boolean | undefined>;
+    /**
      * The Private Network subnet of the IP (if the IP is a private IP).
      */
     subnetId?: pulumi.Input<string | undefined>;
@@ -2798,6 +2802,12 @@ export namespace applesilicon {
 }
 
 export namespace audittrail {
+    export interface TrailCockpit {
+        /**
+         * The ID of the target project to which Audit Trail events are forwarded.
+         */
+        targetProjectId: pulumi.Input<string>;
+    }
 }
 
 export namespace autoscaling {
@@ -5286,6 +5296,10 @@ export namespace ipam {
          * The Private Network of the IP (if the IP is a private IP).
          */
         privateNetworkId?: pulumi.Input<string | undefined>;
+        /**
+         * Set to `true` to book a public regional IP.
+         */
+        regional?: pulumi.Input<boolean | undefined>;
         /**
          * The Private Network subnet of the IP (if the IP is a private IP).
          */

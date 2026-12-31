@@ -210,6 +210,10 @@ namespace Pulumiverse.Scaleway.Kafka
         /// The region the Kafka version is available in.
         /// </summary>
         public readonly string Region;
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the version
+        /// </summary>
+        public readonly string Srn;
 
         [OutputConstructor]
         private GetVersionResult(
@@ -221,13 +225,16 @@ namespace Pulumiverse.Scaleway.Kafka
 
             string name,
 
-            string region)
+            string region,
+
+            string srn)
         {
             AvailableSettings = availableSettings;
             EndOfLifeAt = endOfLifeAt;
             Id = id;
             Name = name;
             Region = region;
+            Srn = srn;
         }
     }
 }

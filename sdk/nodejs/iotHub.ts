@@ -146,6 +146,10 @@ export class IotHub extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the IoT Hub
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The current status of the Hub.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -187,6 +191,7 @@ export class IotHub extends pulumi.CustomResource {
             resourceInputs["productPlan"] = state?.productPlan;
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["region"] = state?.region;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
@@ -211,6 +216,7 @@ export class IotHub extends pulumi.CustomResource {
             resourceInputs["mqttCa"] = undefined /*out*/;
             resourceInputs["mqttCaUrl"] = undefined /*out*/;
             resourceInputs["organizationId"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
@@ -295,6 +301,10 @@ export interface IotHubState {
      * `region`) The region in which the Database Instance should be created.
      */
     region?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the IoT Hub
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The current status of the Hub.
      */

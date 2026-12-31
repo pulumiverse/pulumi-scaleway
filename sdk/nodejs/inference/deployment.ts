@@ -138,6 +138,10 @@ export class Deployment extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly size: pulumi.Output<number>;
     /**
+     * The Scaleway Resource Name (SRN) of the deployment
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The status of the deployment.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -178,6 +182,7 @@ export class Deployment extends pulumi.CustomResource {
             resourceInputs["quantization"] = state?.quantization;
             resourceInputs["region"] = state?.region;
             resourceInputs["size"] = state?.size;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["updatedAt"] = state?.updatedAt;
@@ -205,6 +210,7 @@ export class Deployment extends pulumi.CustomResource {
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["modelName"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
@@ -279,6 +285,10 @@ export interface DeploymentState {
      * The size of the pool.
      */
     size?: pulumi.Input<number | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the deployment
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The status of the deployment.
      */

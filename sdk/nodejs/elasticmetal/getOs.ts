@@ -70,6 +70,10 @@ export interface GetOsResult {
     readonly id: string;
     readonly name?: string;
     readonly osId?: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the os.
+     */
+    readonly srn: string;
     readonly version?: string;
     readonly zone: string;
 }

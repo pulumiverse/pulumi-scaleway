@@ -188,6 +188,10 @@ export class Route extends pulumi.CustomResource {
      */
     declare public readonly s3: pulumi.Output<outputs.iot.RouteS3 | undefined>;
     /**
+     * The Scaleway Resource Name (SRN) of the IoT Route
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
      */
     declare public readonly topic: pulumi.Output<string>;
@@ -212,6 +216,7 @@ export class Route extends pulumi.CustomResource {
             resourceInputs["region"] = state?.region;
             resourceInputs["rest"] = state?.rest;
             resourceInputs["s3"] = state?.s3;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["topic"] = state?.topic;
         } else {
             const args = argsOrState as RouteArgs | undefined;
@@ -229,6 +234,7 @@ export class Route extends pulumi.CustomResource {
             resourceInputs["s3"] = args?.s3;
             resourceInputs["topic"] = args?.topic;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "scaleway:index/iotRoute:IotRoute" }] };
@@ -269,6 +275,10 @@ export interface RouteState {
      * Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
      */
     s3?: pulumi.Input<inputs.iot.RouteS3 | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the IoT Route
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
      */

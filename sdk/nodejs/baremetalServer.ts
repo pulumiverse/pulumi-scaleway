@@ -276,7 +276,7 @@ export class BaremetalServer extends pulumi.CustomResource {
     }
 
     /**
-     * Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+     * Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
      */
     declare public readonly cloudInit: pulumi.Output<string>;
     /**
@@ -402,6 +402,10 @@ export class BaremetalServer extends pulumi.CustomResource {
      */
     declare public readonly serviceUser: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the server.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * List of SSH keys allowed to connect to the server.
      */
     declare public readonly sshKeyIds: pulumi.Output<string[] | undefined>;
@@ -463,6 +467,7 @@ export class BaremetalServer extends pulumi.CustomResource {
             resourceInputs["servicePasswordWo"] = state?.servicePasswordWo;
             resourceInputs["servicePasswordWoVersion"] = state?.servicePasswordWoVersion;
             resourceInputs["serviceUser"] = state?.serviceUser;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["sshKeyIds"] = state?.sshKeyIds;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["user"] = state?.user;
@@ -505,6 +510,7 @@ export class BaremetalServer extends pulumi.CustomResource {
             resourceInputs["offerName"] = undefined /*out*/;
             resourceInputs["organizationId"] = undefined /*out*/;
             resourceInputs["osName"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["password", "passwordWo", "servicePassword", "servicePasswordWo"] };
@@ -518,7 +524,7 @@ export class BaremetalServer extends pulumi.CustomResource {
  */
 export interface BaremetalServerState {
     /**
-     * Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+     * Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
      */
     cloudInit?: pulumi.Input<string | undefined>;
     /**
@@ -644,6 +650,10 @@ export interface BaremetalServerState {
      */
     serviceUser?: pulumi.Input<string | undefined>;
     /**
+     * The Scaleway Resource Name (SRN) of the server.
+     */
+    srn?: pulumi.Input<string | undefined>;
+    /**
      * List of SSH keys allowed to connect to the server.
      */
     sshKeyIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -666,7 +676,7 @@ export interface BaremetalServerState {
  */
 export interface BaremetalServerArgs {
     /**
-     * Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 127998 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
+     * Configuration data to pass to cloud-init such as a YAML cloud config or a user-data script. Accepts either a string containing the content or a path to a file (for example `file("cloud-init.yml")`). Max length: 16384 characters. Updates to `cloudInit` will update the server user-data via the API and do not trigger a reinstall; however, a reboot of the server is required for the OS to re-run cloud-init and apply the changes. Only supported for Offers that have cloud-init enabled. You can check available offers with `scw baremetal list offers` command.
      */
     cloudInit?: pulumi.Input<string | undefined>;
     /**

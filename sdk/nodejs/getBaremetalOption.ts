@@ -71,6 +71,10 @@ export interface GetBaremetalOptionResult {
      */
     readonly name?: string;
     readonly optionId?: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the option.
+     */
+    readonly srn: string;
     readonly zone: string;
 }
 /**

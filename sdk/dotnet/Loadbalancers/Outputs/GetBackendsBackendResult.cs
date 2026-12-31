@@ -95,6 +95,10 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
         /// </summary>
         public readonly ImmutableArray<string> ServerIps;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the backend.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// Enables SSL between Load Balancer and backend servers.
         /// </summary>
         public readonly bool SslBridging;
@@ -165,6 +169,8 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
 
             ImmutableArray<string> serverIps,
 
+            string srn,
+
             bool sslBridging,
 
             string stickySessions,
@@ -199,6 +205,7 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
             OnMarkedDownAction = onMarkedDownAction;
             ProxyProtocol = proxyProtocol;
             ServerIps = serverIps;
+            Srn = srn;
             SslBridging = sslBridging;
             StickySessions = stickySessions;
             StickySessionsCookieName = stickySessionsCookieName;

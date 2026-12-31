@@ -151,6 +151,10 @@ namespace Pulumiverse.Scaleway.Mongodb
         public readonly int SnapshotScheduleFrequencyHours;
         public readonly int SnapshotScheduleRetentionDays;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// A list of tags attached to the MongoDB® instance.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
@@ -210,6 +214,8 @@ namespace Pulumiverse.Scaleway.Mongodb
 
             int snapshotScheduleRetentionDays,
 
+            string srn,
+
             ImmutableArray<string> tags,
 
             string tlsCertificate,
@@ -243,6 +249,7 @@ namespace Pulumiverse.Scaleway.Mongodb
             SnapshotId = snapshotId;
             SnapshotScheduleFrequencyHours = snapshotScheduleFrequencyHours;
             SnapshotScheduleRetentionDays = snapshotScheduleRetentionDays;
+            Srn = srn;
             Tags = tags;
             TlsCertificate = tlsCertificate;
             UpdatedAt = updatedAt;

@@ -120,6 +120,10 @@ namespace Pulumiverse.Scaleway.Iot
         public readonly ImmutableArray<Outputs.GetDeviceMessageFilterResult> MessageFilters;
         public readonly string? Name;
         public readonly string? Region;
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IoT Device
+        /// </summary>
+        public readonly string Srn;
         public readonly string Status;
         public readonly string UpdatedAt;
 
@@ -151,6 +155,8 @@ namespace Pulumiverse.Scaleway.Iot
 
             string? region,
 
+            string srn,
+
             string status,
 
             string updatedAt)
@@ -168,6 +174,7 @@ namespace Pulumiverse.Scaleway.Iot
             MessageFilters = messageFilters;
             Name = name;
             Region = region;
+            Srn = srn;
             Status = status;
             UpdatedAt = updatedAt;
         }

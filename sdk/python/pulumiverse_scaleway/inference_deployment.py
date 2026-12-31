@@ -251,6 +251,7 @@ class _InferenceDeploymentState:
                  quantization: pulumi.Input[Optional[_builtins.int]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
@@ -272,6 +273,7 @@ class _InferenceDeploymentState:
         :param pulumi.Input[_builtins.int] quantization: The number of bits each model parameter should be quantized to
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the deployment is created.
         :param pulumi.Input[_builtins.int] size: The size of the pool.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the deployment
         :param pulumi.Input[_builtins.str] status: The status of the deployment.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with the deployment.
         :param pulumi.Input[_builtins.str] updated_at: The date and time of the last update of the deployment.
@@ -306,6 +308,8 @@ class _InferenceDeploymentState:
             pulumi.set(__self__, "region", region)
         if size is not None:
             pulumi.set(__self__, "size", size)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -492,6 +496,18 @@ class _InferenceDeploymentState:
     @size.setter
     def size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "size", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the deployment
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -697,6 +713,7 @@ class InferenceDeployment(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["model_name"] = None
             __props__.__dict__["size"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         super(InferenceDeployment, __self__).__init__(
@@ -724,6 +741,7 @@ class InferenceDeployment(pulumi.CustomResource):
             quantization: pulumi.Input[Optional[_builtins.int]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             size: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'InferenceDeployment':
@@ -749,6 +767,7 @@ class InferenceDeployment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] quantization: The number of bits each model parameter should be quantized to
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the deployment is created.
         :param pulumi.Input[_builtins.int] size: The size of the pool.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the deployment
         :param pulumi.Input[_builtins.str] status: The status of the deployment.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with the deployment.
         :param pulumi.Input[_builtins.str] updated_at: The date and time of the last update of the deployment.
@@ -772,6 +791,7 @@ class InferenceDeployment(pulumi.CustomResource):
         __props__.__dict__["quantization"] = quantization
         __props__.__dict__["region"] = region
         __props__.__dict__["size"] = size
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
@@ -795,6 +815,7 @@ class InferenceDeployment(pulumi.CustomResource):
             quantization: pulumi.Input[Optional[_builtins.int]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             size: pulumi.Input[Optional[_builtins.int]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -814,6 +835,7 @@ class InferenceDeployment(pulumi.CustomResource):
         __props__["quantization"] = quantization
         __props__["region"] = region
         __props__["size"] = size
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
@@ -938,6 +960,14 @@ class InferenceDeployment(pulumi.CustomResource):
         The size of the pool.
         """
         return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the deployment
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

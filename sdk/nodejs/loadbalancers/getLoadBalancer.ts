@@ -77,6 +77,7 @@ export interface GetLoadBalancerResult {
     readonly ipAddress: string;
     readonly ipId: string;
     readonly ipIds: string[];
+    readonly ipamIpIds: string[];
     readonly ipv6Address: string;
     readonly lbId?: string;
     readonly name?: string;
@@ -86,6 +87,10 @@ export interface GetLoadBalancerResult {
     readonly projectId?: string;
     readonly region: string;
     readonly releaseIp?: boolean;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer.
+     */
+    readonly srn: string;
     readonly sslCompatibilityLevel: string;
     /**
      * The tags associated with the Load Balancer.

@@ -194,6 +194,10 @@ namespace Pulumiverse.Scaleway
         public readonly string Id;
         public readonly string? Name;
         public readonly string? OsId;
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the os.
+        /// </summary>
+        public readonly string Srn;
         public readonly string? Version;
         public readonly string Zone;
 
@@ -205,6 +209,8 @@ namespace Pulumiverse.Scaleway
 
             string? osId,
 
+            string srn,
+
             string? version,
 
             string zone)
@@ -212,6 +218,7 @@ namespace Pulumiverse.Scaleway
             Id = id;
             Name = name;
             OsId = osId;
+            Srn = srn;
             Version = version;
             Zone = zone;
         }

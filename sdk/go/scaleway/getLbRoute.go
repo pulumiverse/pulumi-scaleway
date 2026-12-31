@@ -104,6 +104,7 @@ type GetLbRouteResult struct {
 	MatchSni        string `pulumi:"matchSni"`
 	MatchSubdomains bool   `pulumi:"matchSubdomains"`
 	RouteId         string `pulumi:"routeId"`
+	Srn             string `pulumi:"srn"`
 	UpdatedAt       string `pulumi:"updatedAt"`
 }
 
@@ -172,6 +173,10 @@ func (o GetLbRouteResultOutput) MatchSubdomains() pulumi.BoolOutput {
 
 func (o GetLbRouteResultOutput) RouteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLbRouteResult) string { return v.RouteId }).(pulumi.StringOutput)
+}
+
+func (o GetLbRouteResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbRouteResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o GetLbRouteResultOutput) UpdatedAt() pulumi.StringOutput {

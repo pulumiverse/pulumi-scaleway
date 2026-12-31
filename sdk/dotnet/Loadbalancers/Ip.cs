@@ -107,6 +107,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         public Output<string> Reverse { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The tags associated with this IP.
         /// </summary>
         [Output("tags")]
@@ -254,6 +260,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         /// </summary>
         [Input("reverse")]
         public Input<string>? Reverse { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         [Input("tags")]
         private InputList<string>? _tags;
