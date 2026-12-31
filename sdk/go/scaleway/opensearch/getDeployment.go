@@ -86,6 +86,7 @@ type LookupDeploymentResult struct {
 	ProjectId          *string                       `pulumi:"projectId"`
 	PublicDashboardUrl string                        `pulumi:"publicDashboardUrl"`
 	Region             *string                       `pulumi:"region"`
+	Srn                string                        `pulumi:"srn"`
 	Status             string                        `pulumi:"status"`
 	Tags               []string                      `pulumi:"tags"`
 	UpdatedAt          string                        `pulumi:"updatedAt"`
@@ -181,6 +182,10 @@ func (o LookupDeploymentResultOutput) PublicDashboardUrl() pulumi.StringOutput {
 
 func (o LookupDeploymentResultOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupDeploymentResult) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+func (o LookupDeploymentResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDeploymentResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupDeploymentResultOutput) Status() pulumi.StringOutput {

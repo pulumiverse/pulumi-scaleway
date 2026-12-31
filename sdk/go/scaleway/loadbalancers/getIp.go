@@ -53,6 +53,8 @@ type LookupIpResult struct {
 	Region         string  `pulumi:"region"`
 	// The reverse domain associated with this IP.
 	Reverse string `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+	Srn string `pulumi:"srn"`
 	// The tags associated with this IP.
 	Tags []string `pulumi:"tags"`
 	Zone *string  `pulumi:"zone"`
@@ -134,6 +136,11 @@ func (o LookupIpResultOutput) Region() pulumi.StringOutput {
 // The reverse domain associated with this IP.
 func (o LookupIpResultOutput) Reverse() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupIpResult) string { return v.Reverse }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+func (o LookupIpResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIpResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The tags associated with this IP.

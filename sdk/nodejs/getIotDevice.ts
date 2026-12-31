@@ -66,6 +66,10 @@ export interface GetIotDeviceResult {
     readonly messageFilters: outputs.GetIotDeviceMessageFilter[];
     readonly name?: string;
     readonly region?: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the IoT Device
+     */
+    readonly srn: string;
     readonly status: string;
     readonly updatedAt: string;
 }

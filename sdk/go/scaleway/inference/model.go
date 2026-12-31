@@ -148,6 +148,8 @@ type Model struct {
 	SecretWoVersion pulumi.IntPtrOutput `pulumi:"secretWoVersion"`
 	// Total size, in bytes, of the model archive.
 	SizeBytes pulumi.IntOutput `pulumi:"sizeBytes"`
+	// The Scaleway Resource Name (SRN) of the model
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The current status of the model (e.g., ready, error, etc.).
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Tags associated with the model.
@@ -227,6 +229,8 @@ type modelState struct {
 	SecretWoVersion *int `pulumi:"secretWoVersion"`
 	// Total size, in bytes, of the model archive.
 	SizeBytes *int `pulumi:"sizeBytes"`
+	// The Scaleway Resource Name (SRN) of the model
+	Srn *string `pulumi:"srn"`
 	// The current status of the model (e.g., ready, error, etc.).
 	Status *string `pulumi:"status"`
 	// Tags associated with the model.
@@ -263,6 +267,8 @@ type ModelState struct {
 	SecretWoVersion pulumi.IntPtrInput
 	// Total size, in bytes, of the model archive.
 	SizeBytes pulumi.IntPtrInput
+	// The Scaleway Resource Name (SRN) of the model
+	Srn pulumi.StringPtrInput
 	// The current status of the model (e.g., ready, error, etc.).
 	Status pulumi.StringPtrInput
 	// Tags associated with the model.
@@ -466,6 +472,11 @@ func (o ModelOutput) SecretWoVersion() pulumi.IntPtrOutput {
 // Total size, in bytes, of the model archive.
 func (o ModelOutput) SizeBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v *Model) pulumi.IntOutput { return v.SizeBytes }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the model
+func (o ModelOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Model) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The current status of the model (e.g., ready, error, etc.).

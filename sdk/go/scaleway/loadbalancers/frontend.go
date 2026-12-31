@@ -202,6 +202,8 @@ type Frontend struct {
 	LbId pulumi.StringOutput `pulumi:"lbId"`
 	// The ACL name. If not provided it will be randomly generated.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// Maximum inactivity time on the client side. (e.g. `1s`)
 	TimeoutClient pulumi.StringPtrOutput `pulumi:"timeoutClient"`
 	// The date and time the frontend resource was updated.
@@ -284,6 +286,8 @@ type frontendState struct {
 	LbId *string `pulumi:"lbId"`
 	// The ACL name. If not provided it will be randomly generated.
 	Name *string `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+	Srn *string `pulumi:"srn"`
 	// Maximum inactivity time on the client side. (e.g. `1s`)
 	TimeoutClient *string `pulumi:"timeoutClient"`
 	// The date and time the frontend resource was updated.
@@ -322,6 +326,8 @@ type FrontendState struct {
 	LbId pulumi.StringPtrInput
 	// The ACL name. If not provided it will be randomly generated.
 	Name pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+	Srn pulumi.StringPtrInput
 	// Maximum inactivity time on the client side. (e.g. `1s`)
 	TimeoutClient pulumi.StringPtrInput
 	// The date and time the frontend resource was updated.
@@ -551,6 +557,11 @@ func (o FrontendOutput) LbId() pulumi.StringOutput {
 // The ACL name. If not provided it will be randomly generated.
 func (o FrontendOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Frontend) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+func (o FrontendOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Frontend) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Maximum inactivity time on the client side. (e.g. `1s`)

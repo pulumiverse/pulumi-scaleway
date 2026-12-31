@@ -117,6 +117,10 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly notValidBefore: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * Certificate status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -146,6 +150,7 @@ export class Certificate extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["notValidAfter"] = state?.notValidAfter;
             resourceInputs["notValidBefore"] = state?.notValidBefore;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
             resourceInputs["subjectAlternativeNames"] = state?.subjectAlternativeNames;
         } else {
@@ -161,6 +166,7 @@ export class Certificate extends pulumi.CustomResource {
             resourceInputs["fingerprint"] = undefined /*out*/;
             resourceInputs["notValidAfter"] = undefined /*out*/;
             resourceInputs["notValidBefore"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["subjectAlternativeNames"] = undefined /*out*/;
         }
@@ -207,6 +213,10 @@ export interface CertificateState {
      * The not valid before validity bound timestamp
      */
     notValidBefore?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * Certificate status
      */

@@ -27,7 +27,7 @@ class GetDeviceResult:
     """
     A collection of values returned by getDevice.
     """
-    def __init__(__self__, allow_insecure=None, allow_multiple_connections=None, certificates=None, created_at=None, description=None, device_id=None, hub_id=None, id=None, is_connected=None, last_activity_at=None, message_filters=None, name=None, region=None, status=None, updated_at=None):
+    def __init__(__self__, allow_insecure=None, allow_multiple_connections=None, certificates=None, created_at=None, description=None, device_id=None, hub_id=None, id=None, is_connected=None, last_activity_at=None, message_filters=None, name=None, region=None, srn=None, status=None, updated_at=None):
         if allow_insecure and not isinstance(allow_insecure, bool):
             raise TypeError("Expected argument 'allow_insecure' to be a bool")
         pulumi.set(__self__, "allow_insecure", allow_insecure)
@@ -67,6 +67,9 @@ class GetDeviceResult:
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
@@ -144,6 +147,14 @@ class GetDeviceResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Device
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def status(self) -> _builtins.str:
         return pulumi.get(self, "status")
 
@@ -172,6 +183,7 @@ class AwaitableGetDeviceResult(GetDeviceResult):
             message_filters=self.message_filters,
             name=self.name,
             region=self.region,
+            srn=self.srn,
             status=self.status,
             updated_at=self.updated_at)
 
@@ -214,6 +226,7 @@ def get_device(device_id: Optional[_builtins.str] = None,
         message_filters=pulumi.get(__ret__, 'message_filters'),
         name=pulumi.get(__ret__, 'name'),
         region=pulumi.get(__ret__, 'region'),
+        srn=pulumi.get(__ret__, 'srn'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_device_output(device_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -253,5 +266,6 @@ def get_device_output(device_id: pulumi.Input[Optional[Optional[_builtins.str]]]
         message_filters=pulumi.get(__response__, 'message_filters'),
         name=pulumi.get(__response__, 'name'),
         region=pulumi.get(__response__, 'region'),
+        srn=pulumi.get(__response__, 'srn'),
         status=pulumi.get(__response__, 'status'),
         updated_at=pulumi.get(__response__, 'updated_at')))

@@ -201,6 +201,10 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the Kafka cluster.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The status of the cluster (e.g., "ready", "creating", "configuring").
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -253,6 +257,7 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["publicNetworks"] = state?.publicNetworks;
             resourceInputs["region"] = state?.region;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["updatedAt"] = state?.updatedAt;
@@ -293,6 +298,7 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["volumeType"] = args?.volumeType;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["publicNetworks"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
@@ -351,6 +357,10 @@ export interface ClusterState {
      * `region`) The region in which the cluster should be created.
      */
     region?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Kafka cluster.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The status of the cluster (e.g., "ready", "creating", "configuring").
      */

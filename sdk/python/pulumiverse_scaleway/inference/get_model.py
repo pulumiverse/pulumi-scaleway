@@ -27,7 +27,7 @@ class GetModelResult:
     """
     A collection of values returned by getModel.
     """
-    def __init__(__self__, created_at=None, description=None, has_eula=None, id=None, model_id=None, name=None, nodes_supports=None, parameter_size_bits=None, project_id=None, region=None, secret=None, secret_wo=None, secret_wo_version=None, size_bytes=None, status=None, tags=None, updated_at=None, url=None):
+    def __init__(__self__, created_at=None, description=None, has_eula=None, id=None, model_id=None, name=None, nodes_supports=None, parameter_size_bits=None, project_id=None, region=None, secret=None, secret_wo=None, secret_wo_version=None, size_bytes=None, srn=None, status=None, tags=None, updated_at=None, url=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -70,6 +70,9 @@ class GetModelResult:
         if size_bytes and not isinstance(size_bytes, int):
             raise TypeError("Expected argument 'size_bytes' to be a int")
         pulumi.set(__self__, "size_bytes", size_bytes)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
@@ -173,6 +176,14 @@ class GetModelResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the model
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def status(self) -> _builtins.str:
         """
         The current status of the model (e.g., ready, error, etc.).
@@ -218,6 +229,7 @@ class AwaitableGetModelResult(GetModelResult):
             secret_wo=self.secret_wo,
             secret_wo_version=self.secret_wo_version,
             size_bytes=self.size_bytes,
+            srn=self.srn,
             status=self.status,
             tags=self.tags,
             updated_at=self.updated_at,
@@ -268,6 +280,7 @@ def get_model(model_id: Optional[_builtins.str] = None,
         secret_wo=pulumi.get(__ret__, 'secret_wo'),
         secret_wo_version=pulumi.get(__ret__, 'secret_wo_version'),
         size_bytes=pulumi.get(__ret__, 'size_bytes'),
+        srn=pulumi.get(__ret__, 'srn'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
@@ -315,6 +328,7 @@ def get_model_output(model_id: pulumi.Input[Optional[Optional[_builtins.str]]] =
         secret_wo=pulumi.get(__response__, 'secret_wo'),
         secret_wo_version=pulumi.get(__response__, 'secret_wo_version'),
         size_bytes=pulumi.get(__response__, 'size_bytes'),
+        srn=pulumi.get(__response__, 'srn'),
         status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags'),
         updated_at=pulumi.get(__response__, 'updated_at'),

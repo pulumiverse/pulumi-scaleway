@@ -201,15 +201,19 @@ class IpSource(dict):
 
     def __init__(__self__, *,
                  private_network_id: Optional[_builtins.str] = None,
+                 regional: Optional[_builtins.bool] = None,
                  subnet_id: Optional[_builtins.str] = None,
                  zonal: Optional[_builtins.str] = None):
         """
         :param _builtins.str private_network_id: The Private Network of the IP (if the IP is a private IP).
+        :param _builtins.bool regional: Set to `true` to book a public regional IP.
         :param _builtins.str subnet_id: The Private Network subnet of the IP (if the IP is a private IP).
         :param _builtins.str zonal: The zone of the IP (if the IP is public and zoned, rather than private and/or regional)
         """
         if private_network_id is not None:
             pulumi.set(__self__, "private_network_id", private_network_id)
+        if regional is not None:
+            pulumi.set(__self__, "regional", regional)
         if subnet_id is not None:
             pulumi.set(__self__, "subnet_id", subnet_id)
         if zonal is not None:
@@ -222,6 +226,14 @@ class IpSource(dict):
         The Private Network of the IP (if the IP is a private IP).
         """
         return pulumi.get(self, "private_network_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def regional(self) -> Optional[_builtins.bool]:
+        """
+        Set to `true` to book a public regional IP.
+        """
+        return pulumi.get(self, "regional")
 
     @_builtins.property
     @pulumi.getter(name="subnetId")

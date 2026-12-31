@@ -20,6 +20,12 @@ namespace Pulumiverse.Scaleway.Inputs
         public Input<string>? PrivateNetworkId { get; set; }
 
         /// <summary>
+        /// Set to `True` to book a public regional IP.
+        /// </summary>
+        [Input("regional")]
+        public Input<bool>? Regional { get; set; }
+
+        /// <summary>
         /// The Private Network subnet of the IP (if the IP is a private IP).
         /// </summary>
         [Input("subnetId")]

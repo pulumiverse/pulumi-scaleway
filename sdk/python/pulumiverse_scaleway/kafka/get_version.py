@@ -27,7 +27,7 @@ class GetVersionResult:
     """
     A collection of values returned by getVersion.
     """
-    def __init__(__self__, available_settings=None, end_of_life_at=None, id=None, name=None, region=None):
+    def __init__(__self__, available_settings=None, end_of_life_at=None, id=None, name=None, region=None, srn=None):
         if available_settings and not isinstance(available_settings, list):
             raise TypeError("Expected argument 'available_settings' to be a list")
         pulumi.set(__self__, "available_settings", available_settings)
@@ -43,6 +43,9 @@ class GetVersionResult:
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
 
     @_builtins.property
     @pulumi.getter(name="availableSettings")
@@ -84,6 +87,14 @@ class GetVersionResult:
         """
         return pulumi.get(self, "region")
 
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the version
+        """
+        return pulumi.get(self, "srn")
+
 
 class AwaitableGetVersionResult(GetVersionResult):
     # pylint: disable=using-constant-test
@@ -95,7 +106,8 @@ class AwaitableGetVersionResult(GetVersionResult):
             end_of_life_at=self.end_of_life_at,
             id=self.id,
             name=self.name,
-            region=self.region)
+            region=self.region,
+            srn=self.srn)
 
 
 def get_version(name: Optional[_builtins.str] = None,
@@ -139,7 +151,8 @@ def get_version(name: Optional[_builtins.str] = None,
         end_of_life_at=pulumi.get(__ret__, 'end_of_life_at'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
-        region=pulumi.get(__ret__, 'region'))
+        region=pulumi.get(__ret__, 'region'),
+        srn=pulumi.get(__ret__, 'srn'))
 def get_version_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVersionResult]:
@@ -180,4 +193,5 @@ def get_version_output(name: pulumi.Input[Optional[_builtins.str]] = None,
         end_of_life_at=pulumi.get(__response__, 'end_of_life_at'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
-        region=pulumi.get(__response__, 'region')))
+        region=pulumi.get(__response__, 'region'),
+        srn=pulumi.get(__response__, 'srn')))

@@ -76,7 +76,9 @@ type GetOptionResult struct {
 	// The name of the option.
 	Name     *string `pulumi:"name"`
 	OptionId *string `pulumi:"optionId"`
-	Zone     string  `pulumi:"zone"`
+	// The Scaleway Resource Name (SRN) of the option.
+	Srn  string `pulumi:"srn"`
+	Zone string `pulumi:"zone"`
 }
 
 func GetOptionOutput(ctx *pulumi.Context, args GetOptionOutputArgs, opts ...pulumi.InvokeOption) GetOptionResultOutput {
@@ -130,6 +132,11 @@ func (o GetOptionResultOutput) Name() pulumi.StringPtrOutput {
 
 func (o GetOptionResultOutput) OptionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOptionResult) *string { return v.OptionId }).(pulumi.StringPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the option.
+func (o GetOptionResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOptionResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o GetOptionResultOutput) Zone() pulumi.StringOutput {

@@ -151,6 +151,10 @@ export class MongoDbInstance extends pulumi.CustomResource {
      */
     declare public readonly snapshotScheduleRetentionDays: pulumi.Output<number>;
     /**
+     * The Scaleway Resource Name (SRN) of the MongoDB® instance.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * List of tags attached to the MongoDB® instance.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
@@ -216,6 +220,7 @@ export class MongoDbInstance extends pulumi.CustomResource {
             resourceInputs["snapshotId"] = state?.snapshotId;
             resourceInputs["snapshotScheduleFrequencyHours"] = state?.snapshotScheduleFrequencyHours;
             resourceInputs["snapshotScheduleRetentionDays"] = state?.snapshotScheduleRetentionDays;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["tlsCertificate"] = state?.tlsCertificate;
             resourceInputs["updatedAt"] = state?.updatedAt;
@@ -253,6 +258,7 @@ export class MongoDbInstance extends pulumi.CustomResource {
             resourceInputs["volumeType"] = args?.volumeType;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["settings"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["tlsCertificate"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
@@ -336,6 +342,10 @@ export interface MongoDbInstanceState {
      * Snapshot schedule retention in days.
      */
     snapshotScheduleRetentionDays?: pulumi.Input<number | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the MongoDB® instance.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * List of tags attached to the MongoDB® instance.
      */

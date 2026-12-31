@@ -27,7 +27,7 @@ class GetInstanceResult:
     """
     A collection of values returned by getInstance.
     """
-    def __init__(__self__, created_at=None, id=None, instance_id=None, is_snapshot_schedule_enabled=None, name=None, node_number=None, node_type=None, password=None, password_wo=None, password_wo_version=None, private_ips=None, private_networks=None, project_id=None, public_networks=None, region=None, settings=None, snapshot_id=None, snapshot_schedule_frequency_hours=None, snapshot_schedule_retention_days=None, tags=None, tls_certificate=None, updated_at=None, user_name=None, version=None, volume_size_in_gb=None, volume_type=None):
+    def __init__(__self__, created_at=None, id=None, instance_id=None, is_snapshot_schedule_enabled=None, name=None, node_number=None, node_type=None, password=None, password_wo=None, password_wo_version=None, private_ips=None, private_networks=None, project_id=None, public_networks=None, region=None, settings=None, snapshot_id=None, snapshot_schedule_frequency_hours=None, snapshot_schedule_retention_days=None, srn=None, tags=None, tls_certificate=None, updated_at=None, user_name=None, version=None, volume_size_in_gb=None, volume_type=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -85,6 +85,9 @@ class GetInstanceResult:
         if snapshot_schedule_retention_days and not isinstance(snapshot_schedule_retention_days, int):
             raise TypeError("Expected argument 'snapshot_schedule_retention_days' to be a int")
         pulumi.set(__self__, "snapshot_schedule_retention_days", snapshot_schedule_retention_days)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -225,6 +228,14 @@ class GetInstanceResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the MongoDB® instance.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
         A list of tags attached to the MongoDB® instance.
@@ -296,6 +307,7 @@ class AwaitableGetInstanceResult(GetInstanceResult):
             snapshot_id=self.snapshot_id,
             snapshot_schedule_frequency_hours=self.snapshot_schedule_frequency_hours,
             snapshot_schedule_retention_days=self.snapshot_schedule_retention_days,
+            srn=self.srn,
             tags=self.tags,
             tls_certificate=self.tls_certificate,
             updated_at=self.updated_at,
@@ -351,6 +363,7 @@ def get_instance(instance_id: Optional[_builtins.str] = None,
         snapshot_id=pulumi.get(__ret__, 'snapshot_id'),
         snapshot_schedule_frequency_hours=pulumi.get(__ret__, 'snapshot_schedule_frequency_hours'),
         snapshot_schedule_retention_days=pulumi.get(__ret__, 'snapshot_schedule_retention_days'),
+        srn=pulumi.get(__ret__, 'srn'),
         tags=pulumi.get(__ret__, 'tags'),
         tls_certificate=pulumi.get(__ret__, 'tls_certificate'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
@@ -403,6 +416,7 @@ def get_instance_output(instance_id: pulumi.Input[Optional[Optional[_builtins.st
         snapshot_id=pulumi.get(__response__, 'snapshot_id'),
         snapshot_schedule_frequency_hours=pulumi.get(__response__, 'snapshot_schedule_frequency_hours'),
         snapshot_schedule_retention_days=pulumi.get(__response__, 'snapshot_schedule_retention_days'),
+        srn=pulumi.get(__response__, 'srn'),
         tags=pulumi.get(__response__, 'tags'),
         tls_certificate=pulumi.get(__response__, 'tls_certificate'),
         updated_at=pulumi.get(__response__, 'updated_at'),

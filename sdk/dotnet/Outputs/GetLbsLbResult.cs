@@ -39,7 +39,11 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLbsLbInstanceResult> Instances;
         /// <summary>
-        /// List of IPs attached to the Load Balancer.
+        /// List of IPAM public IP IDs attached to the Load Balancer.
+        /// </summary>
+        public readonly ImmutableArray<string> IpamIpIds;
+        /// <summary>
+        /// List of flexible IPs attached to the Load Balancer.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLbsLbIpResult> Ips;
         /// <summary>
@@ -62,6 +66,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// Number of routes the Load balancer has.
         /// </summary>
         public readonly int RouteCount;
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer.
+        /// </summary>
+        public readonly string Srn;
         /// <summary>
         /// Determines the minimal SSL version which needs to be supported on the client side.
         /// </summary>
@@ -105,6 +113,8 @@ namespace Pulumiverse.Scaleway.Outputs
 
             ImmutableArray<Outputs.GetLbsLbInstanceResult> instances,
 
+            ImmutableArray<string> ipamIpIds,
+
             ImmutableArray<Outputs.GetLbsLbIpResult> ips,
 
             string name,
@@ -116,6 +126,8 @@ namespace Pulumiverse.Scaleway.Outputs
             string projectId,
 
             int routeCount,
+
+            string srn,
 
             string sslCompatibilityLevel,
 
@@ -137,12 +149,14 @@ namespace Pulumiverse.Scaleway.Outputs
             FrontendCount = frontendCount;
             Id = id;
             Instances = instances;
+            IpamIpIds = ipamIpIds;
             Ips = ips;
             Name = name;
             OrganizationId = organizationId;
             PrivateNetworkCount = privateNetworkCount;
             ProjectId = projectId;
             RouteCount = routeCount;
+            Srn = srn;
             SslCompatibilityLevel = sslCompatibilityLevel;
             Status = status;
             Subscriber = subscriber;

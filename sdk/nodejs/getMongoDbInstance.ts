@@ -93,6 +93,10 @@ export interface GetMongoDbInstanceResult {
     readonly snapshotScheduleFrequencyHours: number;
     readonly snapshotScheduleRetentionDays: number;
     /**
+     * The Scaleway Resource Name (SRN) of the MongoDB® instance.
+     */
+    readonly srn: string;
+    /**
      * A list of tags attached to the MongoDB® instance.
      */
     readonly tags: string[];

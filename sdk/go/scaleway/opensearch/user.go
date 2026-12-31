@@ -83,6 +83,8 @@ type User struct {
 	PasswordWoVersion pulumi.IntPtrOutput `pulumi:"passwordWoVersion"`
 	// `region`) The region in which the user should be created.
 	Region pulumi.StringOutput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the user.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 }
 
 // NewUser registers a new resource with the given unique name, arguments, and options.
@@ -142,6 +144,8 @@ type userState struct {
 	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// `region`) The region in which the user should be created.
 	Region *string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the user.
+	Srn *string `pulumi:"srn"`
 }
 
 type UserState struct {
@@ -158,6 +162,8 @@ type UserState struct {
 	PasswordWoVersion pulumi.IntPtrInput
 	// `region`) The region in which the user should be created.
 	Region pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the user.
+	Srn pulumi.StringPtrInput
 }
 
 func (UserState) ElementType() reflect.Type {
@@ -319,6 +325,11 @@ func (o UserOutput) PasswordWoVersion() pulumi.IntPtrOutput {
 // `region`) The region in which the user should be created.
 func (o UserOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the user.
+func (o UserOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 type UserArrayOutput struct{ *pulumi.OutputState }

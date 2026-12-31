@@ -1749,6 +1749,8 @@ type GetVpcsVpc struct {
 	ProjectId string `pulumi:"projectId"`
 	// `region`). The region in which the VPCs exist.
 	Region string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the VPC
+	Srn string `pulumi:"srn"`
 	// List of tags to filter for. VPCs with these exact tags are listed.
 	Tags []string `pulumi:"tags"`
 	// Date on which the VPC was last updated (RFC 3339 format)
@@ -1782,6 +1784,8 @@ type GetVpcsVpcArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// `region`). The region in which the VPCs exist.
 	Region pulumi.StringInput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the VPC
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// List of tags to filter for. VPCs with these exact tags are listed.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// Date on which the VPC was last updated (RFC 3339 format)
@@ -1873,6 +1877,11 @@ func (o GetVpcsVpcOutput) ProjectId() pulumi.StringOutput {
 // `region`). The region in which the VPCs exist.
 func (o GetVpcsVpcOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcsVpc) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the VPC
+func (o GetVpcsVpcOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcsVpc) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // List of tags to filter for. VPCs with these exact tags are listed.

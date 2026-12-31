@@ -26,7 +26,7 @@ class GetHubResult:
     """
     A collection of values returned by getHub.
     """
-    def __init__(__self__, connected_device_count=None, created_at=None, device_auto_provisioning=None, device_count=None, disable_events=None, enabled=None, endpoint=None, events_topic_prefix=None, hub_ca=None, hub_ca_challenge=None, hub_id=None, id=None, mqtt_ca=None, mqtt_ca_url=None, name=None, organization_id=None, product_plan=None, project_id=None, region=None, status=None, updated_at=None):
+    def __init__(__self__, connected_device_count=None, created_at=None, device_auto_provisioning=None, device_count=None, disable_events=None, enabled=None, endpoint=None, events_topic_prefix=None, hub_ca=None, hub_ca_challenge=None, hub_id=None, id=None, mqtt_ca=None, mqtt_ca_url=None, name=None, organization_id=None, product_plan=None, project_id=None, region=None, srn=None, status=None, updated_at=None):
         if connected_device_count and not isinstance(connected_device_count, int):
             raise TypeError("Expected argument 'connected_device_count' to be a int")
         pulumi.set(__self__, "connected_device_count", connected_device_count)
@@ -84,6 +84,9 @@ class GetHubResult:
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
@@ -191,6 +194,14 @@ class GetHubResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the IoT Hub
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def status(self) -> _builtins.str:
         return pulumi.get(self, "status")
 
@@ -225,6 +236,7 @@ class AwaitableGetHubResult(GetHubResult):
             product_plan=self.product_plan,
             project_id=self.project_id,
             region=self.region,
+            srn=self.srn,
             status=self.status,
             updated_at=self.updated_at)
 
@@ -273,6 +285,7 @@ def get_hub(hub_id: Optional[_builtins.str] = None,
         product_plan=pulumi.get(__ret__, 'product_plan'),
         project_id=pulumi.get(__ret__, 'project_id'),
         region=pulumi.get(__ret__, 'region'),
+        srn=pulumi.get(__ret__, 'srn'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_hub_output(hub_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -318,5 +331,6 @@ def get_hub_output(hub_id: pulumi.Input[Optional[Optional[_builtins.str]]] = Non
         product_plan=pulumi.get(__response__, 'product_plan'),
         project_id=pulumi.get(__response__, 'project_id'),
         region=pulumi.get(__response__, 'region'),
+        srn=pulumi.get(__response__, 'srn'),
         status=pulumi.get(__response__, 'status'),
         updated_at=pulumi.get(__response__, 'updated_at')))
