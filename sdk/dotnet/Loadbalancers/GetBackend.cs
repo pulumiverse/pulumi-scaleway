@@ -250,6 +250,7 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         public readonly int RedispatchAttemptCount;
         public readonly bool SendProxyV2;
         public readonly ImmutableArray<string> ServerIps;
+        public readonly string Srn;
         public readonly bool SslBridging;
         public readonly string StickySessions;
         public readonly string StickySessionsCookieName;
@@ -312,6 +313,8 @@ namespace Pulumiverse.Scaleway.Loadbalancers
 
             ImmutableArray<string> serverIps,
 
+            string srn,
+
             bool sslBridging,
 
             string stickySessions,
@@ -352,6 +355,7 @@ namespace Pulumiverse.Scaleway.Loadbalancers
             RedispatchAttemptCount = redispatchAttemptCount;
             SendProxyV2 = sendProxyV2;
             ServerIps = serverIps;
+            Srn = srn;
             SslBridging = sslBridging;
             StickySessions = stickySessions;
             StickySessionsCookieName = stickySessionsCookieName;

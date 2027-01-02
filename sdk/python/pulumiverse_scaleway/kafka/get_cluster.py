@@ -27,7 +27,7 @@ class GetClusterResult:
     """
     A collection of values returned by getCluster.
     """
-    def __init__(__self__, cluster_id=None, created_at=None, id=None, mono_az_zone=None, multi_az=None, name=None, node_amount=None, node_type=None, password=None, private_networks=None, project_id=None, public_networks=None, region=None, status=None, tags=None, updated_at=None, user_name=None, version=None, volume_size_in_gb=None, volume_type=None):
+    def __init__(__self__, cluster_id=None, created_at=None, id=None, mono_az_zone=None, multi_az=None, name=None, node_amount=None, node_type=None, password=None, private_networks=None, project_id=None, public_networks=None, region=None, srn=None, status=None, tags=None, updated_at=None, user_name=None, version=None, volume_size_in_gb=None, volume_type=None):
         if cluster_id and not isinstance(cluster_id, str):
             raise TypeError("Expected argument 'cluster_id' to be a str")
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -67,6 +67,9 @@ class GetClusterResult:
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
@@ -189,6 +192,14 @@ class GetClusterResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the Kafka cluster
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def status(self) -> _builtins.str:
         """
         The status of the cluster
@@ -263,6 +274,7 @@ class AwaitableGetClusterResult(GetClusterResult):
             project_id=self.project_id,
             public_networks=self.public_networks,
             region=self.region,
+            srn=self.srn,
             status=self.status,
             tags=self.tags,
             updated_at=self.updated_at,
@@ -307,6 +319,7 @@ def get_cluster(cluster_id: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         public_networks=pulumi.get(__ret__, 'public_networks'),
         region=pulumi.get(__ret__, 'region'),
+        srn=pulumi.get(__ret__, 'srn'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
@@ -348,6 +361,7 @@ def get_cluster_output(cluster_id: pulumi.Input[Optional[Optional[_builtins.str]
         project_id=pulumi.get(__response__, 'project_id'),
         public_networks=pulumi.get(__response__, 'public_networks'),
         region=pulumi.get(__response__, 'region'),
+        srn=pulumi.get(__response__, 'srn'),
         status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags'),
         updated_at=pulumi.get(__response__, 'updated_at'),

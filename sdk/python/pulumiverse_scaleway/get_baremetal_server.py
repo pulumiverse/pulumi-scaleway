@@ -29,7 +29,7 @@ class GetBaremetalServerResult:
     """
     A collection of values returned by getBaremetalServer.
     """
-    def __init__(__self__, cloud_init=None, description=None, domain=None, hostname=None, id=None, install_config_afterward=None, ips=None, ipv4s=None, ipv6s=None, name=None, offer=None, offer_id=None, offer_name=None, options=None, organization_id=None, os=None, os_name=None, partitioning=None, password=None, password_wo=None, password_wo_version=None, private_ips=None, private_networks=None, project_id=None, protected=None, reinstall_on_config_changes=None, server_id=None, service_password=None, service_password_wo=None, service_password_wo_version=None, service_user=None, ssh_key_ids=None, tags=None, user=None, zone=None):
+    def __init__(__self__, cloud_init=None, description=None, domain=None, hostname=None, id=None, install_config_afterward=None, ips=None, ipv4s=None, ipv6s=None, name=None, offer=None, offer_id=None, offer_name=None, options=None, organization_id=None, os=None, os_name=None, partitioning=None, password=None, password_wo=None, password_wo_version=None, private_ips=None, private_networks=None, project_id=None, protected=None, reinstall_on_config_changes=None, server_id=None, service_password=None, service_password_wo=None, service_password_wo_version=None, service_user=None, srn=None, ssh_key_ids=None, tags=None, user=None, zone=None):
         if cloud_init and not isinstance(cloud_init, str):
             raise TypeError("Expected argument 'cloud_init' to be a str")
         pulumi.set(__self__, "cloud_init", cloud_init)
@@ -123,6 +123,9 @@ class GetBaremetalServerResult:
         if service_user and not isinstance(service_user, str):
             raise TypeError("Expected argument 'service_user' to be a str")
         pulumi.set(__self__, "service_user", service_user)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if ssh_key_ids and not isinstance(ssh_key_ids, list):
             raise TypeError("Expected argument 'ssh_key_ids' to be a list")
         pulumi.set(__self__, "ssh_key_ids", ssh_key_ids)
@@ -295,6 +298,11 @@ class GetBaremetalServerResult:
         return pulumi.get(self, "service_user")
 
     @_builtins.property
+    @pulumi.getter
+    def srn(self) -> _builtins.str:
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
     @pulumi.getter(name="sshKeyIds")
     def ssh_key_ids(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "ssh_key_ids")
@@ -352,6 +360,7 @@ class AwaitableGetBaremetalServerResult(GetBaremetalServerResult):
             service_password_wo=self.service_password_wo,
             service_password_wo_version=self.service_password_wo_version,
             service_user=self.service_user,
+            srn=self.srn,
             ssh_key_ids=self.ssh_key_ids,
             tags=self.tags,
             user=self.user,
@@ -426,6 +435,7 @@ def get_baremetal_server(name: Optional[_builtins.str] = None,
         service_password_wo=pulumi.get(__ret__, 'service_password_wo'),
         service_password_wo_version=pulumi.get(__ret__, 'service_password_wo_version'),
         service_user=pulumi.get(__ret__, 'service_user'),
+        srn=pulumi.get(__ret__, 'srn'),
         ssh_key_ids=pulumi.get(__ret__, 'ssh_key_ids'),
         tags=pulumi.get(__ret__, 'tags'),
         user=pulumi.get(__ret__, 'user'),
@@ -497,6 +507,7 @@ def get_baremetal_server_output(name: pulumi.Input[Optional[Optional[_builtins.s
         service_password_wo=pulumi.get(__response__, 'service_password_wo'),
         service_password_wo_version=pulumi.get(__response__, 'service_password_wo_version'),
         service_user=pulumi.get(__response__, 'service_user'),
+        srn=pulumi.get(__response__, 'srn'),
         ssh_key_ids=pulumi.get(__response__, 'ssh_key_ids'),
         tags=pulumi.get(__response__, 'tags'),
         user=pulumi.get(__response__, 'user'),

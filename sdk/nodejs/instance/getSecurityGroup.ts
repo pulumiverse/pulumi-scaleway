@@ -74,6 +74,7 @@ export interface GetSecurityGroupResult {
      * A list of outbound rule to add to the security group. (Structure is documented below.)
      */
     readonly outboundRules: outputs.instance.GetSecurityGroupOutboundRule[];
+    readonly projectDefault: boolean;
     readonly projectId?: string;
     readonly securityGroupId?: string;
     /**

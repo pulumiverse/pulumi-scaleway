@@ -27,6 +27,86 @@ namespace Pulumiverse.Scaleway
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
+    ///     var main = new Scaleway.Ipam.Ip("main", new()
+    ///     {
+    ///         Sources = new[]
+    ///         {
+    ///             new Scaleway.Ipam.Inputs.IpSourceArgs
+    ///             {
+    ///                 Regional = true,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var @base = new Scaleway.Loadbalancers.LoadBalancer("base", new()
+    ///     {
+    ///         IpamIpIds = new[]
+    ///         {
+    ///             main.Id,
+    ///         },
+    ///         Zone = "fr-par-1",
+    ///         Type = "LB-S",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Multi-AZ
+    /// 
+    /// A regional IPAM IP can be shared between two standalone Load Balancers in different zones
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Scaleway = Pulumiverse.Scaleway;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var shared = new Scaleway.Ipam.Ip("shared", new()
+    ///     {
+    ///         Sources = new[]
+    ///         {
+    ///             new Scaleway.Ipam.Inputs.IpSourceArgs
+    ///             {
+    ///                 Regional = true,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var lb01 = new Scaleway.Loadbalancers.LoadBalancer("lb01", new()
+    ///     {
+    ///         IpamIpIds = new[]
+    ///         {
+    ///             shared.Id,
+    ///         },
+    ///         Zone = "fr-par-1",
+    ///         Type = "LB-S",
+    ///     });
+    /// 
+    ///     var lb02 = new Scaleway.Loadbalancers.LoadBalancer("lb02", new()
+    ///     {
+    ///         IpamIpIds = new[]
+    ///         {
+    ///             shared.Id,
+    ///         },
+    ///         Zone = "fr-par-2",
+    ///         Type = "LB-S",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### With flexible IPs
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Scaleway = Pulumiverse.Scaleway;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
     ///     var main = new Scaleway.Loadbalancers.Ip("main", new()
     ///     {
     ///         Zone = "fr-par-1",
@@ -216,12 +296,20 @@ namespace Pulumiverse.Scaleway
         public Output<string> IpId { get; private set; } = null!;
 
         /// <summary>
-        /// The List of IP IDs to attach to the Load Balancer.
+        /// The List of flexible IP IDs to attach to the Load Balancer.
         /// 
         /// &gt; **Important:** Make sure to use a `scaleway.loadbalancers.Ip` resource to create the IPs.
         /// </summary>
         [Output("ipIds")]
         public Output<ImmutableArray<string>> IpIds { get; private set; } = null!;
+
+        /// <summary>
+        /// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `scaleway.ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+        /// 
+        /// &gt; **Important:** Adding an IP to `IpamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+        /// </summary>
+        [Output("ipamIpIds")]
+        public Output<ImmutableArray<string>> IpamIpIds { get; private set; } = null!;
 
         /// <summary>
         /// The Load Balancer public IPv6 address.
@@ -270,6 +358,12 @@ namespace Pulumiverse.Scaleway
         /// </summary>
         [Output("releaseIp")]
         public Output<bool?> ReleaseIp { get; private set; } = null!;
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
 
         /// <summary>
         /// Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).
@@ -379,7 +473,7 @@ namespace Pulumiverse.Scaleway
         private InputList<string>? _ipIds;
 
         /// <summary>
-        /// The List of IP IDs to attach to the Load Balancer.
+        /// The List of flexible IP IDs to attach to the Load Balancer.
         /// 
         /// &gt; **Important:** Make sure to use a `scaleway.loadbalancers.Ip` resource to create the IPs.
         /// </summary>
@@ -387,6 +481,20 @@ namespace Pulumiverse.Scaleway
         {
             get => _ipIds ?? (_ipIds = new InputList<string>());
             set => _ipIds = value;
+        }
+
+        [Input("ipamIpIds")]
+        private InputList<string>? _ipamIpIds;
+
+        /// <summary>
+        /// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `scaleway.ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+        /// 
+        /// &gt; **Important:** Adding an IP to `IpamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+        /// </summary>
+        public InputList<string> IpamIpIds
+        {
+            get => _ipamIpIds ?? (_ipamIpIds = new InputList<string>());
+            set => _ipamIpIds = value;
         }
 
         /// <summary>
@@ -500,7 +608,7 @@ namespace Pulumiverse.Scaleway
         private InputList<string>? _ipIds;
 
         /// <summary>
-        /// The List of IP IDs to attach to the Load Balancer.
+        /// The List of flexible IP IDs to attach to the Load Balancer.
         /// 
         /// &gt; **Important:** Make sure to use a `scaleway.loadbalancers.Ip` resource to create the IPs.
         /// </summary>
@@ -508,6 +616,20 @@ namespace Pulumiverse.Scaleway
         {
             get => _ipIds ?? (_ipIds = new InputList<string>());
             set => _ipIds = value;
+        }
+
+        [Input("ipamIpIds")]
+        private InputList<string>? _ipamIpIds;
+
+        /// <summary>
+        /// The list of IPAM public IP IDs to attach to the Load Balancer. Use a `scaleway.ipam.Ip` resource to book the IPs. A regional IPAM IP can be attached to Load Balancers in different zones (multi-AZ).
+        /// 
+        /// &gt; **Important:** Adding an IP to `IpamIpIds` attaches it in place, removing one will recreate the Load Balancer.
+        /// </summary>
+        public InputList<string> IpamIpIds
+        {
+            get => _ipamIpIds ?? (_ipamIpIds = new InputList<string>());
+            set => _ipamIpIds = value;
         }
 
         /// <summary>
@@ -569,6 +691,12 @@ namespace Pulumiverse.Scaleway
         /// </summary>
         [Input("releaseIp")]
         public Input<bool>? ReleaseIp { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// Enforces minimal SSL version (in SSL/TLS offloading context). Please check [possible values](https://www.scaleway.com/en/developers/api/load-balancer/zoned-api/#path-load-balancer-create-a-load-balancer).

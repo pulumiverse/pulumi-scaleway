@@ -348,10 +348,12 @@ class BudgetAlertNotification(pulumi.CustomResource):
             __props__.__dict__["budget_alert_id"] = budget_alert_id
             __props__.__dict__["email_addresses"] = email_addresses
             __props__.__dict__["sms_phone_numbers"] = sms_phone_numbers
-            __props__.__dict__["webhook_urls"] = webhook_urls
+            __props__.__dict__["webhook_urls"] = None if webhook_urls is None else pulumi.Output.secret(webhook_urls)
             __props__.__dict__["created_at"] = None
             __props__.__dict__["type"] = None
             __props__.__dict__["updated_at"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["webhookUrls"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(BudgetAlertNotification, __self__).__init__(
             'scaleway:billing/budgetAlertNotification:BudgetAlertNotification',
             resource_name,

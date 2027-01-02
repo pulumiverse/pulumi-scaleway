@@ -44,6 +44,10 @@ namespace Pulumiverse.Scaleway.Network.Outputs
         /// </summary>
         public readonly string Region;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the VPC
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// List of tags to filter for. VPCs with these exact tags are listed.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
@@ -68,6 +72,8 @@ namespace Pulumiverse.Scaleway.Network.Outputs
 
             string region,
 
+            string srn,
+
             ImmutableArray<string> tags,
 
             string updateAt)
@@ -79,6 +85,7 @@ namespace Pulumiverse.Scaleway.Network.Outputs
             OrganizationId = organizationId;
             ProjectId = projectId;
             Region = region;
+            Srn = srn;
             Tags = tags;
             UpdateAt = updateAt;
         }

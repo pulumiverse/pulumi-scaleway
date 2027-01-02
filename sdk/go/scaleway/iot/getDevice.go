@@ -52,8 +52,10 @@ type LookupDeviceResult struct {
 	MessageFilters []GetDeviceMessageFilter `pulumi:"messageFilters"`
 	Name           *string                  `pulumi:"name"`
 	Region         *string                  `pulumi:"region"`
-	Status         string                   `pulumi:"status"`
-	UpdatedAt      string                   `pulumi:"updatedAt"`
+	// The Scaleway Resource Name (SRN) of the IoT Device
+	Srn       string `pulumi:"srn"`
+	Status    string `pulumi:"status"`
+	UpdatedAt string `pulumi:"updatedAt"`
 }
 
 func LookupDeviceOutput(ctx *pulumi.Context, args LookupDeviceOutputArgs, opts ...pulumi.InvokeOption) LookupDeviceResultOutput {
@@ -145,6 +147,11 @@ func (o LookupDeviceResultOutput) Name() pulumi.StringPtrOutput {
 
 func (o LookupDeviceResultOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupDeviceResult) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IoT Device
+func (o LookupDeviceResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDeviceResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupDeviceResultOutput) Status() pulumi.StringOutput {

@@ -84,6 +84,10 @@ export interface GetModelResult {
      */
     readonly sizeBytes: number;
     /**
+     * The Scaleway Resource Name (SRN) of the model
+     */
+    readonly srn: string;
+    /**
      * The current status of the model (e.g., ready, error, etc.).
      */
     readonly status: string;

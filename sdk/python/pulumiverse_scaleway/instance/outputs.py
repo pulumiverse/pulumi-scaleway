@@ -18,6 +18,7 @@ from . import outputs
 __all__ = [
     'ImageAdditionalVolume',
     'ImageRootVolume',
+    'PrivateNetworkInterfacePrivateIp',
     'PrivateNicPrivateIp',
     'SecurityGroupInboundRule',
     'SecurityGroupOutboundRule',
@@ -213,6 +214,37 @@ class ImageRootVolume(dict):
         The type of volume, possible values are `l_ssd` and `sbs_snapshot`.
         """
         return pulumi.get(self, "volume_type")
+
+
+@pulumi.output_type
+class PrivateNetworkInterfacePrivateIp(dict):
+    def __init__(__self__, *,
+                 address: Optional[_builtins.str] = None,
+                 id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str address: The private IP address.
+        :param _builtins.str id: The ID of the IP address resource.
+        """
+        if address is not None:
+            pulumi.set(__self__, "address", address)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def address(self) -> Optional[_builtins.str]:
+        """
+        The private IP address.
+        """
+        return pulumi.get(self, "address")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the IP address resource.
+        """
+        return pulumi.get(self, "id")
 
 
 @pulumi.output_type
@@ -1001,6 +1033,7 @@ class ServerRootVolume(dict):
                  name: Optional[_builtins.str] = None,
                  sbs_iops: Optional[_builtins.int] = None,
                  size_in_gb: Optional[_builtins.int] = None,
+                 tags: Optional[Sequence[_builtins.str]] = None,
                  volume_id: Optional[_builtins.str] = None,
                  volume_type: Optional[_builtins.str] = None):
         """
@@ -1008,13 +1041,15 @@ class ServerRootVolume(dict):
         :param _builtins.bool delete_on_termination: Forces deletion of the root volume on instance termination.
         :param _builtins.str name: Name of the root volume.
         :param _builtins.int sbs_iops: Choose IOPS of your sbs volume, has to be used with `sbs_volume` for root volume type.
-               
-               > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
-               It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
         :param _builtins.int size_in_gb: Size of the root volume in gigabytes.
                To find the right size use [this endpoint](https://www.scaleway.com/en/developers/api/instance/#path-instances-list-all-instances) and
                check the `volumes_constraint.{min|max}_size` (in bytes) for your `commercial_type`.
                Depending on `volume_type`, updates to this field may recreate a new resource.
+        :param Sequence[_builtins.str] tags: The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+               Do not set it when `volume_id` refers to a volume whose tags are managed by another resource.
+               
+               > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
+               It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
         :param _builtins.str volume_id: The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
         :param _builtins.str volume_type: Volume type of root volume, can be `l_ssd` or `sbs_volume`, default value depends on server type
         """
@@ -1028,6 +1063,8 @@ class ServerRootVolume(dict):
             pulumi.set(__self__, "sbs_iops", sbs_iops)
         if size_in_gb is not None:
             pulumi.set(__self__, "size_in_gb", size_in_gb)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
         if volume_id is not None:
             pulumi.set(__self__, "volume_id", volume_id)
         if volume_type is not None:
@@ -1062,9 +1099,6 @@ class ServerRootVolume(dict):
     def sbs_iops(self) -> Optional[_builtins.int]:
         """
         Choose IOPS of your sbs volume, has to be used with `sbs_volume` for root volume type.
-
-        > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
-        It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
         """
         return pulumi.get(self, "sbs_iops")
 
@@ -1078,6 +1112,18 @@ class ServerRootVolume(dict):
         Depending on `volume_type`, updates to this field may recreate a new resource.
         """
         return pulumi.get(self, "size_in_gb")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+        Do not set it when `volume_id` refers to a volume whose tags are managed by another resource.
+
+        > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
+        It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+        """
+        return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter(name="volumeId")
@@ -1660,6 +1706,7 @@ class GetServerRootVolumeResult(dict):
                  name: _builtins.str,
                  sbs_iops: _builtins.int,
                  size_in_gb: _builtins.int,
+                 tags: Sequence[_builtins.str],
                  volume_id: _builtins.str,
                  volume_type: _builtins.str):
         """
@@ -1668,6 +1715,7 @@ class GetServerRootVolumeResult(dict):
         :param _builtins.str name: The server name. Only one of `name` and `server_id` should be specified.
         :param _builtins.int sbs_iops: SBS Volume IOPS, only with volume_type as sbs_volume
         :param _builtins.int size_in_gb: Size of the root volume in gigabytes.
+        :param Sequence[_builtins.str] tags: The tags associated with the root volume.
         :param _builtins.str volume_id: The volume ID of the root volume of the server.
         :param _builtins.str volume_type: Volume type of the root volume
         """
@@ -1676,6 +1724,7 @@ class GetServerRootVolumeResult(dict):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "sbs_iops", sbs_iops)
         pulumi.set(__self__, "size_in_gb", size_in_gb)
+        pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "volume_id", volume_id)
         pulumi.set(__self__, "volume_type", volume_type)
 
@@ -1718,6 +1767,14 @@ class GetServerRootVolumeResult(dict):
         Size of the root volume in gigabytes.
         """
         return pulumi.get(self, "size_in_gb")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence[_builtins.str]:
+        """
+        The tags associated with the root volume.
+        """
+        return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter(name="volumeId")

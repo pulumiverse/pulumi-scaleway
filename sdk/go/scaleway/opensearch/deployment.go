@@ -235,6 +235,8 @@ type Deployment struct {
 	PublicDashboardUrl pulumi.StringOutput `pulumi:"publicDashboardUrl"`
 	// `region`) The region in which the deployment should be created.
 	Region pulumi.StringOutput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the deployment.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The status of the deployment (e.g., "ready", "creating", "upgrading").
 	Status pulumi.StringOutput `pulumi:"status"`
 	// List of tags to apply to the deployment.
@@ -320,6 +322,8 @@ type deploymentState struct {
 	PublicDashboardUrl *string `pulumi:"publicDashboardUrl"`
 	// `region`) The region in which the deployment should be created.
 	Region *string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the deployment.
+	Srn *string `pulumi:"srn"`
 	// The status of the deployment (e.g., "ready", "creating", "upgrading").
 	Status *string `pulumi:"status"`
 	// List of tags to apply to the deployment.
@@ -363,6 +367,8 @@ type DeploymentState struct {
 	PublicDashboardUrl pulumi.StringPtrInput
 	// `region`) The region in which the deployment should be created.
 	Region pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the deployment.
+	Srn pulumi.StringPtrInput
 	// The status of the deployment (e.g., "ready", "creating", "upgrading").
 	Status pulumi.StringPtrInput
 	// List of tags to apply to the deployment.
@@ -600,6 +606,11 @@ func (o DeploymentOutput) PublicDashboardUrl() pulumi.StringOutput {
 // `region`) The region in which the deployment should be created.
 func (o DeploymentOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Deployment) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the deployment.
+func (o DeploymentOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Deployment) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The status of the deployment (e.g., "ready", "creating", "upgrading").

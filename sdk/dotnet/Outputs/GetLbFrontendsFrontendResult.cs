@@ -57,6 +57,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the frontend.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// Maximum inactivity time on the client side.
         /// </summary>
         public readonly string TimeoutClient;
@@ -87,6 +91,8 @@ namespace Pulumiverse.Scaleway.Outputs
 
             string name,
 
+            string srn,
+
             string timeoutClient,
 
             string updateAt)
@@ -101,6 +107,7 @@ namespace Pulumiverse.Scaleway.Outputs
             InboundPort = inboundPort;
             LbId = lbId;
             Name = name;
+            Srn = srn;
             TimeoutClient = timeoutClient;
             UpdateAt = updateAt;
         }

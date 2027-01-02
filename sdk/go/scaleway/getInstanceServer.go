@@ -78,7 +78,7 @@ type LookupInstanceServerResult struct {
 	Srn string `pulumi:"srn"`
 	// The state of the server. Possible values are: `started`, `stopped` or `standby`.
 	State string `pulumi:"state"`
-	// The tags associated with the server.
+	// The tags associated with the root volume.
 	Tags []string `pulumi:"tags"`
 	// The commercial type of the server.
 	// You find all the available types on the [pricing page](https://www.scaleway.com/en/pricing/).
@@ -242,7 +242,7 @@ func (o LookupInstanceServerResultOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInstanceServerResult) string { return v.State }).(pulumi.StringOutput)
 }
 
-// The tags associated with the server.
+// The tags associated with the root volume.
 func (o LookupInstanceServerResultOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupInstanceServerResult) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }

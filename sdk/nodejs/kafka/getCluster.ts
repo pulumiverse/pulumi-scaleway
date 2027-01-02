@@ -90,6 +90,10 @@ export interface GetClusterResult {
      */
     readonly region?: string;
     /**
+     * The Scaleway Resource Name (SRN) of the Kafka cluster
+     */
+    readonly srn: string;
+    /**
      * The status of the cluster
      */
     readonly status: string;

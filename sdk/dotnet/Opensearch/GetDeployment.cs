@@ -197,6 +197,7 @@ namespace Pulumiverse.Scaleway.Opensearch
         public readonly string? ProjectId;
         public readonly string PublicDashboardUrl;
         public readonly string? Region;
+        public readonly string Srn;
         public readonly string Status;
         public readonly ImmutableArray<string> Tags;
         public readonly string UpdatedAt;
@@ -232,6 +233,8 @@ namespace Pulumiverse.Scaleway.Opensearch
 
             string? region,
 
+            string srn,
+
             string status,
 
             ImmutableArray<string> tags,
@@ -257,6 +260,7 @@ namespace Pulumiverse.Scaleway.Opensearch
             ProjectId = projectId;
             PublicDashboardUrl = publicDashboardUrl;
             Region = region;
+            Srn = srn;
             Status = status;
             Tags = tags;
             UpdatedAt = updatedAt;

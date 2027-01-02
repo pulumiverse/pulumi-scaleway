@@ -261,6 +261,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// Maximum inactivity time on the client side. (e.g. `1s`)
         /// </summary>
         [Output("timeoutClient")]
@@ -502,6 +508,12 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer frontend.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// Maximum inactivity time on the client side. (e.g. `1s`)

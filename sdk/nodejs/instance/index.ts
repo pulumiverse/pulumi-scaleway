@@ -75,6 +75,11 @@ export type PlacementGroup = import("./placementGroup").PlacementGroup;
 export const PlacementGroup: typeof import("./placementGroup").PlacementGroup = null as any;
 utilities.lazyLoad(exports, ["PlacementGroup"], () => require("./placementGroup"));
 
+export { PrivateNetworkInterfaceArgs, PrivateNetworkInterfaceState } from "./privateNetworkInterface";
+export type PrivateNetworkInterface = import("./privateNetworkInterface").PrivateNetworkInterface;
+export const PrivateNetworkInterface: typeof import("./privateNetworkInterface").PrivateNetworkInterface = null as any;
+utilities.lazyLoad(exports, ["PrivateNetworkInterface"], () => require("./privateNetworkInterface"));
+
 export { PrivateNicArgs, PrivateNicState } from "./privateNic";
 export type PrivateNic = import("./privateNic").PrivateNic;
 export const PrivateNic: typeof import("./privateNic").PrivateNic = null as any;
@@ -128,6 +133,8 @@ const _module = {
                 return new IpReverseDns(name, <any>undefined, { urn })
             case "scaleway:instance/placementGroup:PlacementGroup":
                 return new PlacementGroup(name, <any>undefined, { urn })
+            case "scaleway:instance/privateNetworkInterface:PrivateNetworkInterface":
+                return new PrivateNetworkInterface(name, <any>undefined, { urn })
             case "scaleway:instance/privateNic:PrivateNic":
                 return new PrivateNic(name, <any>undefined, { urn })
             case "scaleway:instance/securityGroup:SecurityGroup":
@@ -153,6 +160,7 @@ pulumi.runtime.registerResourceModule("scaleway", "instance/image", _module)
 pulumi.runtime.registerResourceModule("scaleway", "instance/ip", _module)
 pulumi.runtime.registerResourceModule("scaleway", "instance/ipReverseDns", _module)
 pulumi.runtime.registerResourceModule("scaleway", "instance/placementGroup", _module)
+pulumi.runtime.registerResourceModule("scaleway", "instance/privateNetworkInterface", _module)
 pulumi.runtime.registerResourceModule("scaleway", "instance/privateNic", _module)
 pulumi.runtime.registerResourceModule("scaleway", "instance/securityGroup", _module)
 pulumi.runtime.registerResourceModule("scaleway", "instance/securityGroupRules", _module)

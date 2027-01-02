@@ -286,6 +286,7 @@ namespace Pulumiverse.Scaleway
         public readonly string? Name;
         public readonly string NotValidAfter;
         public readonly string NotValidBefore;
+        public readonly string Srn;
         public readonly string Status;
         public readonly ImmutableArray<string> SubjectAlternativeNames;
 
@@ -311,6 +312,8 @@ namespace Pulumiverse.Scaleway
 
             string notValidBefore,
 
+            string srn,
+
             string status,
 
             ImmutableArray<string> subjectAlternativeNames)
@@ -325,6 +328,7 @@ namespace Pulumiverse.Scaleway
             Name = name;
             NotValidAfter = notValidAfter;
             NotValidBefore = notValidBefore;
+            Srn = srn;
             Status = status;
             SubjectAlternativeNames = subjectAlternativeNames;
         }

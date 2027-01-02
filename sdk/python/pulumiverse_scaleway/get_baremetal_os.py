@@ -28,7 +28,7 @@ class GetBaremetalOsResult:
     """
     A collection of values returned by getBaremetalOs.
     """
-    def __init__(__self__, id=None, name=None, os_id=None, version=None, zone=None):
+    def __init__(__self__, id=None, name=None, os_id=None, srn=None, version=None, zone=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -38,6 +38,9 @@ class GetBaremetalOsResult:
         if os_id and not isinstance(os_id, str):
             raise TypeError("Expected argument 'os_id' to be a str")
         pulumi.set(__self__, "os_id", os_id)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if version and not isinstance(version, str):
             raise TypeError("Expected argument 'version' to be a str")
         pulumi.set(__self__, "version", version)
@@ -65,6 +68,14 @@ class GetBaremetalOsResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        """
+        The Scaleway Resource Name (SRN) of the os.
+        """
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def version(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "version")
 
@@ -83,6 +94,7 @@ class AwaitableGetBaremetalOsResult(GetBaremetalOsResult):
             id=self.id,
             name=self.name,
             os_id=self.os_id,
+            srn=self.srn,
             version=self.version,
             zone=self.zone)
 
@@ -130,6 +142,7 @@ def get_baremetal_os(name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         os_id=pulumi.get(__ret__, 'os_id'),
+        srn=pulumi.get(__ret__, 'srn'),
         version=pulumi.get(__ret__, 'version'),
         zone=pulumi.get(__ret__, 'zone'))
 def get_baremetal_os_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -174,5 +187,6 @@ def get_baremetal_os_output(name: pulumi.Input[Optional[Optional[_builtins.str]]
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         os_id=pulumi.get(__response__, 'os_id'),
+        srn=pulumi.get(__response__, 'srn'),
         version=pulumi.get(__response__, 'version'),
         zone=pulumi.get(__response__, 'zone')))

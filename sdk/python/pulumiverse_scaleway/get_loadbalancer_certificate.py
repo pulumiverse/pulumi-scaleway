@@ -29,7 +29,7 @@ class GetLoadbalancerCertificateResult:
     """
     A collection of values returned by getLoadbalancerCertificate.
     """
-    def __init__(__self__, certificate_id=None, common_name=None, custom_certificates=None, fingerprint=None, id=None, lb_id=None, letsencrypts=None, name=None, not_valid_after=None, not_valid_before=None, status=None, subject_alternative_names=None):
+    def __init__(__self__, certificate_id=None, common_name=None, custom_certificates=None, fingerprint=None, id=None, lb_id=None, letsencrypts=None, name=None, not_valid_after=None, not_valid_before=None, srn=None, status=None, subject_alternative_names=None):
         if certificate_id and not isinstance(certificate_id, str):
             raise TypeError("Expected argument 'certificate_id' to be a str")
         pulumi.set(__self__, "certificate_id", certificate_id)
@@ -60,6 +60,9 @@ class GetLoadbalancerCertificateResult:
         if not_valid_before and not isinstance(not_valid_before, str):
             raise TypeError("Expected argument 'not_valid_before' to be a str")
         pulumi.set(__self__, "not_valid_before", not_valid_before)
+        if srn and not isinstance(srn, str):
+            raise TypeError("Expected argument 'srn' to be a str")
+        pulumi.set(__self__, "srn", srn)
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
@@ -122,6 +125,11 @@ class GetLoadbalancerCertificateResult:
 
     @_builtins.property
     @pulumi.getter
+    def srn(self) -> _builtins.str:
+        return pulumi.get(self, "srn")
+
+    @_builtins.property
+    @pulumi.getter
     def status(self) -> _builtins.str:
         return pulumi.get(self, "status")
 
@@ -147,6 +155,7 @@ class AwaitableGetLoadbalancerCertificateResult(GetLoadbalancerCertificateResult
             name=self.name,
             not_valid_after=self.not_valid_after,
             not_valid_before=self.not_valid_before,
+            srn=self.srn,
             status=self.status,
             subject_alternative_names=self.subject_alternative_names)
 
@@ -220,6 +229,7 @@ def get_loadbalancer_certificate(certificate_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         not_valid_after=pulumi.get(__ret__, 'not_valid_after'),
         not_valid_before=pulumi.get(__ret__, 'not_valid_before'),
+        srn=pulumi.get(__ret__, 'srn'),
         status=pulumi.get(__ret__, 'status'),
         subject_alternative_names=pulumi.get(__ret__, 'subject_alternative_names'))
 def get_loadbalancer_certificate_output(certificate_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -290,5 +300,6 @@ def get_loadbalancer_certificate_output(certificate_id: pulumi.Input[Optional[Op
         name=pulumi.get(__response__, 'name'),
         not_valid_after=pulumi.get(__response__, 'not_valid_after'),
         not_valid_before=pulumi.get(__response__, 'not_valid_before'),
+        srn=pulumi.get(__response__, 'srn'),
         status=pulumi.get(__response__, 'status'),
         subject_alternative_names=pulumi.get(__response__, 'subject_alternative_names')))

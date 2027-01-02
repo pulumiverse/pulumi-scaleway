@@ -115,6 +115,13 @@ func NewBudgetAlertNotification(ctx *pulumi.Context,
 	if args.BudgetAlertId == nil {
 		return nil, errors.New("invalid value for required argument 'BudgetAlertId'")
 	}
+	if args.WebhookUrls != nil {
+		args.WebhookUrls = pulumi.ToSecret(args.WebhookUrls).(pulumi.StringArrayInput)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"webhookUrls",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource BudgetAlertNotification
 	err := ctx.RegisterResource("scaleway:billing/budgetAlertNotification:BudgetAlertNotification", name, args, &resource, opts...)

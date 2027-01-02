@@ -127,6 +127,10 @@ export class Device extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
+     * The Scaleway Resource Name (SRN) of the IoT Device
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The current status of the device.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
@@ -159,6 +163,7 @@ export class Device extends pulumi.CustomResource {
             resourceInputs["messageFilters"] = state?.messageFilters;
             resourceInputs["name"] = state?.name;
             resourceInputs["region"] = state?.region;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["status"] = state?.status;
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
@@ -177,6 +182,7 @@ export class Device extends pulumi.CustomResource {
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["isConnected"] = undefined /*out*/;
             resourceInputs["lastActivityAt"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
@@ -241,6 +247,10 @@ export interface DeviceState {
      * The region you want to attach the resource to
      */
     region?: pulumi.Input<string | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the IoT Device
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The current status of the device.
      */

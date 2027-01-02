@@ -112,6 +112,42 @@ import (
 //
 // ```
 //
+// ### With cloud-init
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/instance"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := instance.NewTemplate(ctx, "main", &instance.TemplateArgs{
+//				Name:       pulumi.String("instance-template-with-cloud-init"),
+//				ServerType: pulumi.String("PLAY2-PICO"),
+//				Volumes: instance.TemplateVolumeArray{
+//					&instance.TemplateVolumeArgs{
+//						VolumeType: pulumi.String("sbs"),
+//						ImageLabel: pulumi.String("ubuntu_noble"),
+//						SizeInGb:   pulumi.Int(10),
+//						PerfIops:   pulumi.Int(5000),
+//					},
+//				},
+//				CloudInit: pulumi.String("#cloud-config\npackages:\n  - nginx\n"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### With scratch storage
 //
 // ```go
@@ -270,6 +306,8 @@ import (
 type Template struct {
 	pulumi.CustomResourceState
 
+	// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+	CloudInit pulumi.StringPtrOutput `pulumi:"cloudInit"`
 	// The creation timestamp of the Instance template.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The IDs of the filesystems to attach to the servers created using the template.
@@ -318,6 +356,13 @@ func NewTemplate(ctx *pulumi.Context,
 	if args.ServerType == nil {
 		return nil, errors.New("invalid value for required argument 'ServerType'")
 	}
+	if args.CloudInit != nil {
+		args.CloudInit = pulumi.ToSecret(args.CloudInit).(pulumi.StringPtrInput)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"cloudInit",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Template
 	err := ctx.RegisterResource("scaleway:instance/template:Template", name, args, &resource, opts...)
@@ -341,6 +386,8 @@ func GetTemplate(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Template resources.
 type templateState struct {
+	// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+	CloudInit *string `pulumi:"cloudInit"`
 	// The creation timestamp of the Instance template.
 	CreatedAt *string `pulumi:"createdAt"`
 	// The IDs of the filesystems to attach to the servers created using the template.
@@ -380,6 +427,8 @@ type templateState struct {
 }
 
 type TemplateState struct {
+	// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+	CloudInit pulumi.StringPtrInput
 	// The creation timestamp of the Instance template.
 	CreatedAt pulumi.StringPtrInput
 	// The IDs of the filesystems to attach to the servers created using the template.
@@ -429,6 +478,8 @@ func TemplateExists(ctx *pulumi.Context,
 }
 
 type templateArgs struct {
+	// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+	CloudInit *string `pulumi:"cloudInit"`
 	// The IDs of the filesystems to attach to the servers created using the template.
 	FilesystemIds []string `pulumi:"filesystemIds"`
 	// The name of the template. If not provided it will be randomly generated.
@@ -463,6 +514,8 @@ type templateArgs struct {
 
 // The set of arguments for constructing a Template resource.
 type TemplateArgs struct {
+	// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+	CloudInit pulumi.StringPtrInput
 	// The IDs of the filesystems to attach to the servers created using the template.
 	FilesystemIds pulumi.StringArrayInput
 	// The name of the template. If not provided it will be randomly generated.
@@ -580,6 +633,11 @@ func (o TemplateOutput) ToTemplateOutput() TemplateOutput {
 
 func (o TemplateOutput) ToTemplateOutputWithContext(ctx context.Context) TemplateOutput {
 	return o
+}
+
+// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+func (o TemplateOutput) CloudInit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Template) pulumi.StringPtrOutput { return v.CloudInit }).(pulumi.StringPtrOutput)
 }
 
 // The creation timestamp of the Instance template.

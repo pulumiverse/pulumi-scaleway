@@ -14,7 +14,7 @@ namespace Pulumiverse.Scaleway.Inputs
     public sealed class JobDefinitionRetryPolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The maximum number of retries upon job failure.
+        /// The maximum number of retries upon job failure (up to 5).
         /// </summary>
         [Input("maxRetries")]
         public Input<int>? MaxRetries { get; set; }

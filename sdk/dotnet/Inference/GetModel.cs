@@ -175,6 +175,10 @@ namespace Pulumiverse.Scaleway.Inference
         /// </summary>
         public readonly int SizeBytes;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the model
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The current status of the model (e.g., ready, error, etc.).
         /// </summary>
         public readonly string Status;
@@ -215,6 +219,8 @@ namespace Pulumiverse.Scaleway.Inference
 
             int sizeBytes,
 
+            string srn,
+
             string status,
 
             ImmutableArray<string> tags,
@@ -237,6 +243,7 @@ namespace Pulumiverse.Scaleway.Inference
             SecretWo = secretWo;
             SecretWoVersion = secretWoVersion;
             SizeBytes = sizeBytes;
+            Srn = srn;
             Status = status;
             Tags = tags;
             UpdatedAt = updatedAt;

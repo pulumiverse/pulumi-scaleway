@@ -20,6 +20,7 @@ from .image import *
 from .ip import *
 from .ip_reverse_dns import *
 from .placement_group import *
+from .private_network_interface import *
 from .private_nic import *
 from .security_group import *
 from .security_group_rules import *

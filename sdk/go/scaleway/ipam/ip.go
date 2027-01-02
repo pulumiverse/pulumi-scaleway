@@ -212,6 +212,36 @@ import (
 //
 // ```
 //
+// ### Book a regional public IP
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/ipam"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := ipam.NewIp(ctx, "public", &ipam.IpArgs{
+//				Sources: ipam.IpSourceArray{
+//					&ipam.IpSourceArgs{
+//						Regional: pulumi.Bool(true),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // IPAM IPs can be imported using `{region}/{id}`, e.g.

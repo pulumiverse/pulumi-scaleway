@@ -29,6 +29,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IpReverseDns{}
 	case "scaleway:instance/placementGroup:PlacementGroup":
 		r = &PlacementGroup{}
+	case "scaleway:instance/privateNetworkInterface:PrivateNetworkInterface":
+		r = &PrivateNetworkInterface{}
 	case "scaleway:instance/privateNic:PrivateNic":
 		r = &PrivateNic{}
 	case "scaleway:instance/securityGroup:SecurityGroup":
@@ -76,6 +78,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"scaleway",
 		"instance/placementGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"scaleway",
+		"instance/privateNetworkInterface",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -192,6 +192,8 @@ type SecurityGroup struct {
 	OutboundDefaultPolicy pulumi.StringPtrOutput `pulumi:"outboundDefaultPolicy"`
 	// A list of outbound rule to add to the security group. (Structure is documented below.)
 	OutboundRules SecurityGroupOutboundRuleArrayOutput `pulumi:"outboundRules"`
+	// A boolean to specify whether the default security group for the project.
+	ProjectDefault pulumi.BoolPtrOutput `pulumi:"projectDefault"`
 	// `projectId`) The ID of the project the security group is associated with.
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
 	// The Scaleway Resource Name (SRN) of the security group.
@@ -259,6 +261,8 @@ type securityGroupState struct {
 	OutboundDefaultPolicy *string `pulumi:"outboundDefaultPolicy"`
 	// A list of outbound rule to add to the security group. (Structure is documented below.)
 	OutboundRules []SecurityGroupOutboundRule `pulumi:"outboundRules"`
+	// A boolean to specify whether the default security group for the project.
+	ProjectDefault *bool `pulumi:"projectDefault"`
 	// `projectId`) The ID of the project the security group is associated with.
 	ProjectId *string `pulumi:"projectId"`
 	// The Scaleway Resource Name (SRN) of the security group.
@@ -291,6 +295,8 @@ type SecurityGroupState struct {
 	OutboundDefaultPolicy pulumi.StringPtrInput
 	// A list of outbound rule to add to the security group. (Structure is documented below.)
 	OutboundRules SecurityGroupOutboundRuleArrayInput
+	// A boolean to specify whether the default security group for the project.
+	ProjectDefault pulumi.BoolPtrInput
 	// `projectId`) The ID of the project the security group is associated with.
 	ProjectId pulumi.StringPtrInput
 	// The Scaleway Resource Name (SRN) of the security group.
@@ -331,6 +337,8 @@ type securityGroupArgs struct {
 	OutboundDefaultPolicy *string `pulumi:"outboundDefaultPolicy"`
 	// A list of outbound rule to add to the security group. (Structure is documented below.)
 	OutboundRules []SecurityGroupOutboundRule `pulumi:"outboundRules"`
+	// A boolean to specify whether the default security group for the project.
+	ProjectDefault *bool `pulumi:"projectDefault"`
 	// `projectId`) The ID of the project the security group is associated with.
 	ProjectId *string `pulumi:"projectId"`
 	// A boolean to specify whether the security group should be stateful or not.
@@ -360,6 +368,8 @@ type SecurityGroupArgs struct {
 	OutboundDefaultPolicy pulumi.StringPtrInput
 	// A list of outbound rule to add to the security group. (Structure is documented below.)
 	OutboundRules SecurityGroupOutboundRuleArrayInput
+	// A boolean to specify whether the default security group for the project.
+	ProjectDefault pulumi.BoolPtrInput
 	// `projectId`) The ID of the project the security group is associated with.
 	ProjectId pulumi.StringPtrInput
 	// A boolean to specify whether the security group should be stateful or not.
@@ -501,6 +511,11 @@ func (o SecurityGroupOutput) OutboundDefaultPolicy() pulumi.StringPtrOutput {
 // A list of outbound rule to add to the security group. (Structure is documented below.)
 func (o SecurityGroupOutput) OutboundRules() SecurityGroupOutboundRuleArrayOutput {
 	return o.ApplyT(func(v *SecurityGroup) SecurityGroupOutboundRuleArrayOutput { return v.OutboundRules }).(SecurityGroupOutboundRuleArrayOutput)
+}
+
+// A boolean to specify whether the default security group for the project.
+func (o SecurityGroupOutput) ProjectDefault() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SecurityGroup) pulumi.BoolPtrOutput { return v.ProjectDefault }).(pulumi.BoolPtrOutput)
 }
 
 // `projectId`) The ID of the project the security group is associated with.

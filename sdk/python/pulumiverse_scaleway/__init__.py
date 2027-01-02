@@ -407,6 +407,14 @@ _utilities.register(
  },
  {
   "pkg": "scaleway",
+  "mod": "audittrail/trail",
+  "fqn": "pulumiverse_scaleway.audittrail",
+  "classes": {
+   "scaleway:audittrail/trail:Trail": "Trail"
+  }
+ },
+ {
+  "pkg": "scaleway",
   "mod": "autoscaling/group",
   "fqn": "pulumiverse_scaleway.autoscaling",
   "classes": {
@@ -1843,6 +1851,14 @@ _utilities.register(
   "fqn": "pulumiverse_scaleway.instance",
   "classes": {
    "scaleway:instance/placementGroup:PlacementGroup": "PlacementGroup"
+  }
+ },
+ {
+  "pkg": "scaleway",
+  "mod": "instance/privateNetworkInterface",
+  "fqn": "pulumiverse_scaleway.instance",
+  "classes": {
+   "scaleway:instance/privateNetworkInterface:PrivateNetworkInterface": "PrivateNetworkInterface"
   }
  },
  {

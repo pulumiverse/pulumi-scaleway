@@ -84,6 +84,10 @@ export interface GetBaremetalOfferResult {
     readonly name?: string;
     readonly offerId?: string;
     /**
+     * The Scaleway Resource Name (SRN) of the offer.
+     */
+    readonly srn: string;
+    /**
      * Stock status for this offer. Possible values are: `empty`, `low` or `available`.
      */
     readonly stock: string;

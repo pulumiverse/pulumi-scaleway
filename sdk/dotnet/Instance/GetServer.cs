@@ -167,7 +167,7 @@ namespace Pulumiverse.Scaleway.Instance
         /// </summary>
         public readonly string State;
         /// <summary>
-        /// The tags associated with the server.
+        /// The tags associated with the root volume.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
         /// <summary>

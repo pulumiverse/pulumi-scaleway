@@ -54,6 +54,7 @@ type LookupInstanceSecurityGroupResult struct {
 	OutboundDefaultPolicy string `pulumi:"outboundDefaultPolicy"`
 	// A list of outbound rule to add to the security group. (Structure is documented below.)
 	OutboundRules   []GetInstanceSecurityGroupOutboundRule `pulumi:"outboundRules"`
+	ProjectDefault  bool                                   `pulumi:"projectDefault"`
 	ProjectId       *string                                `pulumi:"projectId"`
 	SecurityGroupId *string                                `pulumi:"securityGroupId"`
 	// The Scaleway Resource Name (SRN) of the security group.
@@ -145,6 +146,10 @@ func (o LookupInstanceSecurityGroupResultOutput) OutboundRules() GetInstanceSecu
 	return o.ApplyT(func(v LookupInstanceSecurityGroupResult) []GetInstanceSecurityGroupOutboundRule {
 		return v.OutboundRules
 	}).(GetInstanceSecurityGroupOutboundRuleArrayOutput)
+}
+
+func (o LookupInstanceSecurityGroupResultOutput) ProjectDefault() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupInstanceSecurityGroupResult) bool { return v.ProjectDefault }).(pulumi.BoolOutput)
 }
 
 func (o LookupInstanceSecurityGroupResultOutput) ProjectId() pulumi.StringPtrOutput {

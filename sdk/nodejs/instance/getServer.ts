@@ -113,7 +113,7 @@ export interface GetServerResult {
      */
     readonly state: string;
     /**
-     * The tags associated with the server.
+     * The tags associated with the root volume.
      */
     readonly tags: string[];
     /**

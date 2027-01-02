@@ -145,12 +145,14 @@ export class BudgetAlertNotification extends pulumi.CustomResource {
             resourceInputs["budgetAlertId"] = args?.budgetAlertId;
             resourceInputs["emailAddresses"] = args?.emailAddresses;
             resourceInputs["smsPhoneNumbers"] = args?.smsPhoneNumbers;
-            resourceInputs["webhookUrls"] = args?.webhookUrls;
+            resourceInputs["webhookUrls"] = args?.webhookUrls ? pulumi.secret(args.webhookUrls) : undefined;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["type"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["webhookUrls"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(BudgetAlertNotification.__pulumiType, name, resourceInputs, opts);
     }
 }

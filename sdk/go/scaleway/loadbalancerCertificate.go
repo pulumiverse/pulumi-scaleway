@@ -85,6 +85,8 @@ type LoadbalancerCertificate struct {
 	NotValidAfter pulumi.StringOutput `pulumi:"notValidAfter"`
 	// The not valid before validity bound timestamp
 	NotValidBefore pulumi.StringOutput `pulumi:"notValidBefore"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// Certificate status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The alternative domain names of the certificate
@@ -140,6 +142,8 @@ type loadbalancerCertificateState struct {
 	NotValidAfter *string `pulumi:"notValidAfter"`
 	// The not valid before validity bound timestamp
 	NotValidBefore *string `pulumi:"notValidBefore"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+	Srn *string `pulumi:"srn"`
 	// Certificate status
 	Status *string `pulumi:"status"`
 	// The alternative domain names of the certificate
@@ -163,6 +167,8 @@ type LoadbalancerCertificateState struct {
 	NotValidAfter pulumi.StringPtrInput
 	// The not valid before validity bound timestamp
 	NotValidBefore pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+	Srn pulumi.StringPtrInput
 	// Certificate status
 	Status pulumi.StringPtrInput
 	// The alternative domain names of the certificate
@@ -329,6 +335,11 @@ func (o LoadbalancerCertificateOutput) NotValidAfter() pulumi.StringOutput {
 // The not valid before validity bound timestamp
 func (o LoadbalancerCertificateOutput) NotValidBefore() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadbalancerCertificate) pulumi.StringOutput { return v.NotValidBefore }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer certificate.
+func (o LoadbalancerCertificateOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *LoadbalancerCertificate) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Certificate status

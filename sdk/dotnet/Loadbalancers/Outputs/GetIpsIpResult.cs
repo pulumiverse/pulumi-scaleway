@@ -39,6 +39,10 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
         /// </summary>
         public readonly string Reverse;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IP.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// List of tags used as filter. IPs with these exact tags are listed.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
@@ -61,6 +65,8 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
 
             string reverse,
 
+            string srn,
+
             ImmutableArray<string> tags,
 
             string zone)
@@ -71,6 +77,7 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
             OrganizationId = organizationId;
             ProjectId = projectId;
             Reverse = reverse;
+            Srn = srn;
             Tags = tags;
             Zone = zone;
         }

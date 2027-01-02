@@ -28,9 +28,6 @@ namespace Pulumiverse.Scaleway.Instance.Outputs
         public readonly string? Name;
         /// <summary>
         /// Choose IOPS of your sbs volume, has to be used with `SbsVolume` for root volume type.
-        /// 
-        /// &gt; **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`LSsd`). Changes to this field will recreate the server.
-        /// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
         /// </summary>
         public readonly int? SbsIops;
         /// <summary>
@@ -40,6 +37,14 @@ namespace Pulumiverse.Scaleway.Instance.Outputs
         /// Depending on `VolumeType`, updates to this field may recreate a new resource.
         /// </summary>
         public readonly int? SizeInGb;
+        /// <summary>
+        /// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+        /// Do not set it when `VolumeId` refers to a volume whose tags are managed by another resource.
+        /// 
+        /// &gt; **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`LSsd`). Changes to this field will recreate the server.
+        /// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+        /// </summary>
+        public readonly ImmutableArray<string> Tags;
         /// <summary>
         /// The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
         /// </summary>
@@ -61,6 +66,8 @@ namespace Pulumiverse.Scaleway.Instance.Outputs
 
             int? sizeInGb,
 
+            ImmutableArray<string> tags,
+
             string? volumeId,
 
             string? volumeType)
@@ -70,6 +77,7 @@ namespace Pulumiverse.Scaleway.Instance.Outputs
             Name = name;
             SbsIops = sbsIops;
             SizeInGb = sizeInGb;
+            Tags = tags;
             VolumeId = volumeId;
             VolumeType = volumeType;
         }

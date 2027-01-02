@@ -83,6 +83,8 @@ type IotNetwork struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// The endpoint key to keep secret.
 	Secret pulumi.StringOutput `pulumi:"secret"`
+	// The Scaleway Resource Name (SRN) of the IoT Network
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The prefix that will be prepended to all topics for this Network.
 	TopicPrefix pulumi.StringPtrOutput `pulumi:"topicPrefix"`
 	// The network type to create (e.g. `sigfox`).
@@ -141,6 +143,8 @@ type iotNetworkState struct {
 	Region *string `pulumi:"region"`
 	// The endpoint key to keep secret.
 	Secret *string `pulumi:"secret"`
+	// The Scaleway Resource Name (SRN) of the IoT Network
+	Srn *string `pulumi:"srn"`
 	// The prefix that will be prepended to all topics for this Network.
 	TopicPrefix *string `pulumi:"topicPrefix"`
 	// The network type to create (e.g. `sigfox`).
@@ -160,6 +164,8 @@ type IotNetworkState struct {
 	Region pulumi.StringPtrInput
 	// The endpoint key to keep secret.
 	Secret pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the IoT Network
+	Srn pulumi.StringPtrInput
 	// The prefix that will be prepended to all topics for this Network.
 	TopicPrefix pulumi.StringPtrInput
 	// The network type to create (e.g. `sigfox`).
@@ -318,6 +324,11 @@ func (o IotNetworkOutput) Region() pulumi.StringOutput {
 // The endpoint key to keep secret.
 func (o IotNetworkOutput) Secret() pulumi.StringOutput {
 	return o.ApplyT(func(v *IotNetwork) pulumi.StringOutput { return v.Secret }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IoT Network
+func (o IotNetworkOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *IotNetwork) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The prefix that will be prepended to all topics for this Network.

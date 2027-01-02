@@ -167,6 +167,8 @@ type GetGrafanaArgs struct {
 
 // A collection of values returned by getGrafana.
 type GetGrafanaResult struct {
+	// The ID of the Grafana organization of the project.
+	GrafanaOrgId int `pulumi:"grafanaOrgId"`
 	// The URL to access the Grafana dashboard. Use your Scaleway IAM credentials to authenticate.
 	GrafanaUrl string `pulumi:"grafanaUrl"`
 	// The provider-assigned unique ID for this managed resource.
@@ -204,6 +206,11 @@ func (o GetGrafanaResultOutput) ToGetGrafanaResultOutput() GetGrafanaResultOutpu
 
 func (o GetGrafanaResultOutput) ToGetGrafanaResultOutputWithContext(ctx context.Context) GetGrafanaResultOutput {
 	return o
+}
+
+// The ID of the Grafana organization of the project.
+func (o GetGrafanaResultOutput) GrafanaOrgId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGrafanaResult) int { return v.GrafanaOrgId }).(pulumi.IntOutput)
 }
 
 // The URL to access the Grafana dashboard. Use your Scaleway IAM credentials to authenticate.

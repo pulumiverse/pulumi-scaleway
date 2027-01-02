@@ -54,6 +54,8 @@ type GetOfferResult struct {
 	// Name of the CPU.
 	Name    *string `pulumi:"name"`
 	OfferId *string `pulumi:"offerId"`
+	// The Scaleway Resource Name (SRN) of the offer.
+	Srn string `pulumi:"srn"`
 	// Stock status for this offer. Possible values are: `empty`, `low` or `available`.
 	Stock              string  `pulumi:"stock"`
 	SubscriptionPeriod *string `pulumi:"subscriptionPeriod"`
@@ -139,6 +141,11 @@ func (o GetOfferResultOutput) Name() pulumi.StringPtrOutput {
 
 func (o GetOfferResultOutput) OfferId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOfferResult) *string { return v.OfferId }).(pulumi.StringPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the offer.
+func (o GetOfferResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOfferResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Stock status for this offer. Possible values are: `empty`, `low` or `available`.

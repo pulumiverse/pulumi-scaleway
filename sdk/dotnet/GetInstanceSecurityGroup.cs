@@ -129,6 +129,7 @@ namespace Pulumiverse.Scaleway
         /// A list of outbound rule to add to the security group. (Structure is documented below.)
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceSecurityGroupOutboundRuleResult> OutboundRules;
+        public readonly bool ProjectDefault;
         public readonly string? ProjectId;
         public readonly string? SecurityGroupId;
         /// <summary>
@@ -161,6 +162,8 @@ namespace Pulumiverse.Scaleway
 
             ImmutableArray<Outputs.GetInstanceSecurityGroupOutboundRuleResult> outboundRules,
 
+            bool projectDefault,
+
             string? projectId,
 
             string? securityGroupId,
@@ -183,6 +186,7 @@ namespace Pulumiverse.Scaleway
             OrganizationId = organizationId;
             OutboundDefaultPolicy = outboundDefaultPolicy;
             OutboundRules = outboundRules;
+            ProjectDefault = projectDefault;
             ProjectId = projectId;
             SecurityGroupId = securityGroupId;
             Srn = srn;

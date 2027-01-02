@@ -820,7 +820,7 @@ class AppleSiliconServer(pulumi.CustomResource):
             __props__.__dict__["username"] = None
             __props__.__dict__["vnc_url"] = None
             __props__.__dict__["vpc_status"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "vncUrl"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(AppleSiliconServer, __self__).__init__(
             'scaleway:index/appleSiliconServer:AppleSiliconServer',

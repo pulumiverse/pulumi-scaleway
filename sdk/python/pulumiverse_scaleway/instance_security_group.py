@@ -29,6 +29,7 @@ class InstanceSecurityGroupArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  outbound_default_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceSecurityGroupOutboundRuleArgs']]]] = None,
+                 project_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  stateful: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -45,6 +46,7 @@ class InstanceSecurityGroupArgs:
         :param pulumi.Input[_builtins.str] name: The name of the security group.
         :param pulumi.Input[_builtins.str] outbound_default_policy: The default policy on outgoing traffic. Possible values are: `accept` or `drop`.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceSecurityGroupOutboundRuleArgs']]] outbound_rules: A list of outbound rule to add to the security group. (Structure is documented below.)
+        :param pulumi.Input[_builtins.bool] project_default: A boolean to specify whether the default security group for the project.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the security group is associated with.
         :param pulumi.Input[_builtins.bool] stateful: A boolean to specify whether the security group should be stateful or not.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags of the security group.
@@ -66,6 +68,8 @@ class InstanceSecurityGroupArgs:
             pulumi.set(__self__, "outbound_default_policy", outbound_default_policy)
         if outbound_rules is not None:
             pulumi.set(__self__, "outbound_rules", outbound_rules)
+        if project_default is not None:
+            pulumi.set(__self__, "project_default", project_default)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
         if stateful is not None:
@@ -173,6 +177,18 @@ class InstanceSecurityGroupArgs:
         pulumi.set(self, "outbound_rules", value)
 
     @_builtins.property
+    @pulumi.getter(name="projectDefault")
+    def project_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        A boolean to specify whether the default security group for the project.
+        """
+        return pulumi.get(self, "project_default")
+
+    @project_default.setter
+    def project_default(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "project_default", value)
+
+    @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -233,6 +249,7 @@ class _InstanceSecurityGroupState:
                  organization_id: pulumi.Input[Optional[_builtins.str]] = None,
                  outbound_default_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceSecurityGroupOutboundRuleArgs']]]] = None,
+                 project_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  srn: pulumi.Input[Optional[_builtins.str]] = None,
                  stateful: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -251,6 +268,7 @@ class _InstanceSecurityGroupState:
         :param pulumi.Input[_builtins.str] organization_id: The organization ID the security group is associated with.
         :param pulumi.Input[_builtins.str] outbound_default_policy: The default policy on outgoing traffic. Possible values are: `accept` or `drop`.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceSecurityGroupOutboundRuleArgs']]] outbound_rules: A list of outbound rule to add to the security group. (Structure is documented below.)
+        :param pulumi.Input[_builtins.bool] project_default: A boolean to specify whether the default security group for the project.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the security group is associated with.
         :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the security group.
         :param pulumi.Input[_builtins.bool] stateful: A boolean to specify whether the security group should be stateful or not.
@@ -275,6 +293,8 @@ class _InstanceSecurityGroupState:
             pulumi.set(__self__, "outbound_default_policy", outbound_default_policy)
         if outbound_rules is not None:
             pulumi.set(__self__, "outbound_rules", outbound_rules)
+        if project_default is not None:
+            pulumi.set(__self__, "project_default", project_default)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
         if srn is not None:
@@ -396,6 +416,18 @@ class _InstanceSecurityGroupState:
         pulumi.set(self, "outbound_rules", value)
 
     @_builtins.property
+    @pulumi.getter(name="projectDefault")
+    def project_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        A boolean to specify whether the default security group for the project.
+        """
+        return pulumi.get(self, "project_default")
+
+    @project_default.setter
+    def project_default(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "project_default", value)
+
+    @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -475,6 +507,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  outbound_default_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceSecurityGroupOutboundRuleArgs', 'InstanceSecurityGroupOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupOutboundRule']]]]] = None,
+                 project_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  stateful: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -588,6 +621,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the security group.
         :param pulumi.Input[_builtins.str] outbound_default_policy: The default policy on outgoing traffic. Possible values are: `accept` or `drop`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceSecurityGroupOutboundRuleArgs', 'InstanceSecurityGroupOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupOutboundRule']]]] outbound_rules: A list of outbound rule to add to the security group. (Structure is documented below.)
+        :param pulumi.Input[_builtins.bool] project_default: A boolean to specify whether the default security group for the project.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the security group is associated with.
         :param pulumi.Input[_builtins.bool] stateful: A boolean to specify whether the security group should be stateful or not.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags of the security group.
@@ -719,6 +753,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  outbound_default_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceSecurityGroupOutboundRuleArgs', 'InstanceSecurityGroupOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupOutboundRule']]]]] = None,
+                 project_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  stateful: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -741,6 +776,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["outbound_default_policy"] = outbound_default_policy
             __props__.__dict__["outbound_rules"] = outbound_rules
+            __props__.__dict__["project_default"] = project_default
             __props__.__dict__["project_id"] = project_id
             __props__.__dict__["stateful"] = stateful
             __props__.__dict__["tags"] = tags
@@ -766,6 +802,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
             organization_id: pulumi.Input[Optional[_builtins.str]] = None,
             outbound_default_policy: pulumi.Input[Optional[_builtins.str]] = None,
             outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceSecurityGroupOutboundRuleArgs', 'InstanceSecurityGroupOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupOutboundRule']]]]] = None,
+            project_default: pulumi.Input[Optional[_builtins.bool]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             srn: pulumi.Input[Optional[_builtins.str]] = None,
             stateful: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -788,6 +825,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] organization_id: The organization ID the security group is associated with.
         :param pulumi.Input[_builtins.str] outbound_default_policy: The default policy on outgoing traffic. Possible values are: `accept` or `drop`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceSecurityGroupOutboundRuleArgs', 'InstanceSecurityGroupOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupOutboundRule']]]] outbound_rules: A list of outbound rule to add to the security group. (Structure is documented below.)
+        :param pulumi.Input[_builtins.bool] project_default: A boolean to specify whether the default security group for the project.
         :param pulumi.Input[_builtins.str] project_id: `project_id`) The ID of the project the security group is associated with.
         :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the security group.
         :param pulumi.Input[_builtins.bool] stateful: A boolean to specify whether the security group should be stateful or not.
@@ -807,6 +845,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
         __props__.__dict__["organization_id"] = organization_id
         __props__.__dict__["outbound_default_policy"] = outbound_default_policy
         __props__.__dict__["outbound_rules"] = outbound_rules
+        __props__.__dict__["project_default"] = project_default
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["srn"] = srn
         __props__.__dict__["stateful"] = stateful
@@ -826,6 +865,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
             organization_id: pulumi.Input[Optional[_builtins.str]] = None,
             outbound_default_policy: pulumi.Input[Optional[_builtins.str]] = None,
             outbound_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceSecurityGroupOutboundRuleArgs', 'InstanceSecurityGroupOutboundRuleArgsDict', 'outputs.InstanceSecurityGroupOutboundRule']]]]] = None,
+            project_default: pulumi.Input[Optional[_builtins.bool]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             srn: pulumi.Input[Optional[_builtins.str]] = None,
             stateful: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -841,6 +881,7 @@ class InstanceSecurityGroup(pulumi.CustomResource):
         __props__["organizationId"] = organization_id
         __props__["outboundDefaultPolicy"] = outbound_default_policy
         __props__["outboundRules"] = outbound_rules
+        __props__["projectDefault"] = project_default
         __props__["projectId"] = project_id
         __props__["srn"] = srn
         __props__["stateful"] = stateful
@@ -920,6 +961,14 @@ class InstanceSecurityGroup(pulumi.CustomResource):
         A list of outbound rule to add to the security group. (Structure is documented below.)
         """
         return pulumi.get(self, "outbound_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="projectDefault")
+    def project_default(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        A boolean to specify whether the default security group for the project.
+        """
+        return pulumi.get(self, "project_default")
 
     @_builtins.property
     @pulumi.getter(name="projectId")

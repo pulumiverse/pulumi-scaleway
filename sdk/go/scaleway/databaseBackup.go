@@ -148,6 +148,10 @@ func NewDatabaseBackup(ctx *pulumi.Context,
 	if args.InstanceId == nil {
 		return nil, errors.New("invalid value for required argument 'InstanceId'")
 	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"downloadUrl",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DatabaseBackup
 	err := ctx.RegisterResource("scaleway:index/databaseBackup:DatabaseBackup", name, args, &resource, opts...)
