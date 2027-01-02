@@ -27,7 +27,7 @@ class GetSecurityGroupResult:
     """
     A collection of values returned by getSecurityGroup.
     """
-    def __init__(__self__, description=None, enable_default_security=None, external_rules=None, id=None, inbound_default_policy=None, inbound_rules=None, name=None, organization_id=None, outbound_default_policy=None, outbound_rules=None, project_id=None, security_group_id=None, srn=None, stateful=None, tags=None, zone=None):
+    def __init__(__self__, description=None, enable_default_security=None, external_rules=None, id=None, inbound_default_policy=None, inbound_rules=None, name=None, organization_id=None, outbound_default_policy=None, outbound_rules=None, project_default=None, project_id=None, security_group_id=None, srn=None, stateful=None, tags=None, zone=None):
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
@@ -58,6 +58,9 @@ class GetSecurityGroupResult:
         if outbound_rules and not isinstance(outbound_rules, list):
             raise TypeError("Expected argument 'outbound_rules' to be a list")
         pulumi.set(__self__, "outbound_rules", outbound_rules)
+        if project_default and not isinstance(project_default, bool):
+            raise TypeError("Expected argument 'project_default' to be a bool")
+        pulumi.set(__self__, "project_default", project_default)
         if project_id and not isinstance(project_id, str):
             raise TypeError("Expected argument 'project_id' to be a str")
         pulumi.set(__self__, "project_id", project_id)
@@ -146,6 +149,11 @@ class GetSecurityGroupResult:
         return pulumi.get(self, "outbound_rules")
 
     @_builtins.property
+    @pulumi.getter(name="projectDefault")
+    def project_default(self) -> _builtins.bool:
+        return pulumi.get(self, "project_default")
+
+    @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "project_id")
@@ -195,6 +203,7 @@ class AwaitableGetSecurityGroupResult(GetSecurityGroupResult):
             organization_id=self.organization_id,
             outbound_default_policy=self.outbound_default_policy,
             outbound_rules=self.outbound_rules,
+            project_default=self.project_default,
             project_id=self.project_id,
             security_group_id=self.security_group_id,
             srn=self.srn,
@@ -236,6 +245,7 @@ def get_security_group(name: Optional[_builtins.str] = None,
         organization_id=pulumi.get(__ret__, 'organization_id'),
         outbound_default_policy=pulumi.get(__ret__, 'outbound_default_policy'),
         outbound_rules=pulumi.get(__ret__, 'outbound_rules'),
+        project_default=pulumi.get(__ret__, 'project_default'),
         project_id=pulumi.get(__ret__, 'project_id'),
         security_group_id=pulumi.get(__ret__, 'security_group_id'),
         srn=pulumi.get(__ret__, 'srn'),
@@ -274,6 +284,7 @@ def get_security_group_output(name: pulumi.Input[Optional[Optional[_builtins.str
         organization_id=pulumi.get(__response__, 'organization_id'),
         outbound_default_policy=pulumi.get(__response__, 'outbound_default_policy'),
         outbound_rules=pulumi.get(__response__, 'outbound_rules'),
+        project_default=pulumi.get(__response__, 'project_default'),
         project_id=pulumi.get(__response__, 'project_id'),
         security_group_id=pulumi.get(__response__, 'security_group_id'),
         srn=pulumi.get(__response__, 'srn'),

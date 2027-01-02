@@ -146,6 +146,10 @@ namespace Pulumiverse.Scaleway.Billing
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
+                AdditionalSecretOutputs =
+                {
+                    "webhookUrls",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -208,7 +212,11 @@ namespace Pulumiverse.Scaleway.Billing
         public InputList<string> WebhookUrls
         {
             get => _webhookUrls ?? (_webhookUrls = new InputList<string>());
-            set => _webhookUrls = value;
+            set
+            {
+                var emptySecret = Output.CreateSecret(ImmutableArray.Create<string>());
+                _webhookUrls = Output.All(value, emptySecret).Apply(v => v[0]);
+            }
         }
 
         public BudgetAlertNotificationArgs()
@@ -276,7 +284,11 @@ namespace Pulumiverse.Scaleway.Billing
         public InputList<string> WebhookUrls
         {
             get => _webhookUrls ?? (_webhookUrls = new InputList<string>());
-            set => _webhookUrls = value;
+            set
+            {
+                var emptySecret = Output.CreateSecret(ImmutableArray.Create<string>());
+                _webhookUrls = Output.All(value, emptySecret).Apply(v => v[0]);
+            }
         }
 
         public BudgetAlertNotificationState()

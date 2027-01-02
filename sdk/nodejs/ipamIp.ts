@@ -97,6 +97,17 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### Book a regional public IP
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as scaleway from "@pulumiverse/scaleway";
+ *
+ * const _public = new scaleway.ipam.Ip("public", {sources: [{
+ *     regional: true,
+ * }]});
+ * ```
+ *
  * ## Import
  *
  * IPAM IPs can be imported using `{region}/{id}`, e.g.

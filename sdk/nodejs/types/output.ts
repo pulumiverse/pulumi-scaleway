@@ -1797,6 +1797,10 @@ export interface GetInstanceServerRootVolume {
      */
     sizeInGb: number;
     /**
+     * The tags associated with the root volume.
+     */
+    tags: string[];
+    /**
      * The volume ID of the root volume of the server.
      */
     volumeId: string;
@@ -2318,6 +2322,10 @@ export interface GetLbAclsAcl {
      */
     name: string;
     /**
+     * The Scaleway Resource Name (SRN) of the ACL.
+     */
+    srn: string;
+    /**
      * The date on which the ACL was last updated (RFC 3339 format).
      */
     updateAt: string;
@@ -2483,6 +2491,10 @@ export interface GetLbBackendsBackend {
      * List of backend server IP addresses.
      */
     serverIps: string[];
+    /**
+     * The Scaleway Resource Name (SRN) of the backend.
+     */
+    srn: string;
     /**
      * Enables SSL between Load Balancer and backend servers.
      */
@@ -2664,6 +2676,10 @@ export interface GetLbFrontendsFrontend {
      */
     name: string;
     /**
+     * The Scaleway Resource Name (SRN) of the frontend.
+     */
+    srn: string;
+    /**
      * Maximum inactivity time on the client side.
      */
     timeoutClient: string;
@@ -2698,6 +2714,10 @@ export interface GetLbIpsIp {
      * The reverse domain associated with this IP.
      */
     reverse: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the IP.
+     */
+    srn: string;
     /**
      * List of tags used as filter. IPs with these exact tags are listed.
      */
@@ -2738,6 +2758,10 @@ export interface GetLbRoutesRoute {
      */
     matchSubdomains: boolean;
     /**
+     * The Scaleway Resource Name (SRN) of the route.
+     */
+    srn: string;
+    /**
      * The date on which the route was last updated (RFC 3339 format).
      */
     updateAt: string;
@@ -2769,7 +2793,11 @@ export interface GetLbsLb {
      */
     instances: outputs.GetLbsLbInstance[];
     /**
-     * List of IPs attached to the Load Balancer.
+     * List of IPAM public IP IDs attached to the Load Balancer.
+     */
+    ipamIpIds: string[];
+    /**
+     * List of flexible IPs attached to the Load Balancer.
      */
     ips: outputs.GetLbsLbIp[];
     /**
@@ -2792,6 +2820,10 @@ export interface GetLbsLb {
      * Number of routes the Load balancer has.
      */
     routeCount: number;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer.
+     */
+    srn: string;
     /**
      * Determines the minimal SSL version which needs to be supported on the client side.
      */
@@ -3450,6 +3482,10 @@ export interface GetVpcsVpc {
      */
     region: string;
     /**
+     * The Scaleway Resource Name (SRN) of the VPC
+     */
+    srn: string;
+    /**
      * List of tags to filter for. VPCs with these exact tags are listed.
      */
     tags: string[];
@@ -4000,9 +4036,6 @@ export interface InstanceServerRootVolume {
     name: string;
     /**
      * Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-     *
-     * > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-     * It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
      */
     sbsIops: number;
     /**
@@ -4012,6 +4045,14 @@ export interface InstanceServerRootVolume {
      * Depending on `volumeType`, updates to this field may recreate a new resource.
      */
     sizeInGb: number;
+    /**
+     * The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+     * Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+     *
+     * > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+     * It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+     */
+    tags: string[];
     /**
      * The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
      */
@@ -4190,6 +4231,10 @@ export interface IpamIpSource {
      */
     privateNetworkId: string;
     /**
+     * Set to `true` to book a public regional IP.
+     */
+    regional: boolean;
+    /**
      * The Private Network subnet of the IP (if the IP is a private IP).
      */
     subnetId: string;
@@ -4212,7 +4257,7 @@ export interface JobDefinitionCron {
 
 export interface JobDefinitionRetryPolicy {
     /**
-     * The maximum number of retries upon job failure.
+     * The maximum number of retries upon job failure (up to 5).
      */
     maxRetries?: number;
 }
@@ -4232,6 +4277,8 @@ export interface JobDefinitionSecretReference {
     secretId: string;
     /**
      * The secret reference UUID that is automatically generated by the provider.
+     *
+     * > **Note:** With `retryPolicy` configured, a failed job run is automatically re-executed when it exits with a non-zero exit code and the maximum number of retry attempts has not been reached. A run being retried transitions directly from `running` to `retrying`, and only reaches `failed` once all retry attempts are exhausted (or `succeeded` if a retry succeeds); it does not pass through `failed` between attempts.
      */
     secretReferenceId: string;
     /**
@@ -5526,6 +5573,20 @@ export namespace audittrail {
          * Type of the Scaleway resource.
          */
         type: string;
+    }
+
+    export interface GetTrailCockpit {
+        /**
+         * The ID of the target project to which Audit Trail events are forwarded.
+         */
+        targetProjectId: string;
+    }
+
+    export interface TrailCockpit {
+        /**
+         * The ID of the target project to which Audit Trail events are forwarded.
+         */
+        targetProjectId: string;
     }
 
 }
@@ -9568,6 +9629,10 @@ export namespace instance {
          */
         sizeInGb: number;
         /**
+         * The tags associated with the root volume.
+         */
+        tags: string[];
+        /**
          * The volume ID of the root volume of the server.
          */
         volumeId: string;
@@ -9804,6 +9869,17 @@ export namespace instance {
          * The type of volume, possible values are `lSsd` and `sbsSnapshot`.
          */
         volumeType: string;
+    }
+
+    export interface PrivateNetworkInterfacePrivateIp {
+        /**
+         * The private IP address.
+         */
+        address: string;
+        /**
+         * The ID of the IP address resource.
+         */
+        id: string;
     }
 
     export interface PrivateNicPrivateIp {
@@ -10044,9 +10120,6 @@ export namespace instance {
         name: string;
         /**
          * Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-         *
-         * > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-         * It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
          */
         sbsIops: number;
         /**
@@ -10056,6 +10129,14 @@ export namespace instance {
          * Depending on `volumeType`, updates to this field may recreate a new resource.
          */
         sizeInGb: number;
+        /**
+         * The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+         * Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+         *
+         * > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+         * It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+         */
+        tags: string[];
         /**
          * The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
          */
@@ -10561,6 +10642,10 @@ export namespace ipam {
          */
         privateNetworkId: string;
         /**
+         * Set to `true` to book a public regional IP.
+         */
+        regional: boolean;
+        /**
          * The Private Network subnet of the IP (if the IP is a private IP).
          */
         subnetId: string;
@@ -10586,7 +10671,7 @@ export namespace job {
 
     export interface DefinitionRetryPolicy {
         /**
-         * The maximum number of retries upon job failure.
+         * The maximum number of retries upon job failure (up to 5).
          */
         maxRetries?: number;
     }
@@ -10606,6 +10691,8 @@ export namespace job {
         secretId: string;
         /**
          * The secret reference UUID that is automatically generated by the provider.
+         *
+         * > **Note:** With `retryPolicy` configured, a failed job run is automatically re-executed when it exits with a non-zero exit code and the maximum number of retry attempts has not been reached. A run being retried transitions directly from `running` to `retrying`, and only reaches `failed` once all retry attempts are exhausted (or `succeeded` if a retry succeeds); it does not pass through `failed` between attempts.
          */
         secretReferenceId: string;
         /**
@@ -11498,6 +11585,10 @@ export namespace loadbalancers {
          */
         name: string;
         /**
+         * The Scaleway Resource Name (SRN) of the ACL.
+         */
+        srn: string;
+        /**
          * The date on which the ACL was last updated (RFC 3339 format).
          */
         updateAt: string;
@@ -11663,6 +11754,10 @@ export namespace loadbalancers {
          * List of backend server IP addresses.
          */
         serverIps: string[];
+        /**
+         * The Scaleway Resource Name (SRN) of the backend.
+         */
+        srn: string;
         /**
          * Enables SSL between Load Balancer and backend servers.
          */
@@ -11862,6 +11957,10 @@ export namespace loadbalancers {
          */
         name: string;
         /**
+         * The Scaleway Resource Name (SRN) of the frontend.
+         */
+        srn: string;
+        /**
          * Maximum inactivity time on the client side.
          */
         timeoutClient: string;
@@ -11896,6 +11995,10 @@ export namespace loadbalancers {
          * The reverse domain associated with this IP.
          */
         reverse: string;
+        /**
+         * The Scaleway Resource Name (SRN) of the IP.
+         */
+        srn: string;
         /**
          * List of tags used as filter. IPs with these exact tags are listed.
          */
@@ -11970,7 +12073,11 @@ export namespace loadbalancers {
          */
         instances: outputs.loadbalancers.GetLoadBalancersLbInstance[];
         /**
-         * List of IPs attached to the Load Balancer.
+         * List of IPAM public IP IDs attached to the Load Balancer.
+         */
+        ipamIpIds: string[];
+        /**
+         * List of flexible IPs attached to the Load Balancer.
          */
         ips: outputs.loadbalancers.GetLoadBalancersLbIp[];
         /**
@@ -11993,6 +12100,10 @@ export namespace loadbalancers {
          * Number of routes the Load balancer has.
          */
         routeCount: number;
+        /**
+         * The Scaleway Resource Name (SRN) of the Load Balancer.
+         */
+        srn: string;
         /**
          * Determines the minimal SSL version which needs to be supported on the client side.
          */
@@ -12110,6 +12221,10 @@ export namespace loadbalancers {
          * If true, all subdomains will match.
          */
         matchSubdomains: boolean;
+        /**
+         * The Scaleway Resource Name (SRN) of the route.
+         */
+        srn: string;
         /**
          * The date on which the route was last updated (RFC 3339 format).
          */
@@ -12760,6 +12875,10 @@ export namespace network {
          * `region`). The region in which the VPCs exist.
          */
         region: string;
+        /**
+         * The Scaleway Resource Name (SRN) of the VPC
+         */
+        srn: string;
         /**
          * List of tags to filter for. VPCs with these exact tags are listed.
          */

@@ -10671,15 +10671,18 @@ type InstanceServerRootVolume struct {
 	// Name of the root volume.
 	Name *string `pulumi:"name"`
 	// Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-	//
-	// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-	// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
 	SbsIops *int `pulumi:"sbsIops"`
 	// Size of the root volume in gigabytes.
 	// To find the right size use [this endpoint](https://www.scaleway.com/en/developers/api/instance/#path-instances-list-all-instances) and
 	// check the `volumes_constraint.{min|max}_size` (in bytes) for your `commercialType`.
 	// Depending on `volumeType`, updates to this field may recreate a new resource.
 	SizeInGb *int `pulumi:"sizeInGb"`
+	// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+	// Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+	//
+	// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+	// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+	Tags []string `pulumi:"tags"`
 	// The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
 	VolumeId *string `pulumi:"volumeId"`
 	// Volume type of root volume, can be `lSsd` or `sbsVolume`, default value depends on server type
@@ -10705,15 +10708,18 @@ type InstanceServerRootVolumeArgs struct {
 	// Name of the root volume.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-	//
-	// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-	// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
 	SbsIops pulumi.IntPtrInput `pulumi:"sbsIops"`
 	// Size of the root volume in gigabytes.
 	// To find the right size use [this endpoint](https://www.scaleway.com/en/developers/api/instance/#path-instances-list-all-instances) and
 	// check the `volumes_constraint.{min|max}_size` (in bytes) for your `commercialType`.
 	// Depending on `volumeType`, updates to this field may recreate a new resource.
 	SizeInGb pulumi.IntPtrInput `pulumi:"sizeInGb"`
+	// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+	// Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+	//
+	// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+	// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
 	VolumeId pulumi.StringPtrInput `pulumi:"volumeId"`
 	// Volume type of root volume, can be `lSsd` or `sbsVolume`, default value depends on server type
@@ -10813,9 +10819,6 @@ func (o InstanceServerRootVolumeOutput) Name() pulumi.StringPtrOutput {
 }
 
 // Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-//
-// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
 func (o InstanceServerRootVolumeOutput) SbsIops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceServerRootVolume) *int { return v.SbsIops }).(pulumi.IntPtrOutput)
 }
@@ -10826,6 +10829,15 @@ func (o InstanceServerRootVolumeOutput) SbsIops() pulumi.IntPtrOutput {
 // Depending on `volumeType`, updates to this field may recreate a new resource.
 func (o InstanceServerRootVolumeOutput) SizeInGb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceServerRootVolume) *int { return v.SizeInGb }).(pulumi.IntPtrOutput)
+}
+
+// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+// Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+//
+// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+func (o InstanceServerRootVolumeOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceServerRootVolume) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
 // The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
@@ -10893,9 +10905,6 @@ func (o InstanceServerRootVolumePtrOutput) Name() pulumi.StringPtrOutput {
 }
 
 // Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-//
-// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
 func (o InstanceServerRootVolumePtrOutput) SbsIops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceServerRootVolume) *int {
 		if v == nil {
@@ -10916,6 +10925,20 @@ func (o InstanceServerRootVolumePtrOutput) SizeInGb() pulumi.IntPtrOutput {
 		}
 		return v.SizeInGb
 	}).(pulumi.IntPtrOutput)
+}
+
+// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+// Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+//
+// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+func (o InstanceServerRootVolumePtrOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InstanceServerRootVolume) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringArrayOutput)
 }
 
 // The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
@@ -12677,6 +12700,8 @@ func (o IpamIpReverseArrayOutput) Index(i pulumi.IntInput) IpamIpReverseOutput {
 type IpamIpSource struct {
 	// The Private Network of the IP (if the IP is a private IP).
 	PrivateNetworkId *string `pulumi:"privateNetworkId"`
+	// Set to `true` to book a public regional IP.
+	Regional *bool `pulumi:"regional"`
 	// The Private Network subnet of the IP (if the IP is a private IP).
 	SubnetId *string `pulumi:"subnetId"`
 	// The zone of the IP (if the IP is public and zoned, rather than private and/or regional)
@@ -12697,6 +12722,8 @@ type IpamIpSourceInput interface {
 type IpamIpSourceArgs struct {
 	// The Private Network of the IP (if the IP is a private IP).
 	PrivateNetworkId pulumi.StringPtrInput `pulumi:"privateNetworkId"`
+	// Set to `true` to book a public regional IP.
+	Regional pulumi.BoolPtrInput `pulumi:"regional"`
 	// The Private Network subnet of the IP (if the IP is a private IP).
 	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
 	// The zone of the IP (if the IP is public and zoned, rather than private and/or regional)
@@ -12757,6 +12784,11 @@ func (o IpamIpSourceOutput) ToIpamIpSourceOutputWithContext(ctx context.Context)
 // The Private Network of the IP (if the IP is a private IP).
 func (o IpamIpSourceOutput) PrivateNetworkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IpamIpSource) *string { return v.PrivateNetworkId }).(pulumi.StringPtrOutput)
+}
+
+// Set to `true` to book a public regional IP.
+func (o IpamIpSourceOutput) Regional() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IpamIpSource) *bool { return v.Regional }).(pulumi.BoolPtrOutput)
 }
 
 // The Private Network subnet of the IP (if the IP is a private IP).
@@ -12946,7 +12978,7 @@ func (o JobDefinitionCronPtrOutput) Timezone() pulumi.StringPtrOutput {
 }
 
 type JobDefinitionRetryPolicy struct {
-	// The maximum number of retries upon job failure.
+	// The maximum number of retries upon job failure (up to 5).
 	MaxRetries *int `pulumi:"maxRetries"`
 }
 
@@ -12962,7 +12994,7 @@ type JobDefinitionRetryPolicyInput interface {
 }
 
 type JobDefinitionRetryPolicyArgs struct {
-	// The maximum number of retries upon job failure.
+	// The maximum number of retries upon job failure (up to 5).
 	MaxRetries pulumi.IntPtrInput `pulumi:"maxRetries"`
 }
 
@@ -13043,7 +13075,7 @@ func (o JobDefinitionRetryPolicyOutput) ToJobDefinitionRetryPolicyPtrOutputWithC
 	}).(JobDefinitionRetryPolicyPtrOutput)
 }
 
-// The maximum number of retries upon job failure.
+// The maximum number of retries upon job failure (up to 5).
 func (o JobDefinitionRetryPolicyOutput) MaxRetries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobDefinitionRetryPolicy) *int { return v.MaxRetries }).(pulumi.IntPtrOutput)
 }
@@ -13072,7 +13104,7 @@ func (o JobDefinitionRetryPolicyPtrOutput) Elem() JobDefinitionRetryPolicyOutput
 	}).(JobDefinitionRetryPolicyOutput)
 }
 
-// The maximum number of retries upon job failure.
+// The maximum number of retries upon job failure (up to 5).
 func (o JobDefinitionRetryPolicyPtrOutput) MaxRetries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobDefinitionRetryPolicy) *int {
 		if v == nil {
@@ -13090,6 +13122,8 @@ type JobDefinitionSecretReference struct {
 	// The secret unique identifier, it could be formatted as region/UUID or UUID. In case the region is passed, it must be the same as the job definition. You could reference the same secret multiple times in the same job definition.
 	SecretId string `pulumi:"secretId"`
 	// The secret reference UUID that is automatically generated by the provider.
+	//
+	// > **Note:** With `retryPolicy` configured, a failed job run is automatically re-executed when it exits with a non-zero exit code and the maximum number of retry attempts has not been reached. A run being retried transitions directly from `running` to `retrying`, and only reaches `failed` once all retry attempts are exhausted (or `succeeded` if a retry succeeds); it does not pass through `failed` between attempts.
 	SecretReferenceId *string `pulumi:"secretReferenceId"`
 	// The secret version.
 	SecretVersion *string `pulumi:"secretVersion"`
@@ -13114,6 +13148,8 @@ type JobDefinitionSecretReferenceArgs struct {
 	// The secret unique identifier, it could be formatted as region/UUID or UUID. In case the region is passed, it must be the same as the job definition. You could reference the same secret multiple times in the same job definition.
 	SecretId pulumi.StringInput `pulumi:"secretId"`
 	// The secret reference UUID that is automatically generated by the provider.
+	//
+	// > **Note:** With `retryPolicy` configured, a failed job run is automatically re-executed when it exits with a non-zero exit code and the maximum number of retry attempts has not been reached. A run being retried transitions directly from `running` to `retrying`, and only reaches `failed` once all retry attempts are exhausted (or `succeeded` if a retry succeeds); it does not pass through `failed` between attempts.
 	SecretReferenceId pulumi.StringPtrInput `pulumi:"secretReferenceId"`
 	// The secret version.
 	SecretVersion pulumi.StringPtrInput `pulumi:"secretVersion"`
@@ -13186,6 +13222,8 @@ func (o JobDefinitionSecretReferenceOutput) SecretId() pulumi.StringOutput {
 }
 
 // The secret reference UUID that is automatically generated by the provider.
+//
+// > **Note:** With `retryPolicy` configured, a failed job run is automatically re-executed when it exits with a non-zero exit code and the maximum number of retry attempts has not been reached. A run being retried transitions directly from `running` to `retrying`, and only reaches `failed` once all retry attempts are exhausted (or `succeeded` if a retry succeeds); it does not pass through `failed` between attempts.
 func (o JobDefinitionSecretReferenceOutput) SecretReferenceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobDefinitionSecretReference) *string { return v.SecretReferenceId }).(pulumi.StringPtrOutput)
 }
@@ -27630,6 +27668,8 @@ type GetInstanceServerRootVolume struct {
 	SbsIops int `pulumi:"sbsIops"`
 	// Size of the root volume in gigabytes.
 	SizeInGb int `pulumi:"sizeInGb"`
+	// The tags associated with the root volume.
+	Tags []string `pulumi:"tags"`
 	// The volume ID of the root volume of the server.
 	VolumeId string `pulumi:"volumeId"`
 	// Volume type of the root volume
@@ -27658,6 +27698,8 @@ type GetInstanceServerRootVolumeArgs struct {
 	SbsIops pulumi.IntInput `pulumi:"sbsIops"`
 	// Size of the root volume in gigabytes.
 	SizeInGb pulumi.IntInput `pulumi:"sizeInGb"`
+	// The tags associated with the root volume.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The volume ID of the root volume of the server.
 	VolumeId pulumi.StringInput `pulumi:"volumeId"`
 	// Volume type of the root volume
@@ -27738,6 +27780,11 @@ func (o GetInstanceServerRootVolumeOutput) SbsIops() pulumi.IntOutput {
 // Size of the root volume in gigabytes.
 func (o GetInstanceServerRootVolumeOutput) SizeInGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceServerRootVolume) int { return v.SizeInGb }).(pulumi.IntOutput)
+}
+
+// The tags associated with the root volume.
+func (o GetInstanceServerRootVolumeOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInstanceServerRootVolume) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
 // The volume ID of the root volume of the server.
@@ -30769,6 +30816,8 @@ type GetLbAclsAcl struct {
 	Matches []GetLbAclsAclMatch `pulumi:"matches"`
 	// The ACL name to filter for. ACLs with a matching name are listed.
 	Name string `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the ACL.
+	Srn string `pulumi:"srn"`
 	// The date on which the ACL was last updated (RFC 3339 format).
 	UpdateAt string `pulumi:"updateAt"`
 }
@@ -30803,6 +30852,8 @@ type GetLbAclsAclArgs struct {
 	Matches GetLbAclsAclMatchArrayInput `pulumi:"matches"`
 	// The ACL name to filter for. ACLs with a matching name are listed.
 	Name pulumi.StringInput `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the ACL.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The date on which the ACL was last updated (RFC 3339 format).
 	UpdateAt pulumi.StringInput `pulumi:"updateAt"`
 }
@@ -30898,6 +30949,11 @@ func (o GetLbAclsAclOutput) Matches() GetLbAclsAclMatchArrayOutput {
 // The ACL name to filter for. ACLs with a matching name are listed.
 func (o GetLbAclsAclOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLbAclsAcl) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the ACL.
+func (o GetLbAclsAclOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbAclsAcl) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The date on which the ACL was last updated (RFC 3339 format).
@@ -31550,6 +31606,8 @@ type GetLbBackendsBackend struct {
 	ProxyProtocol string `pulumi:"proxyProtocol"`
 	// List of backend server IP addresses.
 	ServerIps []string `pulumi:"serverIps"`
+	// The Scaleway Resource Name (SRN) of the backend.
+	Srn string `pulumi:"srn"`
 	// Enables SSL between Load Balancer and backend servers.
 	SslBridging bool `pulumi:"sslBridging"`
 	// Enables cookie-based session persistence.
@@ -31618,6 +31676,8 @@ type GetLbBackendsBackendArgs struct {
 	ProxyProtocol pulumi.StringInput `pulumi:"proxyProtocol"`
 	// List of backend server IP addresses.
 	ServerIps pulumi.StringArrayInput `pulumi:"serverIps"`
+	// The Scaleway Resource Name (SRN) of the backend.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// Enables SSL between Load Balancer and backend servers.
 	SslBridging pulumi.BoolInput `pulumi:"sslBridging"`
 	// Enables cookie-based session persistence.
@@ -31783,6 +31843,11 @@ func (o GetLbBackendsBackendOutput) ProxyProtocol() pulumi.StringOutput {
 // List of backend server IP addresses.
 func (o GetLbBackendsBackendOutput) ServerIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLbBackendsBackend) []string { return v.ServerIps }).(pulumi.StringArrayOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the backend.
+func (o GetLbBackendsBackendOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbBackendsBackend) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Enables SSL between Load Balancer and backend servers.
@@ -32592,6 +32657,8 @@ type GetLbFrontendsFrontend struct {
 	LbId string `pulumi:"lbId"`
 	// The frontend name to filter for. Frontends with a matching name are listed.
 	Name string `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the frontend.
+	Srn string `pulumi:"srn"`
 	// Maximum inactivity time on the client side.
 	TimeoutClient string `pulumi:"timeoutClient"`
 	// The date on which the frontend was last updated (RFC 3339 format).
@@ -32632,6 +32699,8 @@ type GetLbFrontendsFrontendArgs struct {
 	LbId pulumi.StringInput `pulumi:"lbId"`
 	// The frontend name to filter for. Frontends with a matching name are listed.
 	Name pulumi.StringInput `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the frontend.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// Maximum inactivity time on the client side.
 	TimeoutClient pulumi.StringInput `pulumi:"timeoutClient"`
 	// The date on which the frontend was last updated (RFC 3339 format).
@@ -32741,6 +32810,11 @@ func (o GetLbFrontendsFrontendOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLbFrontendsFrontend) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// The Scaleway Resource Name (SRN) of the frontend.
+func (o GetLbFrontendsFrontendOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbFrontendsFrontend) string { return v.Srn }).(pulumi.StringOutput)
+}
+
 // Maximum inactivity time on the client side.
 func (o GetLbFrontendsFrontendOutput) TimeoutClient() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLbFrontendsFrontend) string { return v.TimeoutClient }).(pulumi.StringOutput)
@@ -32784,6 +32858,8 @@ type GetLbIpsIp struct {
 	ProjectId string `pulumi:"projectId"`
 	// The reverse domain associated with this IP.
 	Reverse string `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn string `pulumi:"srn"`
 	// List of tags used as filter. IPs with these exact tags are listed.
 	Tags []string `pulumi:"tags"`
 	// `zone`) The zone in which the IPs exist.
@@ -32814,6 +32890,8 @@ type GetLbIpsIpArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// The reverse domain associated with this IP.
 	Reverse pulumi.StringInput `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// List of tags used as filter. IPs with these exact tags are listed.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// `zone`) The zone in which the IPs exist.
@@ -32901,6 +32979,11 @@ func (o GetLbIpsIpOutput) Reverse() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLbIpsIp) string { return v.Reverse }).(pulumi.StringOutput)
 }
 
+// The Scaleway Resource Name (SRN) of the IP.
+func (o GetLbIpsIpOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbIpsIp) string { return v.Srn }).(pulumi.StringOutput)
+}
+
 // List of tags used as filter. IPs with these exact tags are listed.
 func (o GetLbIpsIpOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLbIpsIp) []string { return v.Tags }).(pulumi.StringArrayOutput)
@@ -32946,6 +33029,8 @@ type GetLbRoutesRoute struct {
 	MatchSni string `pulumi:"matchSni"`
 	// If true, all subdomains will match.
 	MatchSubdomains bool `pulumi:"matchSubdomains"`
+	// The Scaleway Resource Name (SRN) of the route.
+	Srn string `pulumi:"srn"`
 	// The date on which the route was last updated (RFC 3339 format).
 	UpdateAt string `pulumi:"updateAt"`
 }
@@ -32976,6 +33061,8 @@ type GetLbRoutesRouteArgs struct {
 	MatchSni pulumi.StringInput `pulumi:"matchSni"`
 	// If true, all subdomains will match.
 	MatchSubdomains pulumi.BoolInput `pulumi:"matchSubdomains"`
+	// The Scaleway Resource Name (SRN) of the route.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The date on which the route was last updated (RFC 3339 format).
 	UpdateAt pulumi.StringInput `pulumi:"updateAt"`
 }
@@ -33066,6 +33153,11 @@ func (o GetLbRoutesRouteOutput) MatchSubdomains() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetLbRoutesRoute) bool { return v.MatchSubdomains }).(pulumi.BoolOutput)
 }
 
+// The Scaleway Resource Name (SRN) of the route.
+func (o GetLbRoutesRouteOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbRoutesRoute) string { return v.Srn }).(pulumi.StringOutput)
+}
+
 // The date on which the route was last updated (RFC 3339 format).
 func (o GetLbRoutesRouteOutput) UpdateAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLbRoutesRoute) string { return v.UpdateAt }).(pulumi.StringOutput)
@@ -33104,7 +33196,9 @@ type GetLbsLb struct {
 	Id string `pulumi:"id"`
 	// List of underlying Instances.
 	Instances []GetLbsLbInstance `pulumi:"instances"`
-	// List of IPs attached to the Load Balancer.
+	// List of IPAM public IP IDs attached to the Load Balancer.
+	IpamIpIds []string `pulumi:"ipamIpIds"`
+	// List of flexible IPs attached to the Load Balancer.
 	Ips []GetLbsLbIp `pulumi:"ips"`
 	// The Load Balancer name to filter for. Load Balancers with a matching name are listed.
 	Name string `pulumi:"name"`
@@ -33116,6 +33210,8 @@ type GetLbsLb struct {
 	ProjectId string `pulumi:"projectId"`
 	// Number of routes the Load balancer has.
 	RouteCount int `pulumi:"routeCount"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer.
+	Srn string `pulumi:"srn"`
 	// Determines the minimal SSL version which needs to be supported on the client side.
 	SslCompatibilityLevel string `pulumi:"sslCompatibilityLevel"`
 	// The state of the Load Balancer Instance. Possible values are: `unknown`, `ready`, `pending`, `stopped`, `error`, `locked` and `migrating`.
@@ -33156,7 +33252,9 @@ type GetLbsLbArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// List of underlying Instances.
 	Instances GetLbsLbInstanceArrayInput `pulumi:"instances"`
-	// List of IPs attached to the Load Balancer.
+	// List of IPAM public IP IDs attached to the Load Balancer.
+	IpamIpIds pulumi.StringArrayInput `pulumi:"ipamIpIds"`
+	// List of flexible IPs attached to the Load Balancer.
 	Ips GetLbsLbIpArrayInput `pulumi:"ips"`
 	// The Load Balancer name to filter for. Load Balancers with a matching name are listed.
 	Name pulumi.StringInput `pulumi:"name"`
@@ -33168,6 +33266,8 @@ type GetLbsLbArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// Number of routes the Load balancer has.
 	RouteCount pulumi.IntInput `pulumi:"routeCount"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// Determines the minimal SSL version which needs to be supported on the client side.
 	SslCompatibilityLevel pulumi.StringInput `pulumi:"sslCompatibilityLevel"`
 	// The state of the Load Balancer Instance. Possible values are: `unknown`, `ready`, `pending`, `stopped`, `error`, `locked` and `migrating`.
@@ -33265,7 +33365,12 @@ func (o GetLbsLbOutput) Instances() GetLbsLbInstanceArrayOutput {
 	return o.ApplyT(func(v GetLbsLb) []GetLbsLbInstance { return v.Instances }).(GetLbsLbInstanceArrayOutput)
 }
 
-// List of IPs attached to the Load Balancer.
+// List of IPAM public IP IDs attached to the Load Balancer.
+func (o GetLbsLbOutput) IpamIpIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLbsLb) []string { return v.IpamIpIds }).(pulumi.StringArrayOutput)
+}
+
+// List of flexible IPs attached to the Load Balancer.
 func (o GetLbsLbOutput) Ips() GetLbsLbIpArrayOutput {
 	return o.ApplyT(func(v GetLbsLb) []GetLbsLbIp { return v.Ips }).(GetLbsLbIpArrayOutput)
 }
@@ -33293,6 +33398,11 @@ func (o GetLbsLbOutput) ProjectId() pulumi.StringOutput {
 // Number of routes the Load balancer has.
 func (o GetLbsLbOutput) RouteCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLbsLb) int { return v.RouteCount }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer.
+func (o GetLbsLbOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLbsLb) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Determines the minimal SSL version which needs to be supported on the client side.
@@ -37071,6 +37181,8 @@ type GetVpcsVpc struct {
 	ProjectId string `pulumi:"projectId"`
 	// `region`). The region in which the VPCs exist.
 	Region string `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the VPC
+	Srn string `pulumi:"srn"`
 	// List of tags to filter for. VPCs with these exact tags are listed.
 	Tags []string `pulumi:"tags"`
 	// Date on which the VPC was last updated (RFC 3339 format)
@@ -37104,6 +37216,8 @@ type GetVpcsVpcArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// `region`). The region in which the VPCs exist.
 	Region pulumi.StringInput `pulumi:"region"`
+	// The Scaleway Resource Name (SRN) of the VPC
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// List of tags to filter for. VPCs with these exact tags are listed.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// Date on which the VPC was last updated (RFC 3339 format)
@@ -37195,6 +37309,11 @@ func (o GetVpcsVpcOutput) ProjectId() pulumi.StringOutput {
 // `region`). The region in which the VPCs exist.
 func (o GetVpcsVpcOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcsVpc) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the VPC
+func (o GetVpcsVpcOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcsVpc) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // List of tags to filter for. VPCs with these exact tags are listed.

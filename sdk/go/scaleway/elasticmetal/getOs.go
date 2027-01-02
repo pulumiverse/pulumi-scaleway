@@ -75,9 +75,11 @@ type GetOsArgs struct {
 // A collection of values returned by getOs.
 type GetOsResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id      string  `pulumi:"id"`
-	Name    *string `pulumi:"name"`
-	OsId    *string `pulumi:"osId"`
+	Id   string  `pulumi:"id"`
+	Name *string `pulumi:"name"`
+	OsId *string `pulumi:"osId"`
+	// The Scaleway Resource Name (SRN) of the os.
+	Srn     string  `pulumi:"srn"`
 	Version *string `pulumi:"version"`
 	Zone    string  `pulumi:"zone"`
 }
@@ -129,6 +131,11 @@ func (o GetOsResultOutput) Name() pulumi.StringPtrOutput {
 
 func (o GetOsResultOutput) OsId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOsResult) *string { return v.OsId }).(pulumi.StringPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the os.
+func (o GetOsResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOsResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o GetOsResultOutput) Version() pulumi.StringPtrOutput {

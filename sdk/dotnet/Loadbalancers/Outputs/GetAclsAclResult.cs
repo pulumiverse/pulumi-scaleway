@@ -49,6 +49,10 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the ACL.
+        /// </summary>
+        public readonly string Srn;
+        /// <summary>
         /// The date on which the ACL was last updated (RFC 3339 format).
         /// </summary>
         public readonly string UpdateAt;
@@ -71,6 +75,8 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
 
             string name,
 
+            string srn,
+
             string updateAt)
         {
             Actions = actions;
@@ -81,6 +87,7 @@ namespace Pulumiverse.Scaleway.Loadbalancers.Outputs
             Index = index;
             Matches = matches;
             Name = name;
+            Srn = srn;
             UpdateAt = updateAt;
         }
     }

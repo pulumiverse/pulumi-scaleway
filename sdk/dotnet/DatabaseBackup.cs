@@ -190,6 +190,10 @@ namespace Pulumiverse.Scaleway
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
+                AdditionalSecretOutputs =
+                {
+                    "downloadUrl",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -267,11 +271,21 @@ namespace Pulumiverse.Scaleway
         [Input("databaseName")]
         public Input<string>? DatabaseName { get; set; }
 
+        [Input("downloadUrl")]
+        private Input<string>? _downloadUrl;
+
         /// <summary>
         /// URL you can download the backup from (when exporting).
         /// </summary>
-        [Input("downloadUrl")]
-        public Input<string>? DownloadUrl { get; set; }
+        public Input<string>? DownloadUrl
+        {
+            get => _downloadUrl;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _downloadUrl = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// Expiration date of the download link (Format ISO 8601).

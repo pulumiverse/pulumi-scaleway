@@ -95,6 +95,8 @@ type InferenceDeployment struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// The size of the pool.
 	Size pulumi.IntOutput `pulumi:"size"`
+	// The Scaleway Resource Name (SRN) of the deployment
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The status of the deployment.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags associated with the deployment.
@@ -169,6 +171,8 @@ type inferenceDeploymentState struct {
 	Region *string `pulumi:"region"`
 	// The size of the pool.
 	Size *int `pulumi:"size"`
+	// The Scaleway Resource Name (SRN) of the deployment
+	Srn *string `pulumi:"srn"`
 	// The status of the deployment.
 	Status *string `pulumi:"status"`
 	// The tags associated with the deployment.
@@ -208,6 +212,8 @@ type InferenceDeploymentState struct {
 	Region pulumi.StringPtrInput
 	// The size of the pool.
 	Size pulumi.IntPtrInput
+	// The Scaleway Resource Name (SRN) of the deployment
+	Srn pulumi.StringPtrInput
 	// The status of the deployment.
 	Status pulumi.StringPtrInput
 	// The tags associated with the deployment.
@@ -445,6 +451,11 @@ func (o InferenceDeploymentOutput) Region() pulumi.StringOutput {
 // The size of the pool.
 func (o InferenceDeploymentOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v *InferenceDeployment) pulumi.IntOutput { return v.Size }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the deployment
+func (o InferenceDeploymentOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *InferenceDeployment) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The status of the deployment.

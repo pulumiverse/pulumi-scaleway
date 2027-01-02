@@ -64,6 +64,28 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ### With cloud-init
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as scaleway from "@pulumiverse/scaleway";
+ *
+ * const main = new scaleway.instance.Template("main", {
+ *     name: "instance-template-with-cloud-init",
+ *     serverType: "PLAY2-PICO",
+ *     volumes: [{
+ *         volumeType: "sbs",
+ *         imageLabel: "ubuntu_noble",
+ *         sizeInGb: 10,
+ *         perfIops: 5000,
+ *     }],
+ *     cloudInit: `#cloud-config
+ * packages:
+ *   - nginx
+ * `,
+ * });
+ * ```
+ *
  * ### With scratch storage
  *
  * ```typescript
@@ -182,6 +204,10 @@ export class Template extends pulumi.CustomResource {
     }
 
     /**
+     * The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+     */
+    declare public readonly cloudInit: pulumi.Output<string | undefined>;
+    /**
      * The creation timestamp of the Instance template.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
@@ -265,6 +291,7 @@ export class Template extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TemplateState | undefined;
+            resourceInputs["cloudInit"] = state?.cloudInit;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["filesystemIds"] = state?.filesystemIds;
             resourceInputs["name"] = state?.name;
@@ -287,6 +314,7 @@ export class Template extends pulumi.CustomResource {
             if (args?.serverType === undefined && !opts.urn) {
                 throw new Error("Missing required property 'serverType'");
             }
+            resourceInputs["cloudInit"] = args?.cloudInit ? pulumi.secret(args.cloudInit) : undefined;
             resourceInputs["filesystemIds"] = args?.filesystemIds;
             resourceInputs["name"] = args?.name;
             resourceInputs["placementGroupId"] = args?.placementGroupId;
@@ -306,6 +334,8 @@ export class Template extends pulumi.CustomResource {
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["cloudInit"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(Template.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -314,6 +344,10 @@ export class Template extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Template resources.
  */
 export interface TemplateState {
+    /**
+     * The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+     */
+    cloudInit?: pulumi.Input<string | undefined>;
     /**
      * The creation timestamp of the Instance template.
      */
@@ -390,6 +424,10 @@ export interface TemplateState {
  * The set of arguments for constructing a Template resource.
  */
 export interface TemplateArgs {
+    /**
+     * The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+     */
+    cloudInit?: pulumi.Input<string | undefined>;
     /**
      * The IDs of the filesystems to attach to the servers created using the template.
      */

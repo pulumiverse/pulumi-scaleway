@@ -203,6 +203,8 @@ export class DatabaseBackup extends pulumi.CustomResource {
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "scaleway:index/databaseBackup:DatabaseBackup" }] };
         opts = pulumi.mergeOptions(opts, aliasOpts);
+        const secretOpts = { additionalSecretOutputs: ["downloadUrl"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(DatabaseBackup.__pulumiType, name, resourceInputs, opts);
     }
 }

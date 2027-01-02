@@ -33,9 +33,6 @@ namespace Pulumiverse.Scaleway.Instance.Inputs
 
         /// <summary>
         /// Choose IOPS of your sbs volume, has to be used with `SbsVolume` for root volume type.
-        /// 
-        /// &gt; **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`LSsd`). Changes to this field will recreate the server.
-        /// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
         /// </summary>
         [Input("sbsIops")]
         public Input<int>? SbsIops { get; set; }
@@ -48,6 +45,22 @@ namespace Pulumiverse.Scaleway.Instance.Inputs
         /// </summary>
         [Input("sizeInGb")]
         public Input<int>? SizeInGb { get; set; }
+
+        [Input("tags")]
+        private InputList<string>? _tags;
+
+        /// <summary>
+        /// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+        /// Do not set it when `VolumeId` refers to a volume whose tags are managed by another resource.
+        /// 
+        /// &gt; **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`LSsd`). Changes to this field will recreate the server.
+        /// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+        /// </summary>
+        public InputList<string> Tags
+        {
+            get => _tags ?? (_tags = new InputList<string>());
+            set => _tags = value;
+        }
 
         /// <summary>
         /// The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.

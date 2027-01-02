@@ -69,6 +69,10 @@ export interface GetOptionResult {
      */
     readonly name?: string;
     readonly optionId?: string;
+    /**
+     * The Scaleway Resource Name (SRN) of the option.
+     */
+    readonly srn: string;
     readonly zone: string;
 }
 /**

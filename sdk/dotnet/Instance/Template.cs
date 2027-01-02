@@ -98,6 +98,39 @@ namespace Pulumiverse.Scaleway.Instance
     /// });
     /// ```
     /// 
+    /// ### With cloud-init
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Scaleway = Pulumiverse.Scaleway;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var main = new Scaleway.Instance.Template("main", new()
+    ///     {
+    ///         Name = "instance-template-with-cloud-init",
+    ///         ServerType = "PLAY2-PICO",
+    ///         Volumes = new[]
+    ///         {
+    ///             new Scaleway.Instance.Inputs.TemplateVolumeArgs
+    ///             {
+    ///                 VolumeType = "sbs",
+    ///                 ImageLabel = "ubuntu_noble",
+    ///                 SizeInGb = 10,
+    ///                 PerfIops = 5000,
+    ///             },
+    ///         },
+    ///         CloudInit = @"#cloud-config
+    /// packages:
+    ///   - nginx
+    /// ",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### With scratch storage
     /// 
     /// ```csharp
@@ -223,6 +256,12 @@ namespace Pulumiverse.Scaleway.Instance
     [ScalewayResourceType("scaleway:instance/template:Template")]
     public partial class Template : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+        /// </summary>
+        [Output("cloudInit")]
+        public Output<string?> CloudInit { get; private set; } = null!;
+
         /// <summary>
         /// The creation timestamp of the Instance template.
         /// </summary>
@@ -351,6 +390,10 @@ namespace Pulumiverse.Scaleway.Instance
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
+                AdditionalSecretOutputs =
+                {
+                    "cloudInit",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -374,6 +417,22 @@ namespace Pulumiverse.Scaleway.Instance
 
     public sealed class TemplateArgs : global::Pulumi.ResourceArgs
     {
+        [Input("cloudInit")]
+        private Input<string>? _cloudInit;
+
+        /// <summary>
+        /// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+        /// </summary>
+        public Input<string>? CloudInit
+        {
+            get => _cloudInit;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _cloudInit = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         [Input("filesystemIds")]
         private InputList<string>? _filesystemIds;
 
@@ -498,6 +557,22 @@ namespace Pulumiverse.Scaleway.Instance
 
     public sealed class TemplateState : global::Pulumi.ResourceArgs
     {
+        [Input("cloudInit")]
+        private Input<string>? _cloudInit;
+
+        /// <summary>
+        /// The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+        /// </summary>
+        public Input<string>? CloudInit
+        {
+            get => _cloudInit;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _cloudInit = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         /// <summary>
         /// The creation timestamp of the Instance template.
         /// </summary>

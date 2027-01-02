@@ -35,6 +35,10 @@ namespace Pulumiverse.Scaleway.Outputs
         /// </summary>
         public readonly int SizeInGb;
         /// <summary>
+        /// The tags associated with the root volume.
+        /// </summary>
+        public readonly ImmutableArray<string> Tags;
+        /// <summary>
         /// The volume ID of the root volume of the server.
         /// </summary>
         public readonly string VolumeId;
@@ -55,6 +59,8 @@ namespace Pulumiverse.Scaleway.Outputs
 
             int sizeInGb,
 
+            ImmutableArray<string> tags,
+
             string volumeId,
 
             string volumeType)
@@ -64,6 +70,7 @@ namespace Pulumiverse.Scaleway.Outputs
             Name = name;
             SbsIops = sbsIops;
             SizeInGb = sizeInGb;
+            Tags = tags;
             VolumeId = volumeId;
             VolumeType = volumeType;
         }

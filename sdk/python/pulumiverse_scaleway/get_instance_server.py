@@ -295,7 +295,7 @@ class GetInstanceServerResult:
     @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
-        The tags associated with the server.
+        The tags associated with the root volume.
         """
         return pulumi.get(self, "tags")
 

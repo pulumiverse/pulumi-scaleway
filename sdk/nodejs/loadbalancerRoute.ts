@@ -198,6 +198,10 @@ export class LoadbalancerRoute extends pulumi.CustomResource {
      */
     declare public readonly matchSubdomains: pulumi.Output<boolean | undefined>;
     /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer route.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * The date on which the route was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
@@ -225,6 +229,7 @@ export class LoadbalancerRoute extends pulumi.CustomResource {
             resourceInputs["matchPathBegin"] = state?.matchPathBegin;
             resourceInputs["matchSni"] = state?.matchSni;
             resourceInputs["matchSubdomains"] = state?.matchSubdomains;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
             const args = argsOrState as LoadbalancerRouteArgs | undefined;
@@ -241,6 +246,7 @@ export class LoadbalancerRoute extends pulumi.CustomResource {
             resourceInputs["matchSni"] = args?.matchSni;
             resourceInputs["matchSubdomains"] = args?.matchSubdomains;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -287,6 +293,10 @@ export interface LoadbalancerRouteState {
      * If true, all subdomains will match.
      */
     matchSubdomains?: pulumi.Input<boolean | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer route.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * The date on which the route was last updated.
      */

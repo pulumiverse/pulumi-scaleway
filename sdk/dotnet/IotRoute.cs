@@ -206,6 +206,12 @@ namespace Pulumiverse.Scaleway
         public Output<Outputs.IotRouteS3?> S3 { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IoT Route
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
         /// </summary>
         [Output("topic")]
@@ -349,6 +355,12 @@ namespace Pulumiverse.Scaleway
         /// </summary>
         [Input("s3")]
         public Input<Inputs.IotRouteS3GetArgs>? S3 { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the IoT Route
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).

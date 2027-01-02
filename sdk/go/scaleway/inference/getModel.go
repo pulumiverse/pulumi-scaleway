@@ -81,6 +81,8 @@ type LookupModelResult struct {
 	SecretWoVersion   int    `pulumi:"secretWoVersion"`
 	// Total size, in bytes, of the model archive.
 	SizeBytes int `pulumi:"sizeBytes"`
+	// The Scaleway Resource Name (SRN) of the model
+	Srn string `pulumi:"srn"`
 	// The current status of the model (e.g., ready, error, etc.).
 	Status string `pulumi:"status"`
 	// Tags associated with the model.
@@ -182,6 +184,11 @@ func (o LookupModelResultOutput) SecretWoVersion() pulumi.IntOutput {
 // Total size, in bytes, of the model archive.
 func (o LookupModelResultOutput) SizeBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupModelResult) int { return v.SizeBytes }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the model
+func (o LookupModelResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupModelResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The current status of the model (e.g., ready, error, etc.).

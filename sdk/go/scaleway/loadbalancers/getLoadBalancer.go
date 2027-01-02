@@ -79,19 +79,22 @@ type LookupLoadBalancerResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
 	// The Load Balancer public IP address.
-	IpAddress             string                          `pulumi:"ipAddress"`
-	IpId                  string                          `pulumi:"ipId"`
-	IpIds                 []string                        `pulumi:"ipIds"`
-	Ipv6Address           string                          `pulumi:"ipv6Address"`
-	LbId                  *string                         `pulumi:"lbId"`
-	Name                  *string                         `pulumi:"name"`
-	OrganizationId        string                          `pulumi:"organizationId"`
-	PrivateIps            []GetLoadBalancerPrivateIp      `pulumi:"privateIps"`
-	PrivateNetworks       []GetLoadBalancerPrivateNetwork `pulumi:"privateNetworks"`
-	ProjectId             *string                         `pulumi:"projectId"`
-	Region                string                          `pulumi:"region"`
-	ReleaseIp             *bool                           `pulumi:"releaseIp"`
-	SslCompatibilityLevel string                          `pulumi:"sslCompatibilityLevel"`
+	IpAddress       string                          `pulumi:"ipAddress"`
+	IpId            string                          `pulumi:"ipId"`
+	IpIds           []string                        `pulumi:"ipIds"`
+	IpamIpIds       []string                        `pulumi:"ipamIpIds"`
+	Ipv6Address     string                          `pulumi:"ipv6Address"`
+	LbId            *string                         `pulumi:"lbId"`
+	Name            *string                         `pulumi:"name"`
+	OrganizationId  string                          `pulumi:"organizationId"`
+	PrivateIps      []GetLoadBalancerPrivateIp      `pulumi:"privateIps"`
+	PrivateNetworks []GetLoadBalancerPrivateNetwork `pulumi:"privateNetworks"`
+	ProjectId       *string                         `pulumi:"projectId"`
+	Region          string                          `pulumi:"region"`
+	ReleaseIp       *bool                           `pulumi:"releaseIp"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer.
+	Srn                   string `pulumi:"srn"`
+	SslCompatibilityLevel string `pulumi:"sslCompatibilityLevel"`
 	// The tags associated with the Load Balancer.
 	Tags []string `pulumi:"tags"`
 	// The Load Balancer type.
@@ -170,6 +173,10 @@ func (o LookupLoadBalancerResultOutput) IpIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupLoadBalancerResult) []string { return v.IpIds }).(pulumi.StringArrayOutput)
 }
 
+func (o LookupLoadBalancerResultOutput) IpamIpIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupLoadBalancerResult) []string { return v.IpamIpIds }).(pulumi.StringArrayOutput)
+}
+
 func (o LookupLoadBalancerResultOutput) Ipv6Address() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLoadBalancerResult) string { return v.Ipv6Address }).(pulumi.StringOutput)
 }
@@ -204,6 +211,11 @@ func (o LookupLoadBalancerResultOutput) Region() pulumi.StringOutput {
 
 func (o LookupLoadBalancerResultOutput) ReleaseIp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LookupLoadBalancerResult) *bool { return v.ReleaseIp }).(pulumi.BoolPtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer.
+func (o LookupLoadBalancerResultOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupLoadBalancerResult) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 func (o LookupLoadBalancerResultOutput) SslCompatibilityLevel() pulumi.StringOutput {

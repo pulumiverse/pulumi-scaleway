@@ -287,6 +287,7 @@ namespace Pulumiverse.Scaleway
                 AdditionalSecretOutputs =
                 {
                     "password",
+                    "vncUrl",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -552,11 +553,21 @@ namespace Pulumiverse.Scaleway
         [Input("username")]
         public Input<string>? Username { get; set; }
 
+        [Input("vncUrl")]
+        private Input<string>? _vncUrl;
+
         /// <summary>
         /// URL of the VNC.
         /// </summary>
-        [Input("vncUrl")]
-        public Input<string>? VncUrl { get; set; }
+        public Input<string>? VncUrl
+        {
+            get => _vncUrl;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _vncUrl = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// The current status of the VPC option.

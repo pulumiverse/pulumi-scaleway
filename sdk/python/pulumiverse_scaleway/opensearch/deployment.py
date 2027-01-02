@@ -243,6 +243,7 @@ class _DeploymentState:
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  public_dashboard_url: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -267,6 +268,7 @@ class _DeploymentState:
                > **Important:** The password must be at least 12 characters long. If not provided, you will need to reset it through the Scaleway console or API.
         :param pulumi.Input[_builtins.str] public_dashboard_url: URL of OpenSearch Dashboards when served on a **public** endpoint. With a private network for the API, the API endpoint is private but the dashboard may still be reachable at this public URL.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the deployment should be created.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the deployment.
         :param pulumi.Input[_builtins.str] status: The status of the deployment (e.g., "ready", "creating", "upgrading").
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags to apply to the deployment.
         :param pulumi.Input[_builtins.str] updated_at: Date and time of deployment last update (RFC 3339 format).
@@ -299,6 +301,8 @@ class _DeploymentState:
             pulumi.set(__self__, "public_dashboard_url", public_dashboard_url)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -448,6 +452,18 @@ class _DeploymentState:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the deployment.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -859,6 +875,7 @@ class Deployment(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["endpoints"] = None
             __props__.__dict__["public_dashboard_url"] = None
+            __props__.__dict__["srn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
@@ -884,6 +901,7 @@ class Deployment(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             public_dashboard_url: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -912,6 +930,7 @@ class Deployment(pulumi.CustomResource):
                > **Important:** The password must be at least 12 characters long. If not provided, you will need to reset it through the Scaleway console or API.
         :param pulumi.Input[_builtins.str] public_dashboard_url: URL of OpenSearch Dashboards when served on a **public** endpoint. With a private network for the API, the API endpoint is private but the dashboard may still be reachable at this public URL.
         :param pulumi.Input[_builtins.str] region: `region`) The region in which the deployment should be created.
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the deployment.
         :param pulumi.Input[_builtins.str] status: The status of the deployment (e.g., "ready", "creating", "upgrading").
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags to apply to the deployment.
         :param pulumi.Input[_builtins.str] updated_at: Date and time of deployment last update (RFC 3339 format).
@@ -934,6 +953,7 @@ class Deployment(pulumi.CustomResource):
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["public_dashboard_url"] = public_dashboard_url
         __props__.__dict__["region"] = region
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
@@ -956,6 +976,7 @@ class Deployment(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             public_dashboard_url: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -974,6 +995,7 @@ class Deployment(pulumi.CustomResource):
         __props__["projectId"] = project_id
         __props__["publicDashboardUrl"] = public_dashboard_url
         __props__["region"] = region
+        __props__["srn"] = srn
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
@@ -1074,6 +1096,14 @@ class Deployment(pulumi.CustomResource):
         `region`) The region in which the deployment should be created.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the deployment.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter

@@ -196,6 +196,10 @@ export class LoadbalancerBackend extends pulumi.CustomResource {
      */
     declare public readonly serverIps: pulumi.Output<string[] | undefined>;
     /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer backend.
+     */
+    declare public /*out*/ readonly srn: pulumi.Output<string>;
+    /**
      * Enables SSL between load balancer and backend servers
      */
     declare public readonly sslBridging: pulumi.Output<boolean | undefined>;
@@ -264,6 +268,7 @@ export class LoadbalancerBackend extends pulumi.CustomResource {
             resourceInputs["redispatchAttemptCount"] = state?.redispatchAttemptCount;
             resourceInputs["sendProxyV2"] = state?.sendProxyV2;
             resourceInputs["serverIps"] = state?.serverIps;
+            resourceInputs["srn"] = state?.srn;
             resourceInputs["sslBridging"] = state?.sslBridging;
             resourceInputs["stickySessions"] = state?.stickySessions;
             resourceInputs["stickySessionsCookieName"] = state?.stickySessionsCookieName;
@@ -313,6 +318,7 @@ export class LoadbalancerBackend extends pulumi.CustomResource {
             resourceInputs["timeoutQueue"] = args?.timeoutQueue;
             resourceInputs["timeoutServer"] = args?.timeoutServer;
             resourceInputs["timeoutTunnel"] = args?.timeoutTunnel;
+            resourceInputs["srn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(LoadbalancerBackend.__pulumiType, name, resourceInputs, opts);
@@ -424,6 +430,10 @@ export interface LoadbalancerBackendState {
      * Backend server IP addresses list (IPv4 or IPv6)
      */
     serverIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The Scaleway Resource Name (SRN) of the Load Balancer backend.
+     */
+    srn?: pulumi.Input<string | undefined>;
     /**
      * Enables SSL between load balancer and backend servers
      */

@@ -75,6 +75,7 @@ export interface GetRouteResult {
     readonly matchSni: string;
     readonly matchSubdomains: boolean;
     readonly routeId: string;
+    readonly srn: string;
     readonly updatedAt: string;
 }
 /**

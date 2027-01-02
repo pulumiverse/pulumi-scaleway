@@ -22,6 +22,7 @@ __all__ = ['TemplateArgs', 'Template']
 class TemplateArgs:
     def __init__(__self__, *,
                  server_type: pulumi.Input[_builtins.str],
+                 cloud_init: pulumi.Input[Optional[_builtins.str]] = None,
                  filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -39,6 +40,7 @@ class TemplateArgs:
         The set of arguments for constructing a Template resource.
 
         :param pulumi.Input[_builtins.str] server_type: The commercial type of the server defined in the template.
+        :param pulumi.Input[_builtins.str] cloud_init: The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filesystem_ids: The IDs of the filesystems to attach to the servers created using the template.
         :param pulumi.Input[_builtins.str] name: The name of the template. If not provided it will be randomly generated.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of the placement group to attach to the servers created using the template.
@@ -56,6 +58,8 @@ class TemplateArgs:
         :param pulumi.Input[_builtins.str] zone: The zone in which the template should be created.
         """
         pulumi.set(__self__, "server_type", server_type)
+        if cloud_init is not None:
+            pulumi.set(__self__, "cloud_init", cloud_init)
         if filesystem_ids is not None:
             pulumi.set(__self__, "filesystem_ids", filesystem_ids)
         if name is not None:
@@ -94,6 +98,18 @@ class TemplateArgs:
     @server_type.setter
     def server_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "server_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cloudInit")
+    def cloud_init(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+        """
+        return pulumi.get(self, "cloud_init")
+
+    @cloud_init.setter
+    def cloud_init(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cloud_init", value)
 
     @_builtins.property
     @pulumi.getter(name="filesystemIds")
@@ -257,6 +273,7 @@ class TemplateArgs:
 @pulumi.input_type
 class _TemplateState:
     def __init__(__self__, *,
+                 cloud_init: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -277,6 +294,7 @@ class _TemplateState:
         """
         Input properties used for looking up and filtering Template resources.
 
+        :param pulumi.Input[_builtins.str] cloud_init: The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
         :param pulumi.Input[_builtins.str] created_at: The creation timestamp of the Instance template.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filesystem_ids: The IDs of the filesystems to attach to the servers created using the template.
         :param pulumi.Input[_builtins.str] name: The name of the template. If not provided it will be randomly generated.
@@ -297,6 +315,8 @@ class _TemplateState:
         :param pulumi.Input[_builtins.str] windows_rdp_ssh_key_id: The ID of the IAM SSH key used to encrypt the initial admin password on a Windows server. This will be repeated on all servers created using the template.
         :param pulumi.Input[_builtins.str] zone: The zone in which the template should be created.
         """
+        if cloud_init is not None:
+            pulumi.set(__self__, "cloud_init", cloud_init)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if filesystem_ids is not None:
@@ -331,6 +351,18 @@ class _TemplateState:
             pulumi.set(__self__, "windows_rdp_ssh_key_id", windows_rdp_ssh_key_id)
         if zone is not None:
             pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter(name="cloudInit")
+    def cloud_init(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+        """
+        return pulumi.get(self, "cloud_init")
+
+    @cloud_init.setter
+    def cloud_init(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cloud_init", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -545,6 +577,7 @@ class Template(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cloud_init: pulumi.Input[Optional[_builtins.str]] = None,
                  filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -613,6 +646,27 @@ class Template(pulumi.CustomResource):
                     "perf_iops": 15000,
                 },
             ])
+        ```
+
+        ### With cloud-init
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        main = scaleway.instance.Template("main",
+            name="instance-template-with-cloud-init",
+            server_type="PLAY2-PICO",
+            volumes=[{
+                "volume_type": "sbs",
+                "image_label": "ubuntu_noble",
+                "size_in_gb": 10,
+                "perf_iops": 5000,
+            }],
+            cloud_init=\"\"\"#cloud-config
+        packages:
+          - nginx
+        \"\"\")
         ```
 
         ### With scratch storage
@@ -690,6 +744,7 @@ class Template(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] cloud_init: The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filesystem_ids: The IDs of the filesystems to attach to the servers created using the template.
         :param pulumi.Input[_builtins.str] name: The name of the template. If not provided it will be randomly generated.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of the placement group to attach to the servers created using the template.
@@ -766,6 +821,27 @@ class Template(pulumi.CustomResource):
                     "perf_iops": 15000,
                 },
             ])
+        ```
+
+        ### With cloud-init
+
+        ```python
+        import pulumi
+        import pulumiverse_scaleway as scaleway
+
+        main = scaleway.instance.Template("main",
+            name="instance-template-with-cloud-init",
+            server_type="PLAY2-PICO",
+            volumes=[{
+                "volume_type": "sbs",
+                "image_label": "ubuntu_noble",
+                "size_in_gb": 10,
+                "perf_iops": 5000,
+            }],
+            cloud_init=\"\"\"#cloud-config
+        packages:
+          - nginx
+        \"\"\")
         ```
 
         ### With scratch storage
@@ -856,6 +932,7 @@ class Template(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cloud_init: pulumi.Input[Optional[_builtins.str]] = None,
                  filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -879,6 +956,7 @@ class Template(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = TemplateArgs.__new__(TemplateArgs)
 
+            __props__.__dict__["cloud_init"] = None if cloud_init is None else pulumi.Output.secret(cloud_init)
             __props__.__dict__["filesystem_ids"] = filesystem_ids
             __props__.__dict__["name"] = name
             __props__.__dict__["placement_group_id"] = placement_group_id
@@ -898,6 +976,8 @@ class Template(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["srn"] = None
             __props__.__dict__["updated_at"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["cloudInit"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Template, __self__).__init__(
             'scaleway:instance/template:Template',
             resource_name,
@@ -908,6 +988,7 @@ class Template(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            cloud_init: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -932,6 +1013,7 @@ class Template(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] cloud_init: The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
         :param pulumi.Input[_builtins.str] created_at: The creation timestamp of the Instance template.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filesystem_ids: The IDs of the filesystems to attach to the servers created using the template.
         :param pulumi.Input[_builtins.str] name: The name of the template. If not provided it will be randomly generated.
@@ -956,6 +1038,7 @@ class Template(pulumi.CustomResource):
 
         __props__ = _TemplateState.__new__(_TemplateState)
 
+        __props__.__dict__["cloud_init"] = cloud_init
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["filesystem_ids"] = filesystem_ids
         __props__.__dict__["name"] = name
@@ -978,6 +1061,7 @@ class Template(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            cloud_init: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -996,6 +1080,7 @@ class Template(pulumi.CustomResource):
             windows_rdp_ssh_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["cloudInit"] = cloud_init
         __props__["createdAt"] = created_at
         __props__["filesystemIds"] = filesystem_ids
         __props__["name"] = name
@@ -1014,6 +1099,14 @@ class Template(pulumi.CustomResource):
         __props__["windowsRdpSshKeyId"] = windows_rdp_ssh_key_id
         __props__["zone"] = zone
         return pulumi.runtime.exists_resource(None, 'scaleway:instance/template:Template', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="cloudInit")
+    def cloud_init(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The cloud-init configuration of the servers created using the template. Changing it updates the template in place; servers that already exist keep their configuration.
+        """
+        return pulumi.get(self, "cloud_init")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

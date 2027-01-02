@@ -2052,6 +2052,8 @@ type GetAclsAcl struct {
 	Matches []GetAclsAclMatch `pulumi:"matches"`
 	// The ACL name to filter for. ACLs with a matching name are listed.
 	Name string `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the ACL.
+	Srn string `pulumi:"srn"`
 	// The date on which the ACL was last updated (RFC 3339 format).
 	UpdateAt string `pulumi:"updateAt"`
 }
@@ -2086,6 +2088,8 @@ type GetAclsAclArgs struct {
 	Matches GetAclsAclMatchArrayInput `pulumi:"matches"`
 	// The ACL name to filter for. ACLs with a matching name are listed.
 	Name pulumi.StringInput `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the ACL.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The date on which the ACL was last updated (RFC 3339 format).
 	UpdateAt pulumi.StringInput `pulumi:"updateAt"`
 }
@@ -2181,6 +2185,11 @@ func (o GetAclsAclOutput) Matches() GetAclsAclMatchArrayOutput {
 // The ACL name to filter for. ACLs with a matching name are listed.
 func (o GetAclsAclOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the ACL.
+func (o GetAclsAclOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAclsAcl) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The date on which the ACL was last updated (RFC 3339 format).
@@ -2833,6 +2842,8 @@ type GetBackendsBackend struct {
 	ProxyProtocol string `pulumi:"proxyProtocol"`
 	// List of backend server IP addresses.
 	ServerIps []string `pulumi:"serverIps"`
+	// The Scaleway Resource Name (SRN) of the backend.
+	Srn string `pulumi:"srn"`
 	// Enables SSL between Load Balancer and backend servers.
 	SslBridging bool `pulumi:"sslBridging"`
 	// Enables cookie-based session persistence.
@@ -2901,6 +2912,8 @@ type GetBackendsBackendArgs struct {
 	ProxyProtocol pulumi.StringInput `pulumi:"proxyProtocol"`
 	// List of backend server IP addresses.
 	ServerIps pulumi.StringArrayInput `pulumi:"serverIps"`
+	// The Scaleway Resource Name (SRN) of the backend.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// Enables SSL between Load Balancer and backend servers.
 	SslBridging pulumi.BoolInput `pulumi:"sslBridging"`
 	// Enables cookie-based session persistence.
@@ -3066,6 +3079,11 @@ func (o GetBackendsBackendOutput) ProxyProtocol() pulumi.StringOutput {
 // List of backend server IP addresses.
 func (o GetBackendsBackendOutput) ServerIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBackendsBackend) []string { return v.ServerIps }).(pulumi.StringArrayOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the backend.
+func (o GetBackendsBackendOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBackendsBackend) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Enables SSL between Load Balancer and backend servers.
@@ -4078,6 +4096,8 @@ type GetFrontendsFrontend struct {
 	LbId string `pulumi:"lbId"`
 	// The frontend name to filter for. Frontends with a matching name are listed.
 	Name string `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the frontend.
+	Srn string `pulumi:"srn"`
 	// Maximum inactivity time on the client side.
 	TimeoutClient string `pulumi:"timeoutClient"`
 	// The date on which the frontend was last updated (RFC 3339 format).
@@ -4118,6 +4138,8 @@ type GetFrontendsFrontendArgs struct {
 	LbId pulumi.StringInput `pulumi:"lbId"`
 	// The frontend name to filter for. Frontends with a matching name are listed.
 	Name pulumi.StringInput `pulumi:"name"`
+	// The Scaleway Resource Name (SRN) of the frontend.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// Maximum inactivity time on the client side.
 	TimeoutClient pulumi.StringInput `pulumi:"timeoutClient"`
 	// The date on which the frontend was last updated (RFC 3339 format).
@@ -4227,6 +4249,11 @@ func (o GetFrontendsFrontendOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFrontendsFrontend) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// The Scaleway Resource Name (SRN) of the frontend.
+func (o GetFrontendsFrontendOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFrontendsFrontend) string { return v.Srn }).(pulumi.StringOutput)
+}
+
 // Maximum inactivity time on the client side.
 func (o GetFrontendsFrontendOutput) TimeoutClient() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFrontendsFrontend) string { return v.TimeoutClient }).(pulumi.StringOutput)
@@ -4270,6 +4297,8 @@ type GetIpsIp struct {
 	ProjectId string `pulumi:"projectId"`
 	// The reverse domain associated with this IP.
 	Reverse string `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn string `pulumi:"srn"`
 	// List of tags used as filter. IPs with these exact tags are listed.
 	Tags []string `pulumi:"tags"`
 	// `zone`) The zone in which the IPs exist.
@@ -4300,6 +4329,8 @@ type GetIpsIpArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// The reverse domain associated with this IP.
 	Reverse pulumi.StringInput `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the IP.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// List of tags used as filter. IPs with these exact tags are listed.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// `zone`) The zone in which the IPs exist.
@@ -4385,6 +4416,11 @@ func (o GetIpsIpOutput) ProjectId() pulumi.StringOutput {
 // The reverse domain associated with this IP.
 func (o GetIpsIpOutput) Reverse() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsIp) string { return v.Reverse }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IP.
+func (o GetIpsIpOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIpsIp) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // List of tags used as filter. IPs with these exact tags are listed.
@@ -4678,7 +4714,9 @@ type GetLoadBalancersLb struct {
 	Id string `pulumi:"id"`
 	// List of underlying Instances.
 	Instances []GetLoadBalancersLbInstance `pulumi:"instances"`
-	// List of IPs attached to the Load Balancer.
+	// List of IPAM public IP IDs attached to the Load Balancer.
+	IpamIpIds []string `pulumi:"ipamIpIds"`
+	// List of flexible IPs attached to the Load Balancer.
 	Ips []GetLoadBalancersLbIp `pulumi:"ips"`
 	// The Load Balancer name to filter for. Load Balancers with a matching name are listed.
 	Name string `pulumi:"name"`
@@ -4690,6 +4728,8 @@ type GetLoadBalancersLb struct {
 	ProjectId string `pulumi:"projectId"`
 	// Number of routes the Load balancer has.
 	RouteCount int `pulumi:"routeCount"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer.
+	Srn string `pulumi:"srn"`
 	// Determines the minimal SSL version which needs to be supported on the client side.
 	SslCompatibilityLevel string `pulumi:"sslCompatibilityLevel"`
 	// The state of the Load Balancer Instance. Possible values are: `unknown`, `ready`, `pending`, `stopped`, `error`, `locked` and `migrating`.
@@ -4730,7 +4770,9 @@ type GetLoadBalancersLbArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// List of underlying Instances.
 	Instances GetLoadBalancersLbInstanceArrayInput `pulumi:"instances"`
-	// List of IPs attached to the Load Balancer.
+	// List of IPAM public IP IDs attached to the Load Balancer.
+	IpamIpIds pulumi.StringArrayInput `pulumi:"ipamIpIds"`
+	// List of flexible IPs attached to the Load Balancer.
 	Ips GetLoadBalancersLbIpArrayInput `pulumi:"ips"`
 	// The Load Balancer name to filter for. Load Balancers with a matching name are listed.
 	Name pulumi.StringInput `pulumi:"name"`
@@ -4742,6 +4784,8 @@ type GetLoadBalancersLbArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// Number of routes the Load balancer has.
 	RouteCount pulumi.IntInput `pulumi:"routeCount"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// Determines the minimal SSL version which needs to be supported on the client side.
 	SslCompatibilityLevel pulumi.StringInput `pulumi:"sslCompatibilityLevel"`
 	// The state of the Load Balancer Instance. Possible values are: `unknown`, `ready`, `pending`, `stopped`, `error`, `locked` and `migrating`.
@@ -4839,7 +4883,12 @@ func (o GetLoadBalancersLbOutput) Instances() GetLoadBalancersLbInstanceArrayOut
 	return o.ApplyT(func(v GetLoadBalancersLb) []GetLoadBalancersLbInstance { return v.Instances }).(GetLoadBalancersLbInstanceArrayOutput)
 }
 
-// List of IPs attached to the Load Balancer.
+// List of IPAM public IP IDs attached to the Load Balancer.
+func (o GetLoadBalancersLbOutput) IpamIpIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLoadBalancersLb) []string { return v.IpamIpIds }).(pulumi.StringArrayOutput)
+}
+
+// List of flexible IPs attached to the Load Balancer.
 func (o GetLoadBalancersLbOutput) Ips() GetLoadBalancersLbIpArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancersLb) []GetLoadBalancersLbIp { return v.Ips }).(GetLoadBalancersLbIpArrayOutput)
 }
@@ -4867,6 +4916,11 @@ func (o GetLoadBalancersLbOutput) ProjectId() pulumi.StringOutput {
 // Number of routes the Load balancer has.
 func (o GetLoadBalancersLbOutput) RouteCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancersLb) int { return v.RouteCount }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer.
+func (o GetLoadBalancersLbOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancersLb) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // Determines the minimal SSL version which needs to be supported on the client side.
@@ -5232,6 +5286,8 @@ type GetRoutesRoute struct {
 	MatchSni string `pulumi:"matchSni"`
 	// If true, all subdomains will match.
 	MatchSubdomains bool `pulumi:"matchSubdomains"`
+	// The Scaleway Resource Name (SRN) of the route.
+	Srn string `pulumi:"srn"`
 	// The date on which the route was last updated (RFC 3339 format).
 	UpdateAt string `pulumi:"updateAt"`
 }
@@ -5262,6 +5318,8 @@ type GetRoutesRouteArgs struct {
 	MatchSni pulumi.StringInput `pulumi:"matchSni"`
 	// If true, all subdomains will match.
 	MatchSubdomains pulumi.BoolInput `pulumi:"matchSubdomains"`
+	// The Scaleway Resource Name (SRN) of the route.
+	Srn pulumi.StringInput `pulumi:"srn"`
 	// The date on which the route was last updated (RFC 3339 format).
 	UpdateAt pulumi.StringInput `pulumi:"updateAt"`
 }
@@ -5350,6 +5408,11 @@ func (o GetRoutesRouteOutput) MatchSni() pulumi.StringOutput {
 // If true, all subdomains will match.
 func (o GetRoutesRouteOutput) MatchSubdomains() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRoutesRoute) bool { return v.MatchSubdomains }).(pulumi.BoolOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the route.
+func (o GetRoutesRouteOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRoutesRoute) string { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The date on which the route was last updated (RFC 3339 format).

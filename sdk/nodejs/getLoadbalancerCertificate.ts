@@ -97,6 +97,7 @@ export interface GetLoadbalancerCertificateResult {
     readonly name?: string;
     readonly notValidAfter: string;
     readonly notValidBefore: string;
+    readonly srn: string;
     readonly status: string;
     readonly subjectAlternativeNames: string[];
 }

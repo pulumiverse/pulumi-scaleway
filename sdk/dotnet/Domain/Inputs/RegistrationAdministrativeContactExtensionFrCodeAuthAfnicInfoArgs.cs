@@ -13,11 +13,21 @@ namespace Pulumiverse.Scaleway.Domain.Inputs
 
     public sealed class RegistrationAdministrativeContactExtensionFrCodeAuthAfnicInfoArgs : global::Pulumi.ResourceArgs
     {
+        [Input("codeAuthAfnic")]
+        private Input<string>? _codeAuthAfnic;
+
         /// <summary>
         /// AFNIC authorization code for the contact (specific to French domains).
         /// </summary>
-        [Input("codeAuthAfnic")]
-        public Input<string>? CodeAuthAfnic { get; set; }
+        public Input<string>? CodeAuthAfnic
+        {
+            get => _codeAuthAfnic;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _codeAuthAfnic = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public RegistrationAdministrativeContactExtensionFrCodeAuthAfnicInfoArgs()
         {

@@ -157,6 +157,12 @@ namespace Pulumiverse.Scaleway.Mongodb
         public Output<int> SnapshotScheduleRetentionDays { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// List of tags attached to the MongoDB® instance.
         /// </summary>
         [Output("tags")]
@@ -557,6 +563,12 @@ namespace Pulumiverse.Scaleway.Mongodb
         /// </summary>
         [Input("snapshotScheduleRetentionDays")]
         public Input<int>? SnapshotScheduleRetentionDays { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the MongoDB® instance.
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         [Input("tags")]
         private InputList<string>? _tags;

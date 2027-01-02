@@ -512,6 +512,8 @@ class DatabaseBackup(pulumi.CustomResource):
             __props__.__dict__["updated_at"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/databaseBackup:DatabaseBackup")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["downloadUrl"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(DatabaseBackup, __self__).__init__(
             'scaleway:databases/databaseBackup:DatabaseBackup',
             resource_name,

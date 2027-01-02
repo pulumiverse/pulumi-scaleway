@@ -207,6 +207,8 @@ export class DatabaseBackup extends pulumi.CustomResource {
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["downloadUrl"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(DatabaseBackup.__pulumiType, name, resourceInputs, opts);
     }
 }

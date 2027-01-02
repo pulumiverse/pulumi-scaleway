@@ -93,6 +93,8 @@ type Deployment struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// The size of the pool.
 	Size pulumi.IntOutput `pulumi:"size"`
+	// The Scaleway Resource Name (SRN) of the deployment
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The status of the deployment.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags associated with the deployment.
@@ -173,6 +175,8 @@ type deploymentState struct {
 	Region *string `pulumi:"region"`
 	// The size of the pool.
 	Size *int `pulumi:"size"`
+	// The Scaleway Resource Name (SRN) of the deployment
+	Srn *string `pulumi:"srn"`
 	// The status of the deployment.
 	Status *string `pulumi:"status"`
 	// The tags associated with the deployment.
@@ -212,6 +216,8 @@ type DeploymentState struct {
 	Region pulumi.StringPtrInput
 	// The size of the pool.
 	Size pulumi.IntPtrInput
+	// The Scaleway Resource Name (SRN) of the deployment
+	Srn pulumi.StringPtrInput
 	// The status of the deployment.
 	Status pulumi.StringPtrInput
 	// The tags associated with the deployment.
@@ -449,6 +455,11 @@ func (o DeploymentOutput) Region() pulumi.StringOutput {
 // The size of the pool.
 func (o DeploymentOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v *Deployment) pulumi.IntOutput { return v.Size }).(pulumi.IntOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the deployment
+func (o DeploymentOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Deployment) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The status of the deployment.

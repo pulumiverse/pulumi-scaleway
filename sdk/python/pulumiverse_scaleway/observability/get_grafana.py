@@ -26,7 +26,10 @@ class GetGrafanaResult:
     """
     A collection of values returned by getGrafana.
     """
-    def __init__(__self__, grafana_url=None, id=None, project_id=None, srn=None):
+    def __init__(__self__, grafana_org_id=None, grafana_url=None, id=None, project_id=None, srn=None):
+        if grafana_org_id and not isinstance(grafana_org_id, int):
+            raise TypeError("Expected argument 'grafana_org_id' to be a int")
+        pulumi.set(__self__, "grafana_org_id", grafana_org_id)
         if grafana_url and not isinstance(grafana_url, str):
             raise TypeError("Expected argument 'grafana_url' to be a str")
         pulumi.set(__self__, "grafana_url", grafana_url)
@@ -39,6 +42,14 @@ class GetGrafanaResult:
         if srn and not isinstance(srn, str):
             raise TypeError("Expected argument 'srn' to be a str")
         pulumi.set(__self__, "srn", srn)
+
+    @_builtins.property
+    @pulumi.getter(name="grafanaOrgId")
+    def grafana_org_id(self) -> _builtins.int:
+        """
+        The ID of the Grafana organization of the project.
+        """
+        return pulumi.get(self, "grafana_org_id")
 
     @_builtins.property
     @pulumi.getter(name="grafanaUrl")
@@ -76,6 +87,7 @@ class AwaitableGetGrafanaResult(GetGrafanaResult):
         if False:
             yield self
         return GetGrafanaResult(
+            grafana_org_id=self.grafana_org_id,
             grafana_url=self.grafana_url,
             id=self.id,
             project_id=self.project_id,
@@ -164,6 +176,7 @@ def get_grafana(project_id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('scaleway:observability/getGrafana:getGrafana', __args__, opts=opts, typ=GetGrafanaResult).value
 
     return AwaitableGetGrafanaResult(
+        grafana_org_id=pulumi.get(__ret__, 'grafana_org_id'),
         grafana_url=pulumi.get(__ret__, 'grafana_url'),
         id=pulumi.get(__ret__, 'id'),
         project_id=pulumi.get(__ret__, 'project_id'),
@@ -249,6 +262,7 @@ def get_grafana_output(project_id: pulumi.Input[Optional[Optional[_builtins.str]
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('scaleway:observability/getGrafana:getGrafana', __args__, opts=opts, typ=GetGrafanaResult)
     return __ret__.apply(lambda __response__: GetGrafanaResult(
+        grafana_org_id=pulumi.get(__response__, 'grafana_org_id'),
         grafana_url=pulumi.get(__response__, 'grafana_url'),
         id=pulumi.get(__response__, 'id'),
         project_id=pulumi.get(__response__, 'project_id'),

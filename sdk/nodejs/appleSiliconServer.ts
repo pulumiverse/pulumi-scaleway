@@ -280,7 +280,7 @@ export class AppleSiliconServer extends pulumi.CustomResource {
             resourceInputs["vpcStatus"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["password"] };
+        const secretOpts = { additionalSecretOutputs: ["password", "vncUrl"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(AppleSiliconServer.__pulumiType, name, resourceInputs, opts);
     }

@@ -195,6 +195,7 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         public readonly string IpAddress;
         public readonly string IpId;
         public readonly ImmutableArray<string> IpIds;
+        public readonly ImmutableArray<string> IpamIpIds;
         public readonly string Ipv6Address;
         public readonly string? LbId;
         public readonly string? Name;
@@ -204,6 +205,10 @@ namespace Pulumiverse.Scaleway.Loadbalancers
         public readonly string? ProjectId;
         public readonly string Region;
         public readonly bool? ReleaseIp;
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the Load Balancer.
+        /// </summary>
+        public readonly string Srn;
         public readonly string SslCompatibilityLevel;
         /// <summary>
         /// The tags associated with the Load Balancer.
@@ -236,6 +241,8 @@ namespace Pulumiverse.Scaleway.Loadbalancers
 
             ImmutableArray<string> ipIds,
 
+            ImmutableArray<string> ipamIpIds,
+
             string ipv6Address,
 
             string? lbId,
@@ -254,6 +261,8 @@ namespace Pulumiverse.Scaleway.Loadbalancers
 
             bool? releaseIp,
 
+            string srn,
+
             string sslCompatibilityLevel,
 
             ImmutableArray<string> tags,
@@ -270,6 +279,7 @@ namespace Pulumiverse.Scaleway.Loadbalancers
             IpAddress = ipAddress;
             IpId = ipId;
             IpIds = ipIds;
+            IpamIpIds = ipamIpIds;
             Ipv6Address = ipv6Address;
             LbId = lbId;
             Name = name;
@@ -279,6 +289,7 @@ namespace Pulumiverse.Scaleway.Loadbalancers
             ProjectId = projectId;
             Region = region;
             ReleaseIp = releaseIp;
+            Srn = srn;
             SslCompatibilityLevel = sslCompatibilityLevel;
             Tags = tags;
             Type = type;

@@ -93,6 +93,8 @@ type Ip struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// The reverse domain associated with this IP.
 	Reverse pulumi.StringOutput `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The tags associated with this IP.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// `zone`) The zone in which the IP should be reserved.
@@ -149,6 +151,8 @@ type ipState struct {
 	Region *string `pulumi:"region"`
 	// The reverse domain associated with this IP.
 	Reverse *string `pulumi:"reverse"`
+	// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+	Srn *string `pulumi:"srn"`
 	// The tags associated with this IP.
 	Tags []string `pulumi:"tags"`
 	// `zone`) The zone in which the IP should be reserved.
@@ -170,6 +174,8 @@ type IpState struct {
 	Region pulumi.StringPtrInput
 	// The reverse domain associated with this IP.
 	Reverse pulumi.StringPtrInput
+	// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+	Srn pulumi.StringPtrInput
 	// The tags associated with this IP.
 	Tags pulumi.StringArrayInput
 	// `zone`) The zone in which the IP should be reserved.
@@ -333,6 +339,11 @@ func (o IpOutput) Region() pulumi.StringOutput {
 // The reverse domain associated with this IP.
 func (o IpOutput) Reverse() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ip) pulumi.StringOutput { return v.Reverse }).(pulumi.StringOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the Load Balancer IP.
+func (o IpOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Ip) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The tags associated with this IP.

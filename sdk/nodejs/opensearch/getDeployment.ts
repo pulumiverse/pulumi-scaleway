@@ -80,6 +80,7 @@ export interface GetDeploymentResult {
     readonly projectId?: string;
     readonly publicDashboardUrl: string;
     readonly region?: string;
+    readonly srn: string;
     readonly status: string;
     readonly tags: string[];
     readonly updatedAt: string;

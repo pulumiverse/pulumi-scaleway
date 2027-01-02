@@ -208,6 +208,12 @@ namespace Pulumiverse.Scaleway.Instance
         public Output<ImmutableArray<Outputs.SecurityGroupOutboundRule>> OutboundRules { get; private set; } = null!;
 
         /// <summary>
+        /// A boolean to specify whether the default security group for the project.
+        /// </summary>
+        [Output("projectDefault")]
+        public Output<bool?> ProjectDefault { get; private set; } = null!;
+
+        /// <summary>
         /// `ProjectId`) The ID of the project the security group is associated with.
         /// </summary>
         [Output("projectId")]
@@ -350,6 +356,12 @@ namespace Pulumiverse.Scaleway.Instance
         }
 
         /// <summary>
+        /// A boolean to specify whether the default security group for the project.
+        /// </summary>
+        [Input("projectDefault")]
+        public Input<bool>? ProjectDefault { get; set; }
+
+        /// <summary>
         /// `ProjectId`) The ID of the project the security group is associated with.
         /// </summary>
         [Input("projectId")]
@@ -453,6 +465,12 @@ namespace Pulumiverse.Scaleway.Instance
             get => _outboundRules ?? (_outboundRules = new InputList<Inputs.SecurityGroupOutboundRuleGetArgs>());
             set => _outboundRules = value;
         }
+
+        /// <summary>
+        /// A boolean to specify whether the default security group for the project.
+        /// </summary>
+        [Input("projectDefault")]
+        public Input<bool>? ProjectDefault { get; set; }
 
         /// <summary>
         /// `ProjectId`) The ID of the project the security group is associated with.

@@ -407,6 +407,10 @@ namespace Pulumiverse.Scaleway.Observability
     public sealed class GetGrafanaResult
     {
         /// <summary>
+        /// The ID of the Grafana organization of the project.
+        /// </summary>
+        public readonly int GrafanaOrgId;
+        /// <summary>
         /// The URL to access the Grafana dashboard. Use your Scaleway IAM credentials to authenticate.
         /// </summary>
         public readonly string GrafanaUrl;
@@ -422,6 +426,8 @@ namespace Pulumiverse.Scaleway.Observability
 
         [OutputConstructor]
         private GetGrafanaResult(
+            int grafanaOrgId,
+
             string grafanaUrl,
 
             string id,
@@ -430,6 +436,7 @@ namespace Pulumiverse.Scaleway.Observability
 
             string srn)
         {
+            GrafanaOrgId = grafanaOrgId;
             GrafanaUrl = grafanaUrl;
             Id = id;
             ProjectId = projectId;

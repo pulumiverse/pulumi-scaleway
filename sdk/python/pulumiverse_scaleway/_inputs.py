@@ -6208,9 +6208,6 @@ class InstanceServerRootVolumeArgsDict(TypedDict):
     sbs_iops: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Choose IOPS of your sbs volume, has to be used with `sbs_volume` for root volume type.
-
-    > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
-    It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
     """
     size_in_gb: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -6218,6 +6215,14 @@ class InstanceServerRootVolumeArgsDict(TypedDict):
     To find the right size use [this endpoint](https://www.scaleway.com/en/developers/api/instance/#path-instances-list-all-instances) and
     check the `volumes_constraint.{min|max}_size` (in bytes) for your `commercial_type`.
     Depending on `volume_type`, updates to this field may recreate a new resource.
+    """
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+    Do not set it when `volume_id` refers to a volume whose tags are managed by another resource.
+
+    > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
+    It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
     """
     volume_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6236,6 +6241,7 @@ class InstanceServerRootVolumeArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  sbs_iops: pulumi.Input[Optional[_builtins.int]] = None,
                  size_in_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -6243,13 +6249,15 @@ class InstanceServerRootVolumeArgs:
         :param pulumi.Input[_builtins.bool] delete_on_termination: Forces deletion of the root volume on instance termination.
         :param pulumi.Input[_builtins.str] name: Name of the root volume.
         :param pulumi.Input[_builtins.int] sbs_iops: Choose IOPS of your sbs volume, has to be used with `sbs_volume` for root volume type.
-               
-               > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
-               It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
         :param pulumi.Input[_builtins.int] size_in_gb: Size of the root volume in gigabytes.
                To find the right size use [this endpoint](https://www.scaleway.com/en/developers/api/instance/#path-instances-list-all-instances) and
                check the `volumes_constraint.{min|max}_size` (in bytes) for your `commercial_type`.
                Depending on `volume_type`, updates to this field may recreate a new resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+               Do not set it when `volume_id` refers to a volume whose tags are managed by another resource.
+               
+               > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
+               It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
         :param pulumi.Input[_builtins.str] volume_id: The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
         :param pulumi.Input[_builtins.str] volume_type: Volume type of root volume, can be `l_ssd` or `sbs_volume`, default value depends on server type
         """
@@ -6263,6 +6271,8 @@ class InstanceServerRootVolumeArgs:
             pulumi.set(__self__, "sbs_iops", sbs_iops)
         if size_in_gb is not None:
             pulumi.set(__self__, "size_in_gb", size_in_gb)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
         if volume_id is not None:
             pulumi.set(__self__, "volume_id", volume_id)
         if volume_type is not None:
@@ -6309,9 +6319,6 @@ class InstanceServerRootVolumeArgs:
     def sbs_iops(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Choose IOPS of your sbs volume, has to be used with `sbs_volume` for root volume type.
-
-        > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
-        It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
         """
         return pulumi.get(self, "sbs_iops")
 
@@ -6333,6 +6340,22 @@ class InstanceServerRootVolumeArgs:
     @size_in_gb.setter
     def size_in_gb(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "size_in_gb", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+        Do not set it when `volume_id` refers to a volume whose tags are managed by another resource.
+
+        > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`l_ssd`). Changes to this field will recreate the server.
+        It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="volumeId")
@@ -7083,6 +7106,10 @@ class IpamIpSourceArgsDict(TypedDict):
     """
     The Private Network of the IP (if the IP is a private IP).
     """
+    regional: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Set to `true` to book a public regional IP.
+    """
     subnet_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Private Network subnet of the IP (if the IP is a private IP).
@@ -7096,15 +7123,19 @@ class IpamIpSourceArgsDict(TypedDict):
 class IpamIpSourceArgs:
     def __init__(__self__, *,
                  private_network_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 regional: pulumi.Input[Optional[_builtins.bool]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zonal: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] private_network_id: The Private Network of the IP (if the IP is a private IP).
+        :param pulumi.Input[_builtins.bool] regional: Set to `true` to book a public regional IP.
         :param pulumi.Input[_builtins.str] subnet_id: The Private Network subnet of the IP (if the IP is a private IP).
         :param pulumi.Input[_builtins.str] zonal: The zone of the IP (if the IP is public and zoned, rather than private and/or regional)
         """
         if private_network_id is not None:
             pulumi.set(__self__, "private_network_id", private_network_id)
+        if regional is not None:
+            pulumi.set(__self__, "regional", regional)
         if subnet_id is not None:
             pulumi.set(__self__, "subnet_id", subnet_id)
         if zonal is not None:
@@ -7121,6 +7152,18 @@ class IpamIpSourceArgs:
     @private_network_id.setter
     def private_network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_network_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regional(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Set to `true` to book a public regional IP.
+        """
+        return pulumi.get(self, "regional")
+
+    @regional.setter
+    def regional(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regional", value)
 
     @_builtins.property
     @pulumi.getter(name="subnetId")
@@ -7197,7 +7240,7 @@ class JobDefinitionCronArgs:
 class JobDefinitionRetryPolicyArgsDict(TypedDict):
     max_retries: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The maximum number of retries upon job failure.
+    The maximum number of retries upon job failure (up to 5).
     """
 
 @pulumi.input_type
@@ -7205,7 +7248,7 @@ class JobDefinitionRetryPolicyArgs:
     def __init__(__self__, *,
                  max_retries: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] max_retries: The maximum number of retries upon job failure.
+        :param pulumi.Input[_builtins.int] max_retries: The maximum number of retries upon job failure (up to 5).
         """
         if max_retries is not None:
             pulumi.set(__self__, "max_retries", max_retries)
@@ -7214,7 +7257,7 @@ class JobDefinitionRetryPolicyArgs:
     @pulumi.getter(name="maxRetries")
     def max_retries(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of retries upon job failure.
+        The maximum number of retries upon job failure (up to 5).
         """
         return pulumi.get(self, "max_retries")
 
@@ -7239,6 +7282,8 @@ class JobDefinitionSecretReferenceArgsDict(TypedDict):
     secret_reference_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The secret reference UUID that is automatically generated by the provider.
+
+    > **Note:** With `retry_policy` configured, a failed job run is automatically re-executed when it exits with a non-zero exit code and the maximum number of retry attempts has not been reached. A run being retried transitions directly from `running` to `retrying`, and only reaches `failed` once all retry attempts are exhausted (or `succeeded` if a retry succeeds); it does not pass through `failed` between attempts.
     """
     secret_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7258,6 +7303,8 @@ class JobDefinitionSecretReferenceArgs:
         :param pulumi.Input[_builtins.str] environment: An environment variable containing the secret value. Must be specified if `file` is not specified.
         :param pulumi.Input[_builtins.str] file: The absolute file path where the secret will be mounted. Must be specified if `environment` is not specified.
         :param pulumi.Input[_builtins.str] secret_reference_id: The secret reference UUID that is automatically generated by the provider.
+               
+               > **Note:** With `retry_policy` configured, a failed job run is automatically re-executed when it exits with a non-zero exit code and the maximum number of retry attempts has not been reached. A run being retried transitions directly from `running` to `retrying`, and only reaches `failed` once all retry attempts are exhausted (or `succeeded` if a retry succeeds); it does not pass through `failed` between attempts.
         :param pulumi.Input[_builtins.str] secret_version: The secret version.
         """
         pulumi.set(__self__, "secret_id", secret_id)
@@ -7311,6 +7358,8 @@ class JobDefinitionSecretReferenceArgs:
     def secret_reference_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The secret reference UUID that is automatically generated by the provider.
+
+        > **Note:** With `retry_policy` configured, a failed job run is automatically re-executed when it exits with a non-zero exit code and the maximum number of retry attempts has not been reached. A run being retried transitions directly from `running` to `retrying`, and only reaches `failed` once all retry attempts are exhausted (or `succeeded` if a retry succeeds); it does not pass through `failed` between attempts.
         """
         return pulumi.get(self, "secret_reference_id")
 

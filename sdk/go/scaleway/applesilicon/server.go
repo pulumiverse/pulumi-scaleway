@@ -217,6 +217,7 @@ func NewServer(ctx *pulumi.Context,
 	opts = append(opts, aliases)
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"password",
+		"vncUrl",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)

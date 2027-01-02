@@ -557,6 +557,7 @@ class _BackendState:
                  redispatch_attempt_count: pulumi.Input[Optional[_builtins.int]] = None,
                  send_proxy_v2: pulumi.Input[Optional[_builtins.bool]] = None,
                  server_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 srn: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
                  sticky_sessions: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_sessions_cookie_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -594,6 +595,7 @@ class _BackendState:
         :param pulumi.Input[_builtins.int] redispatch_attempt_count: Whether to use another backend server on each attempt
         :param pulumi.Input[_builtins.bool] send_proxy_v2: Enables PROXY protocol version 2
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ips: Backend server IP addresses list (IPv4 or IPv6)
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer backend.
         :param pulumi.Input[_builtins.bool] ssl_bridging: Enables SSL between load balancer and backend servers
         :param pulumi.Input[_builtins.str] sticky_sessions: The type of sticky sessions
         :param pulumi.Input[_builtins.str] sticky_sessions_cookie_name: Cookie name for sticky sessions
@@ -653,6 +655,8 @@ class _BackendState:
             pulumi.set(__self__, "send_proxy_v2", send_proxy_v2)
         if server_ips is not None:
             pulumi.set(__self__, "server_ips", server_ips)
+        if srn is not None:
+            pulumi.set(__self__, "srn", srn)
         if ssl_bridging is not None:
             pulumi.set(__self__, "ssl_bridging", ssl_bridging)
         if sticky_sessions is not None:
@@ -959,6 +963,18 @@ class _BackendState:
     @server_ips.setter
     def server_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "server_ips", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer backend.
+        """
+        return pulumi.get(self, "srn")
+
+    @srn.setter
+    def srn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "srn", value)
 
     @_builtins.property
     @pulumi.getter(name="sslBridging")
@@ -1308,6 +1324,7 @@ class Backend(pulumi.CustomResource):
             __props__.__dict__["timeout_queue"] = timeout_queue
             __props__.__dict__["timeout_server"] = timeout_server
             __props__.__dict__["timeout_tunnel"] = timeout_tunnel
+            __props__.__dict__["srn"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="scaleway:index/loadbalancerBackend:LoadbalancerBackend")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(Backend, __self__).__init__(
@@ -1344,6 +1361,7 @@ class Backend(pulumi.CustomResource):
             redispatch_attempt_count: pulumi.Input[Optional[_builtins.int]] = None,
             send_proxy_v2: pulumi.Input[Optional[_builtins.bool]] = None,
             server_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
             sticky_sessions: pulumi.Input[Optional[_builtins.str]] = None,
             sticky_sessions_cookie_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1385,6 +1403,7 @@ class Backend(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] redispatch_attempt_count: Whether to use another backend server on each attempt
         :param pulumi.Input[_builtins.bool] send_proxy_v2: Enables PROXY protocol version 2
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ips: Backend server IP addresses list (IPv4 or IPv6)
+        :param pulumi.Input[_builtins.str] srn: The Scaleway Resource Name (SRN) of the Load Balancer backend.
         :param pulumi.Input[_builtins.bool] ssl_bridging: Enables SSL between load balancer and backend servers
         :param pulumi.Input[_builtins.str] sticky_sessions: The type of sticky sessions
         :param pulumi.Input[_builtins.str] sticky_sessions_cookie_name: Cookie name for sticky sessions
@@ -1421,6 +1440,7 @@ class Backend(pulumi.CustomResource):
         __props__.__dict__["redispatch_attempt_count"] = redispatch_attempt_count
         __props__.__dict__["send_proxy_v2"] = send_proxy_v2
         __props__.__dict__["server_ips"] = server_ips
+        __props__.__dict__["srn"] = srn
         __props__.__dict__["ssl_bridging"] = ssl_bridging
         __props__.__dict__["sticky_sessions"] = sticky_sessions
         __props__.__dict__["sticky_sessions_cookie_name"] = sticky_sessions_cookie_name
@@ -1457,6 +1477,7 @@ class Backend(pulumi.CustomResource):
             redispatch_attempt_count: pulumi.Input[Optional[_builtins.int]] = None,
             send_proxy_v2: pulumi.Input[Optional[_builtins.bool]] = None,
             server_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            srn: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
             sticky_sessions: pulumi.Input[Optional[_builtins.str]] = None,
             sticky_sessions_cookie_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1489,6 +1510,7 @@ class Backend(pulumi.CustomResource):
         __props__["redispatchAttemptCount"] = redispatch_attempt_count
         __props__["sendProxyV2"] = send_proxy_v2
         __props__["serverIps"] = server_ips
+        __props__["srn"] = srn
         __props__["sslBridging"] = ssl_bridging
         __props__["stickySessions"] = sticky_sessions
         __props__["stickySessionsCookieName"] = sticky_sessions_cookie_name
@@ -1693,6 +1715,14 @@ class Backend(pulumi.CustomResource):
         Backend server IP addresses list (IPv4 or IPv6)
         """
         return pulumi.get(self, "server_ips")
+
+    @_builtins.property
+    @pulumi.getter
+    def srn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Scaleway Resource Name (SRN) of the Load Balancer backend.
+        """
+        return pulumi.get(self, "srn")
 
     @_builtins.property
     @pulumi.getter(name="sslBridging")

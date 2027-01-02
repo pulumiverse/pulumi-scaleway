@@ -15,7 +15,7 @@ namespace Pulumiverse.Scaleway.Outputs
     public sealed class JobDefinitionRetryPolicy
     {
         /// <summary>
-        /// The maximum number of retries upon job failure.
+        /// The maximum number of retries upon job failure (up to 5).
         /// </summary>
         public readonly int? MaxRetries;
 

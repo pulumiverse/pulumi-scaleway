@@ -279,6 +279,112 @@ func (o ImageRootVolumeArrayOutput) Index(i pulumi.IntInput) ImageRootVolumeOutp
 	}).(ImageRootVolumeOutput)
 }
 
+type PrivateNetworkInterfacePrivateIp struct {
+	// The private IP address.
+	Address *string `pulumi:"address"`
+	// The ID of the IP address resource.
+	Id *string `pulumi:"id"`
+}
+
+// PrivateNetworkInterfacePrivateIpInput is an input type that accepts PrivateNetworkInterfacePrivateIpArgs and PrivateNetworkInterfacePrivateIpOutput values.
+// You can construct a concrete instance of `PrivateNetworkInterfacePrivateIpInput` via:
+//
+//	PrivateNetworkInterfacePrivateIpArgs{...}
+type PrivateNetworkInterfacePrivateIpInput interface {
+	pulumi.Input
+
+	ToPrivateNetworkInterfacePrivateIpOutput() PrivateNetworkInterfacePrivateIpOutput
+	ToPrivateNetworkInterfacePrivateIpOutputWithContext(context.Context) PrivateNetworkInterfacePrivateIpOutput
+}
+
+type PrivateNetworkInterfacePrivateIpArgs struct {
+	// The private IP address.
+	Address pulumi.StringPtrInput `pulumi:"address"`
+	// The ID of the IP address resource.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+}
+
+func (PrivateNetworkInterfacePrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PrivateNetworkInterfacePrivateIp)(nil)).Elem()
+}
+
+func (i PrivateNetworkInterfacePrivateIpArgs) ToPrivateNetworkInterfacePrivateIpOutput() PrivateNetworkInterfacePrivateIpOutput {
+	return i.ToPrivateNetworkInterfacePrivateIpOutputWithContext(context.Background())
+}
+
+func (i PrivateNetworkInterfacePrivateIpArgs) ToPrivateNetworkInterfacePrivateIpOutputWithContext(ctx context.Context) PrivateNetworkInterfacePrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrivateNetworkInterfacePrivateIpOutput)
+}
+
+// PrivateNetworkInterfacePrivateIpArrayInput is an input type that accepts PrivateNetworkInterfacePrivateIpArray and PrivateNetworkInterfacePrivateIpArrayOutput values.
+// You can construct a concrete instance of `PrivateNetworkInterfacePrivateIpArrayInput` via:
+//
+//	PrivateNetworkInterfacePrivateIpArray{ PrivateNetworkInterfacePrivateIpArgs{...} }
+type PrivateNetworkInterfacePrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToPrivateNetworkInterfacePrivateIpArrayOutput() PrivateNetworkInterfacePrivateIpArrayOutput
+	ToPrivateNetworkInterfacePrivateIpArrayOutputWithContext(context.Context) PrivateNetworkInterfacePrivateIpArrayOutput
+}
+
+type PrivateNetworkInterfacePrivateIpArray []PrivateNetworkInterfacePrivateIpInput
+
+func (PrivateNetworkInterfacePrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PrivateNetworkInterfacePrivateIp)(nil)).Elem()
+}
+
+func (i PrivateNetworkInterfacePrivateIpArray) ToPrivateNetworkInterfacePrivateIpArrayOutput() PrivateNetworkInterfacePrivateIpArrayOutput {
+	return i.ToPrivateNetworkInterfacePrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i PrivateNetworkInterfacePrivateIpArray) ToPrivateNetworkInterfacePrivateIpArrayOutputWithContext(ctx context.Context) PrivateNetworkInterfacePrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrivateNetworkInterfacePrivateIpArrayOutput)
+}
+
+type PrivateNetworkInterfacePrivateIpOutput struct{ *pulumi.OutputState }
+
+func (PrivateNetworkInterfacePrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PrivateNetworkInterfacePrivateIp)(nil)).Elem()
+}
+
+func (o PrivateNetworkInterfacePrivateIpOutput) ToPrivateNetworkInterfacePrivateIpOutput() PrivateNetworkInterfacePrivateIpOutput {
+	return o
+}
+
+func (o PrivateNetworkInterfacePrivateIpOutput) ToPrivateNetworkInterfacePrivateIpOutputWithContext(ctx context.Context) PrivateNetworkInterfacePrivateIpOutput {
+	return o
+}
+
+// The private IP address.
+func (o PrivateNetworkInterfacePrivateIpOutput) Address() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PrivateNetworkInterfacePrivateIp) *string { return v.Address }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the IP address resource.
+func (o PrivateNetworkInterfacePrivateIpOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PrivateNetworkInterfacePrivateIp) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+type PrivateNetworkInterfacePrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (PrivateNetworkInterfacePrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PrivateNetworkInterfacePrivateIp)(nil)).Elem()
+}
+
+func (o PrivateNetworkInterfacePrivateIpArrayOutput) ToPrivateNetworkInterfacePrivateIpArrayOutput() PrivateNetworkInterfacePrivateIpArrayOutput {
+	return o
+}
+
+func (o PrivateNetworkInterfacePrivateIpArrayOutput) ToPrivateNetworkInterfacePrivateIpArrayOutputWithContext(ctx context.Context) PrivateNetworkInterfacePrivateIpArrayOutput {
+	return o
+}
+
+func (o PrivateNetworkInterfacePrivateIpArrayOutput) Index(i pulumi.IntInput) PrivateNetworkInterfacePrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PrivateNetworkInterfacePrivateIp {
+		return vs[0].([]PrivateNetworkInterfacePrivateIp)[vs[1].(int)]
+	}).(PrivateNetworkInterfacePrivateIpOutput)
+}
+
 type PrivateNicPrivateIp struct {
 	// The private IP address.
 	Address *string `pulumi:"address"`
@@ -1529,15 +1635,18 @@ type ServerRootVolume struct {
 	// Name of the root volume.
 	Name *string `pulumi:"name"`
 	// Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-	//
-	// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-	// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
 	SbsIops *int `pulumi:"sbsIops"`
 	// Size of the root volume in gigabytes.
 	// To find the right size use [this endpoint](https://www.scaleway.com/en/developers/api/instance/#path-instances-list-all-instances) and
 	// check the `volumes_constraint.{min|max}_size` (in bytes) for your `commercialType`.
 	// Depending on `volumeType`, updates to this field may recreate a new resource.
 	SizeInGb *int `pulumi:"sizeInGb"`
+	// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+	// Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+	//
+	// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+	// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+	Tags []string `pulumi:"tags"`
 	// The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
 	VolumeId *string `pulumi:"volumeId"`
 	// Volume type of root volume, can be `lSsd` or `sbsVolume`, default value depends on server type
@@ -1563,15 +1672,18 @@ type ServerRootVolumeArgs struct {
 	// Name of the root volume.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-	//
-	// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-	// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
 	SbsIops pulumi.IntPtrInput `pulumi:"sbsIops"`
 	// Size of the root volume in gigabytes.
 	// To find the right size use [this endpoint](https://www.scaleway.com/en/developers/api/instance/#path-instances-list-all-instances) and
 	// check the `volumes_constraint.{min|max}_size` (in bytes) for your `commercialType`.
 	// Depending on `volumeType`, updates to this field may recreate a new resource.
 	SizeInGb pulumi.IntPtrInput `pulumi:"sizeInGb"`
+	// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+	// Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+	//
+	// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+	// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
 	VolumeId pulumi.StringPtrInput `pulumi:"volumeId"`
 	// Volume type of root volume, can be `lSsd` or `sbsVolume`, default value depends on server type
@@ -1671,9 +1783,6 @@ func (o ServerRootVolumeOutput) Name() pulumi.StringPtrOutput {
 }
 
 // Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-//
-// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
 func (o ServerRootVolumeOutput) SbsIops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerRootVolume) *int { return v.SbsIops }).(pulumi.IntPtrOutput)
 }
@@ -1684,6 +1793,15 @@ func (o ServerRootVolumeOutput) SbsIops() pulumi.IntPtrOutput {
 // Depending on `volumeType`, updates to this field may recreate a new resource.
 func (o ServerRootVolumeOutput) SizeInGb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerRootVolume) *int { return v.SizeInGb }).(pulumi.IntPtrOutput)
+}
+
+// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+// Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+//
+// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+func (o ServerRootVolumeOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ServerRootVolume) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
 // The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
@@ -1751,9 +1869,6 @@ func (o ServerRootVolumePtrOutput) Name() pulumi.StringPtrOutput {
 }
 
 // Choose IOPS of your sbs volume, has to be used with `sbsVolume` for root volume type.
-//
-// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
-// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
 func (o ServerRootVolumePtrOutput) SbsIops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServerRootVolume) *int {
 		if v == nil {
@@ -1774,6 +1889,20 @@ func (o ServerRootVolumePtrOutput) SizeInGb() pulumi.IntPtrOutput {
 		}
 		return v.SizeInGb
 	}).(pulumi.IntPtrOutput)
+}
+
+// The tags associated with the root volume. Set an empty list to remove them; removing this argument keeps the current tags of the volume.
+// Do not set it when `volumeId` refers to a volume whose tags are managed by another resource.
+//
+// > **Important:** It is not possible to change `root_volume.size_in_gb` for local volumes (`lSsd`). Changes to this field will recreate the server.
+// It is possible to increase `root_volume.size_in_gb` for SBS volumes, but they cannot be resized down without recreating the server.
+func (o ServerRootVolumePtrOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ServerRootVolume) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringArrayOutput)
 }
 
 // The volume ID of the root volume of the server, allows you to create server with an existing volume. If empty, will be computed to a created volume ID.
@@ -3036,6 +3165,8 @@ type GetServerRootVolume struct {
 	SbsIops int `pulumi:"sbsIops"`
 	// Size of the root volume in gigabytes.
 	SizeInGb int `pulumi:"sizeInGb"`
+	// The tags associated with the root volume.
+	Tags []string `pulumi:"tags"`
 	// The volume ID of the root volume of the server.
 	VolumeId string `pulumi:"volumeId"`
 	// Volume type of the root volume
@@ -3064,6 +3195,8 @@ type GetServerRootVolumeArgs struct {
 	SbsIops pulumi.IntInput `pulumi:"sbsIops"`
 	// Size of the root volume in gigabytes.
 	SizeInGb pulumi.IntInput `pulumi:"sizeInGb"`
+	// The tags associated with the root volume.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// The volume ID of the root volume of the server.
 	VolumeId pulumi.StringInput `pulumi:"volumeId"`
 	// Volume type of the root volume
@@ -3144,6 +3277,11 @@ func (o GetServerRootVolumeOutput) SbsIops() pulumi.IntOutput {
 // Size of the root volume in gigabytes.
 func (o GetServerRootVolumeOutput) SizeInGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerRootVolume) int { return v.SizeInGb }).(pulumi.IntOutput)
+}
+
+// The tags associated with the root volume.
+func (o GetServerRootVolumeOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetServerRootVolume) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
 // The volume ID of the root volume of the server.
@@ -4163,6 +4301,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ImageAdditionalVolumeArrayInput)(nil)).Elem(), ImageAdditionalVolumeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ImageRootVolumeInput)(nil)).Elem(), ImageRootVolumeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ImageRootVolumeArrayInput)(nil)).Elem(), ImageRootVolumeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PrivateNetworkInterfacePrivateIpInput)(nil)).Elem(), PrivateNetworkInterfacePrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PrivateNetworkInterfacePrivateIpArrayInput)(nil)).Elem(), PrivateNetworkInterfacePrivateIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateNicPrivateIpInput)(nil)).Elem(), PrivateNicPrivateIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateNicPrivateIpArrayInput)(nil)).Elem(), PrivateNicPrivateIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityGroupInboundRuleInput)(nil)).Elem(), SecurityGroupInboundRuleArgs{})
@@ -4221,6 +4361,8 @@ func init() {
 	pulumi.RegisterOutputType(ImageAdditionalVolumeArrayOutput{})
 	pulumi.RegisterOutputType(ImageRootVolumeOutput{})
 	pulumi.RegisterOutputType(ImageRootVolumeArrayOutput{})
+	pulumi.RegisterOutputType(PrivateNetworkInterfacePrivateIpOutput{})
+	pulumi.RegisterOutputType(PrivateNetworkInterfacePrivateIpArrayOutput{})
 	pulumi.RegisterOutputType(PrivateNicPrivateIpOutput{})
 	pulumi.RegisterOutputType(PrivateNicPrivateIpArrayOutput{})
 	pulumi.RegisterOutputType(SecurityGroupInboundRuleOutput{})

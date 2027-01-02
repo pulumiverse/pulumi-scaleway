@@ -185,6 +185,10 @@ export class InstanceSecurityGroup extends pulumi.CustomResource {
      */
     declare public readonly outboundRules: pulumi.Output<outputs.InstanceSecurityGroupOutboundRule[] | undefined>;
     /**
+     * A boolean to specify whether the default security group for the project.
+     */
+    declare public readonly projectDefault: pulumi.Output<boolean | undefined>;
+    /**
      * `projectId`) The ID of the project the security group is associated with.
      */
     declare public readonly projectId: pulumi.Output<string>;
@@ -230,6 +234,7 @@ export class InstanceSecurityGroup extends pulumi.CustomResource {
             resourceInputs["organizationId"] = state?.organizationId;
             resourceInputs["outboundDefaultPolicy"] = state?.outboundDefaultPolicy;
             resourceInputs["outboundRules"] = state?.outboundRules;
+            resourceInputs["projectDefault"] = state?.projectDefault;
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["srn"] = state?.srn;
             resourceInputs["stateful"] = state?.stateful;
@@ -245,6 +250,7 @@ export class InstanceSecurityGroup extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["outboundDefaultPolicy"] = args?.outboundDefaultPolicy;
             resourceInputs["outboundRules"] = args?.outboundRules;
+            resourceInputs["projectDefault"] = args?.projectDefault;
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["stateful"] = args?.stateful;
             resourceInputs["tags"] = args?.tags;
@@ -298,6 +304,10 @@ export interface InstanceSecurityGroupState {
      * A list of outbound rule to add to the security group. (Structure is documented below.)
      */
     outboundRules?: pulumi.Input<pulumi.Input<inputs.InstanceSecurityGroupOutboundRule>[] | undefined>;
+    /**
+     * A boolean to specify whether the default security group for the project.
+     */
+    projectDefault?: pulumi.Input<boolean | undefined>;
     /**
      * `projectId`) The ID of the project the security group is associated with.
      */
@@ -357,6 +367,10 @@ export interface InstanceSecurityGroupArgs {
      * A list of outbound rule to add to the security group. (Structure is documented below.)
      */
     outboundRules?: pulumi.Input<pulumi.Input<inputs.InstanceSecurityGroupOutboundRule>[] | undefined>;
+    /**
+     * A boolean to specify whether the default security group for the project.
+     */
+    projectDefault?: pulumi.Input<boolean | undefined>;
     /**
      * `projectId`) The ID of the project the security group is associated with.
      */

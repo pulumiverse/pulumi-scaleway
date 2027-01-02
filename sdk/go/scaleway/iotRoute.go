@@ -211,6 +211,8 @@ type IotRoute struct {
 	Rest IotRouteRestPtrOutput `pulumi:"rest"`
 	// Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
 	S3 IotRouteS3PtrOutput `pulumi:"s3"`
+	// The Scaleway Resource Name (SRN) of the IoT Route
+	Srn pulumi.StringOutput `pulumi:"srn"`
 	// The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
 	Topic pulumi.StringOutput `pulumi:"topic"`
 }
@@ -265,6 +267,8 @@ type iotRouteState struct {
 	Rest *IotRouteRest `pulumi:"rest"`
 	// Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
 	S3 *IotRouteS3 `pulumi:"s3"`
+	// The Scaleway Resource Name (SRN) of the IoT Route
+	Srn *string `pulumi:"srn"`
 	// The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
 	Topic *string `pulumi:"topic"`
 }
@@ -284,6 +288,8 @@ type IotRouteState struct {
 	Rest IotRouteRestPtrInput
 	// Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
 	S3 IotRouteS3PtrInput
+	// The Scaleway Resource Name (SRN) of the IoT Route
+	Srn pulumi.StringPtrInput
 	// The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).
 	Topic pulumi.StringPtrInput
 }
@@ -453,6 +459,11 @@ func (o IotRouteOutput) Rest() IotRouteRestPtrOutput {
 // Configuration block for the S3 routes. See [product documentation](https://www.scaleway.com/en/docs/iot-hub/how-to/create-route/) for a better understanding of the parameters.
 func (o IotRouteOutput) S3() IotRouteS3PtrOutput {
 	return o.ApplyT(func(v *IotRoute) IotRouteS3PtrOutput { return v.S3 }).(IotRouteS3PtrOutput)
+}
+
+// The Scaleway Resource Name (SRN) of the IoT Route
+func (o IotRouteOutput) Srn() pulumi.StringOutput {
+	return o.ApplyT(func(v *IotRoute) pulumi.StringOutput { return v.Srn }).(pulumi.StringOutput)
 }
 
 // The topic the Route subscribes to, wildcards allowed (e.g. `thelab/+/temperature/#`).

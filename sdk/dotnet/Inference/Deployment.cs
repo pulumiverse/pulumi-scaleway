@@ -146,6 +146,12 @@ namespace Pulumiverse.Scaleway.Inference
         public Output<int> Size { get; private set; } = null!;
 
         /// <summary>
+        /// The Scaleway Resource Name (SRN) of the deployment
+        /// </summary>
+        [Output("srn")]
+        public Output<string> Srn { get; private set; } = null!;
+
+        /// <summary>
         /// The status of the deployment.
         /// </summary>
         [Output("status")]
@@ -407,6 +413,12 @@ namespace Pulumiverse.Scaleway.Inference
         /// </summary>
         [Input("size")]
         public Input<int>? Size { get; set; }
+
+        /// <summary>
+        /// The Scaleway Resource Name (SRN) of the deployment
+        /// </summary>
+        [Input("srn")]
+        public Input<string>? Srn { get; set; }
 
         /// <summary>
         /// The status of the deployment.

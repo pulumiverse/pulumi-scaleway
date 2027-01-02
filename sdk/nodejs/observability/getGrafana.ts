@@ -103,6 +103,10 @@ export interface GetGrafanaArgs {
  */
 export interface GetGrafanaResult {
     /**
+     * The ID of the Grafana organization of the project.
+     */
+    readonly grafanaOrgId: number;
+    /**
      * The URL to access the Grafana dashboard. Use your Scaleway IAM credentials to authenticate.
      */
     readonly grafanaUrl: string;
